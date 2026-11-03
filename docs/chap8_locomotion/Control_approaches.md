@@ -132,7 +132,7 @@ This page uses fewer equations than 8.2, but the symbols that do appear are used
 
 - $\mathbf{q} \in \mathbb{R}^{n}$: vector of joint positions (rad), where $n \in \mathbb{N}$ is the number of actuated joints
 - $\boldsymbol{\tau} \in \mathbb{R}^{n}$: vector of joint torques (N·m)
-- $\mathbf{J}(\mathbf{q}) \in \mathbb{R}^{m \times n}$: the Jacobian mapping joint velocities to task-space velocities, with $m \in \mathbb{N}$ the task-space dimension (see 8.1, Module 1)
+- $\mathbf{J}(\mathbf{q}) \in \mathbb{R}^{m \times n}$: the Jacobian mapping joint velocities to task-space velocities, with $m \in \mathbb{N}$ the task-space dimension (see 8.1, Module 2)
 - $\mathbf{F} \in \mathbb{R}^{m}$: a task-space (Cartesian) force (N)
 - $\mathbf{x} \in \mathbb{R}^{n\_x}$: the state of the robot in a control formulation; $\mathbf{u} \in \mathbb{R}^{n\_u}$: the control input
 - $f: \mathbb{R}^{n\_x} \times \mathbb{R}^{n\_u} \to \mathbb{R}^{n\_x}$: the (discrete-time) model used for prediction
@@ -480,7 +480,7 @@ The classical recipe has four steps:
 
 Recall the rule from § 8.2.3.2: locomotion is dynamically stable, in the sense of not tipping, as long as the ZMP stays inside the support polygon over time. Turned around, this says that *any* trajectory whose ZMP stays inside the footprints is admissible. The planner's job becomes searching for trajectories with that property, and Kajita et al. (2003) showed how to do it efficiently by treating the desired ZMP as a reference signal and solving for the CoM motion that produces it.
 
-Recall too the connection derived in § 8.2.2.2: substituting the LIP dynamics into the simplified ZMP formula gives $x\_{ZMP} = x\_{base}$ exactly. In the LIP, the ZMP sits precisely at the support point. This is why LIP-based planning and ZMP-based stability are two views of one idea, and why they are almost always used together.
+Recall too the connection derived in § 8.2.3.2: substituting the LIP dynamics into the simplified ZMP formula gives $x\_{ZMP} = x\_{base}$ exactly. In the LIP, the ZMP sits precisely at the support point. This is why LIP-based planning and ZMP-based stability are two views of one idea, and why they are almost always used together.
 
 #### Online stabilisation
 
@@ -827,7 +827,7 @@ Every symbol, with its dimension and units:
 - $\mathbf{J}(\mathbf{q}) \in \mathbb{R}^{m \times n}$: the Jacobian evaluated at the current joint configuration $\mathbf{q} \in \mathbb{R}^{n}$ (rad). It relates joint velocities to the velocity of the point where the virtual element attaches, so its entries have units of metres per radian. Here $m \in \mathbb{N}$ is the dimension of the task space, e.g. $m = 2$ for a planar leg;
 - $\mathbf{F} \in \mathbb{R}^{m}$: the desired virtual Cartesian force, in N.
 
-This relation was derived in 8.1, Module 1 (from the principle of virtual work: the power delivered in joint space, $\boldsymbol{\tau}^{T}\dot{\mathbf{q}}$, must equal the power delivered in Cartesian space, $\mathbf{F}^{T}\mathbf{v}$, and substituting $\mathbf{v} = \mathbf{J}\dot{\mathbf{q}}$ gives the result). We do not re-derive it here; what matters is its new interpretation.
+This relation was derived in 8.1, Module 2 (from the principle of virtual work: the power delivered in joint space, $\boldsymbol{\tau}^{T}\dot{\mathbf{q}}$, must equal the power delivered in Cartesian space, $\mathbf{F}^{T}\mathbf{v}$, and substituting $\mathbf{v} = \mathbf{J}\dot{\mathbf{q}}$ gives the result). We do not re-derive it here; what matters is its new interpretation.
 
 > **The Jacobian transpose is what makes Virtual Model Control possible.** It converts a force you *wish* existed into the torques that *create* it. The whole method is: design forces in the space where physical intuition lives (Cartesian), then push them through $\mathbf{J}^{T}$ into the space where motors live (joint).
 
@@ -956,7 +956,7 @@ What do these two numbers represent?
 function checkCaVMC() {
   const J = [[-0.30, -0.10], [0.20, 0.15]];
   const F = [20, 50];
-  // tau = J^T F  ->  tau_j = sum_i J[i][j] * F[i]
+  /* tau = J^T F, so tau_j = sum over i of J[i][j] F[i] */
   const t1 = J[0][0]*F[0] + J[1][0]*F[1];
   const t2 = J[0][1]*F[0] + J[1][1]*F[1];
 
@@ -2146,7 +2146,7 @@ An engineer is setting up reinforcement learning for a quadruped. Classify each 
   onclick="checkMCQ(
     'ca-rl-q3',
     'a',
-    'Correct! This is the policy&apos;s output, and therefore the action. Note that many implementations then feed the previous action back in as part of the next observation, which is legitimate and helps the policy produce smooth motion.',
+    'Correct! This is the policy’s output, and therefore the action. Note that many implementations then feed the previous action back in as part of the next observation, which is legitimate and helps the policy produce smooth motion.',
     'Incorrect. This is what the policy *outputs*, which is the definition of the action. Desired joint positions are the most common action space for learned locomotion.'
   )">
   Check answer
@@ -2455,7 +2455,7 @@ Why can equipping a walking robot with stronger, higher-gain motors sometimes ma
     'ca-bio-q1',
     'a',
     'Correct! This is the central bio-inspired insight. A passive walker gets a human-like gait for zero energy because it lets the pendulum dynamics of the leg do the work. A stiff tracking controller overrides those same dynamics, paying to suppress a motion it could have exploited. Mass does matter too, but it is not the mechanism being asked about here.',
-    'Incorrect. The mechanism is that high-gain tracking actively opposes the leg&apos;s natural pendulum motion in order to force a prescribed trajectory. Energy is spent cancelling dynamics that were free and useful.'
+    'Incorrect. The mechanism is that high-gain tracking actively opposes the leg’s natural pendulum motion in order to force a prescribed trajectory. Energy is spent cancelling dynamics that were free and useful.'
   )">
   Check answer
 </button>
@@ -2787,7 +2787,7 @@ Contact on the top of the paw during swing produces *retraction and lifting* whe
     'ca-cpg-q2',
     'a',
     'Correct! One stimulus, two opposite responses, selected by where the limb is in its cycle. This is only possible when the controller carries an internal phase, which is exactly what the CPG provides, and exactly what a stimulus-response chain lacks.',
-    'Incorrect. The point is that the *same* sensory stimulus produces opposite responses depending on the limb&apos;s phase and load. That is evidence for an internally maintained rhythm that the reflex modulates rather than dictates.'
+    'Incorrect. The point is that the *same* sensory stimulus produces opposite responses depending on the limb’s phase and load. That is evidence for an internally maintained rhythm that the reflex modulates rather than dictates.'
   )">
   Check answer
 </button>
@@ -2962,7 +2962,7 @@ A quadruped must cross a known field of stepping stones, where each foot must la
   onclick="checkMCQ(
     'ca-fin-q1',
     'a',
-    'Correct! Every condition favours deliberate planning: the terrain is known, a good map exists, and the requirement is discrete, precise foot placement. A CPG generates rhythm but does not choose individual footholds; a passive walker cannot be steered at all; Raibert&apos;s heuristics regulate speed through foot placement but do not select a specific rock.',
+    'Correct! Every condition favours deliberate planning: the terrain is known, a good map exists, and the requirement is discrete, precise foot placement. A CPG generates rhythm but does not choose individual footholds; a passive walker cannot be steered at all; Raibert’s heuristics regulate speed through foot placement but do not select a specific rock.',
     'Incorrect. Precise placement on *known* terrain is exactly the regime where explicit planning excels. Rhythmic and heuristic controllers generate good motion but have no mechanism for choosing one particular landing spot over another.'
   )">
   Check answer

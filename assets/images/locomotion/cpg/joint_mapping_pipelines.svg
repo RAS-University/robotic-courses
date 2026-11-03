@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 240" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4b5563"/></marker></defs>
+  <rect width="770" height="240" fill="#ffffff"/>
+  <text x="10" y="20" font-weight="bold">Joint space: one oscillator per joint</text>
+  <text x="10" y="138" font-weight="bold">Task space: one oscillator per leg</text>
+  <rect x="10" y="30" width="124" height="58" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/>
+  <text x="72" y="64" text-anchor="middle">Command</text>
+  <rect x="164" y="30" width="124" height="58" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="226" y="55" text-anchor="middle">Oscillator</text>
+  <text x="226" y="73" text-anchor="middle">per joint</text>
+  <rect x="472" y="30" width="124" height="58" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/>
+  <text x="534" y="55" text-anchor="middle">Joint</text>
+  <text x="534" y="73" text-anchor="middle">setpoint</text>
+  <rect x="636" y="30" width="124" height="58" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/>
+  <text x="698" y="55" text-anchor="middle">Joint PD</text>
+  <text x="698" y="73" text-anchor="middle">and motor</text>
+  <line x1="134" y1="59" x2="162" y2="59" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="288" y1="59" x2="470" y2="59" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="596" y1="59" x2="634" y2="59" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="10" y="148" width="124" height="58" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/>
+  <text x="72" y="182" text-anchor="middle">Command</text>
+  <rect x="164" y="148" width="124" height="58" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="226" y="173" text-anchor="middle">Oscillator</text>
+  <text x="226" y="191" text-anchor="middle">per leg</text>
+  <rect x="318" y="148" width="124" height="58" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="380" y="173" text-anchor="middle">Foot</text>
+  <text x="380" y="191" text-anchor="middle">trajectory</text>
+  <rect x="472" y="148" width="124" height="58" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="534" y="173" text-anchor="middle">Inverse</text>
+  <text x="534" y="191" text-anchor="middle">kinematics</text>
+  <rect x="636" y="148" width="124" height="58" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/>
+  <text x="698" y="173" text-anchor="middle">Joint PD</text>
+  <text x="698" y="191" text-anchor="middle">and motor</text>
+  <line x1="134" y1="177" x2="162" y2="177" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="288" y1="177" x2="316" y2="177" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="442" y1="177" x2="470" y2="177" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="596" y1="177" x2="634" y2="177" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
+</svg>

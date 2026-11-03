@@ -44,6 +44,8 @@ GRAVITY = 9.81
 
 kpCartesian = np.diag([500, 300])
 kdCartesian = np.diag([30, 20])
+kpJoint = np.array([1, 1])       # small joint PD gains, optional in TODO 3
+kdJoint = np.array([0.1, 0.1])
 
 # --- [Exercise 1] Force profile -------------------------------------------
 # Design force_traj_z (and optionally force_traj_x) from Fz_max, f, t.
@@ -100,6 +102,13 @@ for i in range(NUM_STEPS):
     tau += np.zeros(2)
 
     # [TODO 3] Add Force profile control
+    # Map the force of the profile at step i to joint torques with J^T (section 7.3).
+    # You may also add a small joint PD that keeps the leg near nominal_foot_q.
+    # The joint state can be read directly from the robot at any time:
+    #   env.robot.GetMotorAngles()      -> joint angles q
+    #   env.robot.GetMotorVelocities()  -> joint velocities dq
+    # for example: kpJoint * (nominal_foot_q - env.robot.GetMotorAngles())
+    #              + kdJoint * (0 - env.robot.GetMotorVelocities())
     tau += np.zeros(2)
 
     env.step(tau)
@@ -116,7 +125,7 @@ print(f"Nominal base height: {nominal_base_z:.3f} m")
 print(f"Peak base height:    {max_base_z:.3f} m")
 print(f"Jump height:         {jump_height:.3f} m")
 
-# --- [TODO 4] Plots -------------------------------------------------------
+# --- Plots (provided, nothing to complete) ---------------------------------
 plt.figure()
 plt.plot(t, force_traj_z)
 plt.xlabel('Time (s)'); plt.ylabel('Fz (N)'); plt.grid()
@@ -125,7 +134,10 @@ plt.figure()
 plt.plot(t, force_traj_x)
 plt.xlabel('Time (s)'); plt.ylabel('Fx (N)'); plt.grid()
 
-# TODO: plot base_z_history vs. time
+plt.figure()
+plt.plot(t[:-1], base_z_history)
+plt.axhline(nominal_base_z, color='gray', linestyle='--')
+plt.xlabel('Time (s)'); plt.ylabel('Base height z (m)'); plt.grid()
 
 plt.show()
 

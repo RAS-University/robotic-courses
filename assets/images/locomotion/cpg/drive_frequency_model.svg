@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1f2937">
+  <rect width="720" height="390" fill="#ffffff"/>
+
+  <!-- Regimes: 93.33 px per drive unit from x=90, 186.67 px per Hz from y=320 -->
+  <rect x="183" y="40" width="187" height="280" fill="#dbeafe"/>
+  <rect x="370" y="40" width="187" height="280" fill="#ffedd5"/>
+  <text x="276" y="66" text-anchor="middle" fill="#1d4ed8" font-weight="bold">Walking</text>
+  <text x="440" y="66" text-anchor="middle" fill="#c2410c" font-weight="bold">Swimming</text>
+  <text x="136" y="300" text-anchor="middle" fill="#4b5563" font-size="13">No oscillation</text>
+  <text x="604" y="300" text-anchor="middle" fill="#4b5563" font-size="13">No oscillation</text>
+
+  <!-- Grid -->
+  <g stroke="#e5e7eb">
+    <line x1="90" y1="133" x2="650" y2="133"/>
+    <line x1="90" y1="227" x2="650" y2="227"/>
+    <line x1="90" y1="40" x2="650" y2="40"/>
+  </g>
+
+  <!-- Curves -->
+  <line x1="183" y1="283" x2="370" y2="208" stroke="#2563eb" stroke-width="4"/>
+  <line x1="370" y1="208" x2="370" y2="152" stroke="#4b5563" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="370" y1="152" x2="557" y2="77" stroke="#ea580c" stroke-width="4"/>
+  <text x="380" y="186" fill="#374151">Gait transition</text>
+
+  <!-- Axes -->
+  <line x1="90" y1="320" x2="650" y2="320" stroke="#1f2937" stroke-width="2"/>
+  <line x1="90" y1="40" x2="90" y2="320" stroke="#1f2937" stroke-width="2"/>
+  <g stroke="#1f2937" stroke-width="2">
+    <line x1="90" y1="320" x2="90" y2="327"/>
+    <line x1="183" y1="320" x2="183" y2="327"/>
+    <line x1="277" y1="320" x2="277" y2="327"/>
+    <line x1="370" y1="320" x2="370" y2="327"/>
+    <line x1="463" y1="320" x2="463" y2="327"/>
+    <line x1="557" y1="320" x2="557" y2="327"/>
+    <line x1="650" y1="320" x2="650" y2="327"/>
+    <line x1="83" y1="320" x2="90" y2="320"/>
+    <line x1="83" y1="227" x2="90" y2="227"/>
+    <line x1="83" y1="133" x2="90" y2="133"/>
+    <line x1="83" y1="40" x2="90" y2="40"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="90" y="345">0</text>
+    <text x="183" y="345">1</text>
+    <text x="277" y="345">2</text>
+    <text x="370" y="345">3</text>
+    <text x="463" y="345">4</text>
+    <text x="557" y="345">5</text>
+    <text x="650" y="345">6</text>
+    <text x="370" y="376">Drive d (arbitrary units)</text>
+  </g>
+  <g text-anchor="end">
+    <text x="77" y="325">0</text>
+    <text x="77" y="232">0.5</text>
+    <text x="77" y="138">1</text>
+    <text x="77" y="45">1.5</text>
+  </g>
+  <text x="26" y="180" text-anchor="middle" transform="rotate(-90 26 180)">Frequency (Hz)</text>
+</svg>

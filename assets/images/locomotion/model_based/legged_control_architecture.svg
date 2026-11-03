@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4b5563"/></marker></defs>
+  <rect width="800" height="330" fill="#ffffff"/>
+  <g text-anchor="middle" fill="#4b5563" font-size="13">
+    <text x="77" y="22">Goal</text><text x="232" y="22">~10–100 Hz</text><text x="397" y="22">~100 Hz–1 kHz</text><text x="562" y="22">~1 kHz</text><text x="717" y="22">~10 kHz</text>
+  </g>
+  <rect x="10" y="34" width="134" height="62" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/>
+  <text x="77" y="60" text-anchor="middle" font-weight="bold">Command</text>
+  <text x="77" y="79" text-anchor="middle" font-size="13">speed, heading</text>
+  <rect x="164" y="34" width="136" height="62" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="232" y="60" text-anchor="middle" font-weight="bold">Gait and</text>
+  <text x="232" y="79" text-anchor="middle" font-size="13">footstep planner</text>
+  <rect x="320" y="34" width="154" height="62" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="397" y="60" text-anchor="middle" font-weight="bold">Balance controller</text>
+  <text x="397" y="79" text-anchor="middle" font-size="13">reduced model</text>
+  <rect x="494" y="34" width="136" height="62" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="562" y="60" text-anchor="middle" font-weight="bold">Whole-body</text>
+  <text x="562" y="79" text-anchor="middle" font-size="13">controller</text>
+  <rect x="650" y="34" width="134" height="62" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/>
+  <text x="717" y="60" text-anchor="middle" font-weight="bold">Joint control</text>
+  <text x="717" y="79" text-anchor="middle" font-size="13">and motors</text>
+  <g stroke="#4b5563" stroke-width="2"><line x1="144" y1="65" x2="162" y2="65" marker-end="url(#a)"/><line x1="300" y1="65" x2="318" y2="65" marker-end="url(#a)"/><line x1="474" y1="65" x2="492" y2="65" marker-end="url(#a)"/><line x1="630" y1="65" x2="648" y2="65" marker-end="url(#a)"/></g>
+  <g font-size="12" fill="#4b5563"><text x="240" y="118">contact sequence,</text><text x="240" y="133">footholds</text><text x="405" y="118">CoM motion,</text><text x="405" y="133">contact forces</text><text x="570" y="118">joint torques</text></g>
+  <rect x="650" y="170" width="134" height="62" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/>
+  <text x="717" y="196" text-anchor="middle" font-weight="bold">Robot</text>
+  <text x="717" y="215" text-anchor="middle" font-size="13">body and contacts</text>
+  <rect x="320" y="250" width="154" height="62" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="397" y="276" text-anchor="middle" font-weight="bold">State estimation</text>
+  <text x="397" y="295" text-anchor="middle" font-size="13">legged odometry</text>
+  <rect x="120" y="250" width="136" height="62" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="188" y="276" text-anchor="middle" font-weight="bold">Terrain map</text>
+  <text x="188" y="295" text-anchor="middle" font-size="13">exteroception</text>
+  <g stroke="#4b5563" stroke-width="2" fill="none">
+    <line x1="717" y1="96" x2="717" y2="168" marker-end="url(#a)"/>
+    <path d="M717 232 V281 H476" marker-end="url(#a)"/>
+    <path d="M397 250 V160 H562 V98" marker-end="url(#a)"/>
+    <line x1="397" y1="160" x2="397" y2="98" marker-end="url(#a)"/>
+    <path d="M397 160 H232 V98" marker-end="url(#a)"/>
+    <line x1="188" y1="250" x2="188" y2="98" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  </g>
+  <g font-size="12" fill="#4b5563"><text x="560" y="276">IMU, encoders, foot contacts</text><text x="180" y="212" text-anchor="end">camera, lidar</text></g>
+</svg>

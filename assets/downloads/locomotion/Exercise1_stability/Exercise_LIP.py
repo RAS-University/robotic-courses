@@ -121,6 +121,9 @@ def dcm_footstep_target(x, xdot):
 # =========================================================================
 # Scenario 1 : Uncontrolled LIP (fixed footstep, CoM diverges)
 # =========================================================================
+# The scenarios below call the three functions you wrote above.
+# Nothing needs to change in them.
+
 def scenario_uncontrolled():
     """
     Simulate the LIP with a *fixed* support foot at x_base = 0.
@@ -140,11 +143,10 @@ def scenario_uncontrolled():
 
     t = 0.0
     while t < 3.0:
-        # ---------- TODO 1 in use ----------
+        # calls your lip_next_state (TODO 1): nothing to change here
         x, xdot = lip_next_state(x, xdot, xbase, DT)
         state, done = env.step(xbase)
-        # -----------------------------------
-        xi = compute_dcm(x, xdot)     # TODO 2 in use
+        xi = compute_dcm(x, xdot)     # calls your compute_dcm (TODO 2)
         env.draw_dcm(xi)
         t += DT
         if done:
@@ -186,20 +188,18 @@ def scenario_dcm_recovery():
     print(f"  Initial state:  x={x:.3f} m, xdot={xdot:.3f} m/s")
 
     for step in range(STEPS_PER_EPISODE):
-        # ---------- TODO 3 in use ----------
+        # calls your dcm_footstep_target (TODO 3): nothing to change here
         xbase = dcm_footstep_target(x, xdot)
-        # -----------------------------------
         env.draw_footstep(xbase, current=True)
         env.draw_dcm(xbase)
 
         # Simulate one full footstep
         t_in_step = 0.0
         while t_in_step < STEP_DURATION:
-            # ---------- TODO 1 in use ----------
+            # calls your lip_next_state (TODO 1): nothing to change here
             x, xdot = lip_next_state(x, xdot, xbase, DT)
             state, done = env.step(xbase)
-            # -----------------------------------
-            xi = compute_dcm(x, xdot)   # TODO 2 in use
+            xi = compute_dcm(x, xdot)   # calls your compute_dcm (TODO 2)
             env.draw_dcm(xi)
             t_in_step += DT
 

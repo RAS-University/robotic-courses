@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937">
+  <defs>
+    <marker id="wbc-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4b5563"/>
+    </marker>
+  </defs>
+  <rect width="780" height="330" fill="#ffffff"/>
+
+  <!-- tasks -->
+  <text x="110" y="28" text-anchor="middle" font-weight="bold">Tasks</text>
+  <text x="110" y="44" text-anchor="middle" fill="#4b5563" font-size="12">from section 4 and the gait</text>
+  <rect x="20" y="58" width="180" height="38" rx="6" fill="#dbeafe" stroke="#93b8e8"/>
+  <text x="110" y="82" text-anchor="middle">centre of mass, momentum</text>
+  <rect x="20" y="104" width="180" height="38" rx="6" fill="#dbeafe" stroke="#93b8e8"/>
+  <text x="110" y="128" text-anchor="middle">orientation of the body</text>
+  <rect x="20" y="150" width="180" height="38" rx="6" fill="#dbeafe" stroke="#93b8e8"/>
+  <text x="110" y="174" text-anchor="middle">swing foot</text>
+  <rect x="20" y="196" width="180" height="38" rx="6" fill="#dbeafe" stroke="#93b8e8"/>
+  <text x="110" y="220" text-anchor="middle">posture of the joints</text>
+  <path d="M10 64 V228" stroke="#2563eb" stroke-width="2" marker-end="url(#wbc-ar)"/>
+  <text x="110" y="256" text-anchor="middle" fill="#2563eb" font-size="12">decreasing priority</text>
+
+  <!-- arrows to QP -->
+  <line x1="200" y1="146" x2="262" y2="146" stroke="#4b5563" stroke-width="2" marker-end="url(#wbc-ar)"/>
+
+  <!-- QP -->
+  <rect x="266" y="40" width="300" height="220" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="416" y="66" text-anchor="middle" font-weight="bold">Quadratic program, every control step</text>
+  <text x="416" y="96" text-anchor="middle" fill="#4b5563" font-size="13">unknowns: accelerations, contact forces, torques</text>
+  <line x1="286" y1="110" x2="546" y2="110" stroke="#e5e7eb"/>
+  <text x="286" y="134" font-weight="bold" font-size="13">minimise</text>
+  <text x="300" y="154" font-size="13">the weighted errors of the tasks</text>
+  <text x="286" y="184" font-weight="bold" font-size="13">subject to</text>
+  <text x="300" y="204" font-size="13">the equations of motion of section 2</text>
+  <text x="300" y="222" font-size="13">no motion of the feet in contact</text>
+  <text x="300" y="240" font-size="13">friction cones, torque limits</text>
+
+  <!-- output -->
+  <line x1="566" y1="146" x2="636" y2="146" stroke="#4b5563" stroke-width="2" marker-end="url(#wbc-ar)"/>
+  <text x="600" y="134" text-anchor="middle" font-size="18" font-style="italic">τ</text>
+  <rect x="640" y="116" width="120" height="60" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="700" y="151" text-anchor="middle" font-weight="bold">Robot</text>
+
+  <!-- feedback -->
+  <path d="M700 176 V296 H416 V264" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#wbc-ar)"/>
+  <text x="560" y="316" text-anchor="middle" fill="#059669" font-size="13">measured joint angles and velocities, base state</text>
+</svg>

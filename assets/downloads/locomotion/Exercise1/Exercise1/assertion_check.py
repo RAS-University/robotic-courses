@@ -339,13 +339,14 @@ def check_dynamic_decomposition(
     _assert_matrix_equal("G", G, expected_G)
 
     _require_defined("C", C)
-    C_matrix = sp.Matrix(C)
-    assert C_matrix.shape == (2, 2), (
-        f"C has shape {C_matrix.shape}; expected (2, 2)."
+    C_vector = sp.Matrix(C)
+    assert C_vector.shape == (2, 1), (
+        f"C has shape {C_vector.shape}; expected (2, 1). As in section 6.6 of "
+        "the course, C is the vector of velocity-dependent torques, which "
+        "already contains dq."
     )
 
-    dq_vector = sp.Matrix([dq1, dq2])
-    _assert_matrix_equal("C*dq", C_matrix * dq_vector, expected_h)
+    _assert_matrix_equal("C", C_vector, expected_h)
 
     print("✓ Dynamic decomposition")
 
@@ -369,18 +370,17 @@ def check_complete_model(
     _require_defined("Eq2", Eq2)
 
     ddq_vector = sp.Matrix([ddq1, ddq2])
-    dq_vector = sp.Matrix([dq1, dq2])
 
     from_matrices = (
         sp.Matrix(M) * ddq_vector
-        + sp.Matrix(C) * dq_vector
+        + sp.Matrix(C)
         + sp.Matrix(G)
     )
 
     from_lagrange = sp.Matrix([Eq1, Eq2])
 
     _assert_matrix_equal(
-        "M*ddq + C*dq + G",
+        "M*ddq + C + G",
         from_matrices,
         from_lagrange,
     )

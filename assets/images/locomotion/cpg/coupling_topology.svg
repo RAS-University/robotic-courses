@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937">
+  <rect width="560" height="330" fill="#ffffff"/>
+  <g stroke="#4b5563" stroke-width="2">
+    <line x1="210" y1="80" x2="350" y2="80"/><line x1="210" y1="230" x2="350" y2="230"/>
+    <line x1="210" y1="80" x2="210" y2="230"/><line x1="350" y1="80" x2="350" y2="230"/>
+    <line x1="210" y1="80" x2="350" y2="230"/><line x1="350" y1="80" x2="210" y2="230"/>
+    <line x1="75" y1="80" x2="210" y2="80"/><line x1="350" y1="80" x2="485" y2="80"/>
+    <line x1="75" y1="230" x2="210" y2="230"/><line x1="350" y1="230" x2="485" y2="230"/>
+  </g>
+  <g fill="#dbeafe" stroke="#2563eb" stroke-width="2">
+    <circle cx="210" cy="80" r="34"/><circle cx="350" cy="80" r="34"/><circle cx="210" cy="230" r="34"/><circle cx="350" cy="230" r="34"/>
+  </g>
+  <g fill="#f3f4f6" stroke="#4b5563" stroke-width="2">
+    <circle cx="75" cy="80" r="34"/><circle cx="485" cy="80" r="34"/><circle cx="75" cy="230" r="34"/><circle cx="485" cy="230" r="34"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="210" y="77">FL</text><text x="210" y="93">hip</text>
+    <text x="350" y="77">FR</text><text x="350" y="93">hip</text>
+    <text x="210" y="227">HL</text><text x="210" y="243">hip</text>
+    <text x="350" y="227">HR</text><text x="350" y="243">hip</text>
+    <text x="75" y="77">FL</text><text x="75" y="93">knee</text>
+    <text x="485" y="77">FR</text><text x="485" y="93">knee</text>
+    <text x="75" y="227">HL</text><text x="75" y="243">knee</text>
+    <text x="485" y="227">HR</text><text x="485" y="243">knee</text>
+  </g>
+  <text x="280" y="300" text-anchor="middle" fill="#4b5563">Each line is a coupling between two oscillators</text>
+</svg>

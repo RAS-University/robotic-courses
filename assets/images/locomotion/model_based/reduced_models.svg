@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937">
+  <defs>
+    <marker id="arF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="780" height="380" fill="#ffffff"/>
+
+  <!-- separators -->
+  <line x1="260" y1="20" x2="260" y2="360" stroke="#e5e7eb" stroke-width="1.5"/>
+  <line x1="520" y1="20" x2="520" y2="360" stroke="#e5e7eb" stroke-width="1.5"/>
+
+  <!-- ===== Panel A: LIP ===== -->
+  <line x1="20" y1="270" x2="240" y2="270" stroke="#6b7280" stroke-width="2"/>
+  <path d="M20 270 l-8 10 M40 270 l-8 10 M60 270 l-8 10 M80 270 l-8 10 M100 270 l-8 10 M120 270 l-8 10 M140 270 l-8 10 M160 270 l-8 10 M180 270 l-8 10 M200 270 l-8 10 M220 270 l-8 10 M240 270 l-8 10" stroke="#9ca3af" stroke-width="1"/>
+  <line x1="28" y1="120" x2="240" y2="120" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="30" y="110" fill="#4b5563" font-size="13">z = z<tspan font-size="10" dy="3">0</tspan></text>
+  <!-- telescopic leg: wide lower tube, thin upper rod -->
+  <line x1="90" y1="270" x2="122" y2="201" stroke="#374151" stroke-width="7" stroke-linecap="round"/>
+  <line x1="118" y1="210" x2="160" y2="120" stroke="#374151" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="160" cy="120" r="14" fill="#2563eb"/>
+  <text x="153" y="125" fill="#ffffff" font-size="13" font-weight="bold">m</text>
+  <!-- force along the leg -->
+  <line x1="168" y1="103" x2="190" y2="56" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arF)"/>
+  <text x="196" y="66" fill="#ea580c" font-weight="bold">f</text>
+  <!-- ZMP -->
+  <path d="M90 270 l-7 -12 h14 z" fill="#ea580c"/>
+  <text x="62" y="300" fill="#ea580c">x<tspan font-size="10" dy="3">ZMP</tspan></text>
+  <!-- CoM horizontal motion -->
+  <line x1="182" y1="140" x2="222" y2="140" stroke="#2563eb" stroke-width="2" marker-end="url(#arB)"/>
+  <text x="196" y="160" fill="#2563eb">x</text>
+  <text x="130" y="330" text-anchor="middle" font-weight="bold" font-size="15">LIP</text>
+  <text x="130" y="350" text-anchor="middle" fill="#4b5563" font-size="13">point mass at constant height</text>
+  <text x="130" y="368" text-anchor="middle" fill="#4b5563" font-size="13">input: position of the ZMP</text>
+
+  <!-- ===== Panel B: SLIP ===== -->
+  <line x1="280" y1="270" x2="500" y2="270" stroke="#6b7280" stroke-width="2"/>
+  <path d="M280 270 l-8 10 M300 270 l-8 10 M320 270 l-8 10 M340 270 l-8 10 M360 270 l-8 10 M380 270 l-8 10 M400 270 l-8 10 M420 270 l-8 10 M440 270 l-8 10 M460 270 l-8 10 M480 270 l-8 10 M500 270 l-8 10" stroke="#9ca3af" stroke-width="1"/>
+  <!-- CoM path: flight, stance, flight -->
+  <path d="M282 70 Q 330 62 360 128 Q 390 196 420 128 Q 450 62 498 70" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="282" y="56" fill="#4b5563" font-size="13">flight</text>
+  <text x="458" y="56" fill="#4b5563" font-size="13">flight</text>
+  <!-- spring leg at mid-stance -->
+  <polyline points="390,270 390,252 378,246 402,236 378,226 402,216 378,206 402,196 390,190 390,178" fill="none" stroke="#374151" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="390" cy="164" r="14" fill="#2563eb"/>
+  <text x="383" y="169" fill="#ffffff" font-size="13" font-weight="bold">m</text>
+  <text x="410" y="230" fill="#374151">k</text>
+  <text x="372" y="292" text-anchor="middle" fill="#4b5563" font-size="13">stance</text>
+  <!-- leg force -->
+  <line x1="350" y1="252" x2="350" y2="196" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arF)"/>
+  <text x="330" y="226" fill="#ea580c" font-weight="bold">f</text>
+  <text x="390" y="330" text-anchor="middle" font-weight="bold" font-size="15">SLIP</text>
+  <text x="390" y="350" text-anchor="middle" fill="#4b5563" font-size="13">point mass on a spring leg</text>
+  <text x="390" y="368" text-anchor="middle" fill="#4b5563" font-size="13">input: angle of attack, thrust</text>
+
+  <!-- ===== Panel C: single rigid body ===== -->
+  <line x1="540" y1="270" x2="760" y2="270" stroke="#6b7280" stroke-width="2"/>
+  <path d="M540 270 l-8 10 M560 270 l-8 10 M580 270 l-8 10 M600 270 l-8 10 M620 270 l-8 10 M640 270 l-8 10 M660 270 l-8 10 M680 270 l-8 10 M700 270 l-8 10 M720 270 l-8 10 M740 270 l-8 10 M760 270 l-8 10" stroke="#9ca3af" stroke-width="1"/>
+  <!-- friction cones -->
+  <path d="M590 270 L560 210 L620 210 z" fill="#fed7aa" fill-opacity="0.6" stroke="#fdba74" stroke-width="1"/>
+  <path d="M715 270 L685 210 L745 210 z" fill="#fed7aa" fill-opacity="0.6" stroke="#fdba74" stroke-width="1"/>
+  <!-- massless legs -->
+  <line x1="590" y1="166" x2="590" y2="270" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="715" y1="149" x2="715" y2="270" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 4"/>
+  <!-- body -->
+  <g transform="rotate(-8 652 140)">
+    <rect x="577" y="118" width="150" height="44" rx="6" fill="#2563eb" fill-opacity="0.85"/>
+  </g>
+  <circle cx="652" cy="140" r="5" fill="#ffffff"/>
+  <text x="660" y="135" fill="#ffffff" font-size="13" font-weight="bold">c</text>
+  <!-- rotation -->
+  <path d="M612 92 A 52 30 0 0 1 700 96" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arB)"/>
+  <text x="640" y="76" fill="#2563eb">L = I ω</text>
+  <!-- contact forces -->
+  <line x1="590" y1="270" x2="604" y2="218" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arF)"/>
+  <line x1="715" y1="270" x2="706" y2="218" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arF)"/>
+  <text x="566" y="296" fill="#ea580c" font-weight="bold">f<tspan font-size="10" dy="3">1</tspan></text>
+  <text x="722" y="296" fill="#ea580c" font-weight="bold">f<tspan font-size="10" dy="3">2</tspan></text>
+  <text x="650" y="330" text-anchor="middle" font-weight="bold" font-size="15">Single rigid body</text>
+  <text x="650" y="350" text-anchor="middle" fill="#4b5563" font-size="13">rigid body on massless legs</text>
+  <text x="650" y="368" text-anchor="middle" fill="#4b5563" font-size="13">input: forces at the feet</text>
+</svg>

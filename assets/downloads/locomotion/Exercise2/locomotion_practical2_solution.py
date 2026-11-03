@@ -5,7 +5,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from check_hopping import check_hopping
 
-# --- Jacobian (same as practical4_hopping.py) -----------------------------
+# --- Jacobian (same as locomotion_practical2.py) --------------------------
 L1 = 0.209
 L2 = 0.195
 
@@ -22,6 +22,10 @@ def jacobian_rel(q, l1=L1, l2=L2):
     return J, np.array([x, z])
 
 
+# on_rack=True holds the base of the leg in the air, so you can watch the leg
+# motion without the leg leaving the ground. The base cannot move, so the hopping
+# check at the end reports FAIL. Set on_rack=False, as in locomotion_practical2.py,
+# to let the leg hop: the check then reports PASS.
 env = LegGymEnv(render=True, on_rack=True, motor_control_mode='TORQUE', action_repeat=1)
 
 NUM_SECONDS = 5

@@ -87,7 +87,7 @@ The rest of this chapter will introduce simplified models and stability tools th
 We will do three things, in this order:
 
 1. Go deep into the two template models introduced qualitatively just below, the **Linear Inverted Pendulum (LIP)** and the **Spring-Loaded Inverted Pendulum (SLIP)**, since several of the stability criteria below are derived directly from them.
-2. Make "is the robot stable?" into a precise, computable question, first for the simple case where the robot barely moves (static stability margin), then for the general dynamic case (**Center of Pressure**, **Zero Moment Point**, capture point / Divergent Component of Motion, and Poincaré / return-map analysis).
+2. Make "is the robot stable?" into a precise, computable question, first for the simple case where the robot barely moves (static stability margin), then for the general dynamic case where we are going to introduce **Center of Pressure**, **Zero Moment Point**, capture point / Divergent Component of Motion, and Poincaré / return-map analysis. 
 3. Introduce locomotion metrics (Cost of Transport, Froude number) that let us compare how *well* a gait performs, not just whether it is stable.
 
 
@@ -138,7 +138,7 @@ Kinematic and dynamic models are used throughout the legged-robot development pi
 
 - to decide and design the mechanical structure of the robot (degrees of freedom, mass distribution, actuator sizing);
 - to build physics-based simulators for testing controllers before deployment;
-- inside model-based controllers, for footstep placement and balance control (the subject of 8.3);
+- inside model-based controllers, for footstep placement and balance control;
 - inside optimization-based approaches, e.g. trajectory optimization and model predictive control;
 - for post-processing, i.e. characterizing and comparing locomotion properties after an experiment or a simulation run.
 
@@ -345,11 +345,11 @@ We thus have a closed-form (i.e. analytical) solution that predicts the forward 
 
 **The growing exponential is the important one.** The term $B e^{\omega t}$ means that, left uncontrolled, the LIP is an unstable system: unless $B$ happens to be exactly zero, any small horizontal offset from directly above the foot grows without bound. This is not a defect of the model, it is the honest statement that standing and walking are fundamentally unstable balancing acts, held up by continually choosing where to put the next foot rather than by any passive equilibrium. That instability is the entire reason footstep planning exists, and the form of $B$ is precisely what the capture point of Section 8.2.3.3 exploits.
 
-**It is fast enough to run online.** Because $x(t)$ is available in closed form, many real biped robots use the LIP for online footstep planning: from the current CoM state, the controller solves analytically for where the next foot must land to achieve a desired future state, at control-loop rates.
+**It is fast enough to run online.** Because $x(t)$ is available in closed form, many real biped robots use the LIP for online footstep planning: from the current CoM state, the controller solves analytically for where the next foot must land to achieve a desired future state, at control-loop rates. The idea also carries over to quadrupeds, where the diagonal pair of legs in a trot can be treated as a single virtual leg (see Raibert's quadruped in 8.1).
 
-**The cost is a crouch.** Keeping $z\_0$ genuinely constant is not free: a real robot must actively enforce it, and the only way to have vertical travel available in both directions is to walk with bent, crouched knees. This is why classical ZMP-and-LIP humanoids have their distinctive, slightly seated gait. It looks markedly non-human, and it is not energy-efficient, since the legs must continuously support the body against gravity without ever locking straight. Recovering a more natural, more efficient gait is one of the motivations for the richer models and methods in 8.3.
+**The cost is a crouch.** Keeping $z\_0$ genuinely constant is not free: a real robot must actively enforce it, and the only way to have vertical travel available in both directions is to walk with bent, crouched knees. This is why classical LIP-based humanoids have their distinctive, slightly seated gait. It looks markedly non-human, and it is not energy-efficient, since the legs must continuously support the body against gravity without ever locking straight. Recovering a more natural, more efficient gait is one of the motivations for richer models and methods.
 
-**A connection worth noticing.** Compare the equation of motion above with the simplified ZMP formula from Section 8.2.3.2, $x\_{ZMP} = x - (z\_0/g)\ddot{x}$. Substituting $\ddot{x} = (g/z\_0)(x - x\_{base})$ into it gives $x\_{ZMP} = x\_{base}$ exactly. In other words, in the LIP the ZMP sits precisely at the support point: the two models are the same statement viewed from opposite ends, one solving for the motion given the foot, the other solving for the foot given the motion.
+**What the LIP does not tell us.** The model predicts how the CoM moves once a foot is placed, but it says nothing about whether the foot can actually hold the robot up during that motion. That is a question of stability, and we return to the LIP with exactly that question in Section 8.2.3.2.
 
 <details class="exercise-accordion" markdown="1">
 
@@ -444,7 +444,7 @@ and it does so for running animals with different numbers of legs. A two-legged 
 
 </figure>
 
-Because of this, the SLIP is used both as a descriptive tool in biomechanics, giving a convenient base to explore the dynamics of running systems, and as a design tool in robotics: it underlies the controllers of hopping and running machines, most famously Marc Raibert's Virtual Leg control, which we return to in 8.3.
+Because of this, the SLIP is used both as a descriptive tool in biomechanics, giving a convenient base to explore the dynamics of running systems, and as a design tool in robotics: it underlies the controllers of hopping and running machines, most famously Marc Raibert's Virtual Leg control.
 
 #### Model definition and notation
 
@@ -682,6 +682,8 @@ function checkEx2() {
 
 ## Stability criteria
 
+The criteria below go from the simplest to the most general. The first needs nothing but the geometry of the feet, and it is the natural tool for slow robots with many legs. The later ones add the dynamics that matter once a robot moves fast or has few legs on the ground.
+
 ### The static stability margin
 
 A gait is called **statically stable** if the vertical projection of the center of mass (CoM) stays inside the **support polygon**, the convex hull of the ground-contact points, at every instant. This is a useful first test, but it is only a yes/no test: it does not say *how* stable the robot is, only whether it currently is, and it implicitly assumes the robot moves slowly enough that inertial effects can be neglected (quasi-static motion). The magnitude of the static stability margin (McGhee & Frank, 1968) turns this into a number: it is the shortest distance from the CoM projection to the boundary of the support polygon.
@@ -786,6 +788,8 @@ function checkEx3() {
 
 The static stability margin only makes sense while the robot is (approximately) not accelerating. Real walking and running are dynamic: the CoM constantly accelerates, and inertial effects matter as much as gravity. We need a criterion that accounts for that.
 
+Here is the idea in words, before any formula. A foot can only push on the ground, and it can only do so where it is in contact. When a robot accelerates, the ground has to push in a different place to keep it from tipping, and that place cannot lie beyond the edge of the contact area. This section therefore introduces two points on the ground. The **Center of Pressure (CoP)** is where the ground is actually pushing. The **Zero Moment Point (ZMP)**, which we build up to below, is where the ground would have to push for a given motion. We start with the CoP because it can be measured directly.
+
 #### Center of Pressure (CoP)
 
 The Center of Pressure is the point of application of the resultant ground reaction force, and can be measured directly from foot load sensors or a force plate:
@@ -864,9 +868,15 @@ function checkEx4() {
 
 #### The Zero Moment Point (ZMP)
 
-The CoP tells us where the ground is pushing *right now*, from sensor readings. But a planner needs to answer a different question, before the robot moves: *if I command this motion, will the robot tip over?* The Zero Moment Point (Vukobratović, 1969; Kajita & Espiau, 2008) answers exactly that, and it is the single most widely used dynamic stability criterion in biped robotics.
+The CoP tells us where the ground is pushing *right now*, from sensor readings. But a planner needs to answer a different question, before the robot moves: *if I command this motion, will the robot tip over?* The Zero Moment Point answers exactly that.
 
-Before defining it, we need to be precise about two things that are easy to gloss over: what the support polygon actually is here, and what "zero moment" is a statement about.
+> **The ZMP is the point on the ground about which gravity and inertia, taken together, produce no tipping moment. If that point lies inside the area supported by the feet, the ground can provide the reaction the motion needs, and the robot does not tip.**
+
+A familiar experience gives the intuition. When you stand still, your weight acts straight down, and the ZMP is directly under your center of mass. When a bus accelerates forward, your body resists, as if an extra force were pushing it backward. Combined with your weight, this gives a slanted effective force through your center of mass, and the point where that force meets the floor has moved behind you. That point is the ZMP. If it stays under your feet you remain upright, and if it passes behind your heels you tip backward, however strong your legs are.
+
+The idea was introduced by Vukobratović and Juričić in 1968–69, in work on biped gait, and it was developed further with Stepanenko in 1972 (8.1 tells this story). It is the most widely used dynamic stability criterion in biped robotics, and it is also used on quadrupeds, as we will see below.
+
+To turn this into a tool, we need to be precise about two things that are easy to gloss over: what the support polygon actually is here, and what "zero moment" is a statement about.
 
 ##### What counts as the support polygon?
 
@@ -874,6 +884,7 @@ In Section 8.2.3.1 the legs were idealized as *points*, so the support polygon w
 
 - **Single support** (one foot on the ground): the support polygon is the outline of that foot's sole. Even standing on one foot, you have a real polygon to work with, roughly 25 cm by 10 cm for an adult human, which is precisely why you can lean slightly without falling.
 - **Double support** (both feet on the ground): the support polygon is the convex hull of *both* soles, and this crucially includes the empty gap between the feet. Nothing is touching the floor in that gap, but the ground reaction forces from the two feet can combine to produce a resultant that acts anywhere in the hull, so it counts as support.
+- **More than two legs**: most quadrupeds and hexapods have small, almost point-like feet, so we return to the convex hull of contact points. It is a triangle for a hexapod in a tripod gait or a quadruped with three feet down, a quadrilateral with four feet down, and a line segment between the two stance feet in a trot.
 
 <figure style="margin: 1.5rem auto; text-align: center;">
 
@@ -888,7 +899,9 @@ In Section 8.2.3.1 the legs were idealized as *points*, so the support polygon w
 
 </figure>
 
-This also explains a limitation that will matter in 8.3: a robot with point feet (or a quadruped in a two-leg trot phase) has a support polygon that degenerates to a point or a line segment. A region with zero area cannot "contain" anything, so the ZMP criterion becomes vacuous, and those robots need the different tools we meet in Sections 8.2.3.3 and 8.2.3.4.
+This also explains a limitation: a robot with point feet (or a quadruped in a two-leg trot phase) has a support polygon that degenerates to a point or a line segment. A region with zero area cannot "contain" anything, so the ZMP criterion becomes vacuous, and those robots need the different tools we meet in Sections 8.2.3.3 and 8.2.3.4.
+
+In practice, the line segment of a trot is treated as a borderline case. As a test of stability the criterion says nothing there, but quadruped controllers still use the ZMP as a planning constraint: planners for robots such as ANYmal constrain it to the current support region, including the line between two stance feet (Bellicoso et al., 2017; Winkler et al., 2017). A ZMP on a line leaves no margin for error across that line, so this balance depends on the next pair of feet landing in the right place, which is why a trot is dynamically rather than statically stable.
 
 ##### "Zero moment" of what, exactly?
 
@@ -952,6 +965,8 @@ The $M\_z$ entry is left free, that is the yaw component we agreed to ignore. So
 
 **Where did the ground reaction forces go?** They were never needed. Newton's and Euler's laws say that the contact wrench and the gravity-plus-inertia wrench are equal and opposite, so the moment the ground exerts about any point is exactly the negative of the sum written above. Requiring one to have no horizontal component is therefore the *same* condition as requiring it of the other, and the two standard definitions of the ZMP, "the ground point where the contact forces exert no tipping moment" and "the ground point where gravity and inertia exert no tipping moment", pick out the same point. The version above is the useful one in practice, because it can be evaluated from the robot's planned state alone, before the motion is executed and before any contact force exists to measure.
 
+**How the ZMP relates to the CoP.** The two are obtained differently: the CoP is measured from contact forces, and the ZMP is computed from the motion. But as long as the foot stays flat on the ground, they are the same point, because the ground pushes exactly where the motion requires. They separate only when the motion would need the ground to push beyond the edge of the contact area, which is the moment the robot starts to tip. We look at that case below.
+
 ##### A far more usable form
 
 The full sum above is what you implement for a many-link robot, but it hides the intuition. If we collapse the robot to a single point mass at $\mathbf{p}\_{CoM} = (x, y, z)$ and neglect the angular terms (2) and (3), the algebra reduces to something you can read at a glance:
@@ -972,7 +987,9 @@ Read that last equation carefully, it is the single most useful sentence in this
 
 > **The ZMP is the CoM's ground projection, shifted opposite to the CoM's horizontal acceleration.**
 
-Stand still ($\ddot{x} = 0$) and the ZMP sits exactly under your CoM. Accelerate forward ($\ddot{x} > 0$) and the ZMP shifts *backward*, toward your heels. Brake ($\ddot{x} < 0$) and it shifts forward, toward your toes, which is exactly why you pitch onto your toes when you stop abruptly. We already met this equation in Section 8.2.2.2, where it is the LIP model in disguise.
+Stand still ($\ddot{x} = 0$) and the ZMP sits exactly under your CoM. Accelerate forward ($\ddot{x} > 0$) and the ZMP shifts *backward*, toward your heels. Brake ($\ddot{x} < 0$) and it shifts forward, toward your toes, which is exactly why you pitch onto your toes when you stop abruptly.
+
+**A connection worth noticing.** Now that the ZMP is defined, we can answer the question left open at the end of Section 8.2.2.2. Take the LIP equation of motion, $\ddot{x} = (g/z\_0)(x - x\_{base})$, and substitute it into the formula above: this gives $x\_{ZMP} = x\_{base}$ exactly. In other words, in the LIP the ZMP sits precisely at the support point. This answers the question: since that point is the foot itself, the LIP motion produces no tipping moment about the foot, and the foot can hold the robot up. The two models are the same statement viewed from opposite ends, one solving for the motion given the foot, the other solving for the foot given the motion.
 
 ##### The stability rule, and what it really means
 
@@ -1000,7 +1017,7 @@ This is the essential difference between the static criterion of Section 8.2.3.1
     style="width: 60%; max-width: 460px; height: auto; border: 1px solid #e5e7eb; border-radius: 8px;">
 
   <figcaption style="max-width: 700px; margin: 0.5rem auto; font-size: 0.9rem; color: #4b5563;">
-    <strong>Figure 13: The CoM projection may leave the support polygon; the ZMP may not.</strong> As the body leans and accelerates forward, its CoM projection (orange) crosses outside the foot, which would be an immediate fall by the static criterion of Section 8.2.3.1. The ZMP (purple) stays inside the foot throughout, so no tipping moment develops and the motion is dynamically stable.
+    <strong>Figure 13: The CoM projection leaves the support polygon while the ZMP stays inside.</strong> As the body leans and accelerates forward, its CoM projection (orange) crosses outside the foot, which would be an immediate fall by the static criterion of Section 8.2.3.1. The ZMP (purple) stays inside the foot throughout, so no tipping moment develops and the motion is dynamically stable.
   </figcaption>
 
 </figure>
@@ -1021,9 +1038,11 @@ A sprinter at the blocks is the extreme case: the body is pitched far forward, t
 
 ##### Related criteria
 
-Two variants appear often enough in the literature to be worth recognizing. The **Foot Rotation Indicator (FRI)** coincides with the ZMP while the foot is flat and stationary, but, unlike the ZMP, is *allowed* to leave the support polygon; how far outside it lies quantifies the rotational acceleration of the foot, making it the natural tool for analyzing a foot that is already tipping. The **Centroidal Moment Pivot (CMP)** is the point where the ground reaction force line would have to intersect the ground for the net moment about the CoM to be zero, and it separates from the CoP exactly when the robot generates angular momentum about its CoM (by swinging its arms, for example). Popovic, Goswami and Herr (2005) give a careful comparison of all three.
+Two variants appear often enough in the literature to be worth recognizing. The **Foot Rotation Indicator (FRI)** coincides with the ZMP while the foot is flat and stationary. Like the fictitious ZMP above, it can lie outside the support polygon, and how far outside it lies quantifies the rotational acceleration of the foot, making it the natural tool for analyzing a foot that is already tipping. The **Centroidal Moment Pivot (CMP)** is the point where the ground reaction force line would have to intersect the ground for the net moment about the CoM to be zero, and it separates from the CoP exactly when the robot generates angular momentum about its CoM (by swinging its arms, for example). Popovic, Goswami and Herr (2005) give a careful comparison of all three.
 
 Finally, a note on terminology: there is real, long-running disagreement in the literature about the precise definition of the ZMP and its relationship to the CoP (Sardain & Bessonnet, 2004, is the standard reference on this). Some authors reserve "ZMP" for the always-inside quantity identical to the CoP; others use it for the computed quantity that may go outside. In this course we use the second convention and call the out-of-polygon case a fictitious ZMP, and in practice the engineering rule, "keep the ZMP inside the support polygon", is the same either way.
+
+*References: Vukobratović, M., & Juričić, D. (1969). Contribution to the Synthesis of Biped Gait. IEEE Transactions on Biomedical Engineering, BME-16(1), 1–6. [doi.org/10.1109/TBME.1969.4502596](https://doi.org/10.1109/TBME.1969.4502596) — Vukobratović, M., & Stepanenko, J. (1972). On the stability of anthropomorphic systems. Mathematical Biosciences, 15(1–2), 1–37. [doi.org/10.1016/0025-5564(72)90061-2](https://doi.org/10.1016/0025-5564(72)90061-2) — Kajita, S., & Espiau, B. (2008). Legged Robots. In Springer Handbook of Robotics, 361–389. — Bellicoso, C. D., Jenelten, F., Fankhauser, P., et al. (2017). Dynamic locomotion and whole-body control for quadrupedal robots. IROS 2017, 3359–3365. [doi.org/10.1109/IROS.2017.8206174](https://doi.org/10.1109/IROS.2017.8206174) — Winkler, A. W., Farshidian, F., Pardo, D., Neunert, M., & Buchli, J. (2017). Fast Trajectory Optimization for Legged Robots Using Vertex-Based ZMP Constraints. IEEE Robotics and Automation Letters, 2(4), 2201–2208. [doi.org/10.1109/LRA.2017.2723931](https://doi.org/10.1109/LRA.2017.2723931)*
 
 <details class="exercise-accordion" markdown="1">
 
@@ -1125,7 +1144,7 @@ During dynamically stable walking, the ground projection of the center of mass m
 
 ##### Question 4: The ZMP stability rule
 
-According to the ZMP criterion, when is a biped's locomotion considered (dynamically) stable?
+According to the ZMP criterion, when is a legged robot's locomotion considered (dynamically) stable?
 
 <label style="display: block;">
   <input type="radio" name="mod3-q3" value="a"> When the ZMP stays inside the support (foot-print) polygon at all times
@@ -1261,7 +1280,7 @@ This is why the DCM is worth monitoring continuously during walking. It converts
 
 The same quantity appears in the literature under several names, which is worth knowing when reading papers. It is called the Divergent Component of Motion (DCM), and equivalently the **extrapolated center of mass (XCoM)**, the latter term being more common in the biomechanics literature on human balance. Both refer to $\xi = x + \dot{x}/\omega$.
 
-The DCM formulation underpins a family of modern biped balance controllers; Takenaka, Matsumoto and Yoshiike (2009) developed it for real-time walking pattern generation, and Englsberger et al. (2014) extended it to handle continuous leg forces during double support and heel-to-toe transitions. We will see in 8.3 how these ideas are embedded inside complete control architectures.
+The DCM formulation underpins a family of modern biped balance controllers; Takenaka, Matsumoto and Yoshiike (2009) developed it for real-time walking pattern generation, and Englsberger et al. (2014) extended it to handle continuous leg forces during double support and heel-to-toe transitions.
 
 <details class="exercise-accordion" markdown="1">
 
@@ -1377,7 +1396,25 @@ Exercise1_stability/
 | 2 | `compute_dcm` | Divergent Component of Motion (Section 8.2.3.3) |
 | 3 | `dcm_footstep_target` | Instantaneous capture-point rule (Section 8.2.3.3) |
 
-**Full environment setup and instructions are in `README.md`** inside the downloaded package.
+##### Environment setup
+
+If you already have the environment of a previous exercise, activate it and install the only extra dependency:
+
+```bash
+pip install pybullet
+```
+
+Otherwise, create a fresh environment in the extracted folder:
+
+```bash
+python3 -m venv env              # Windows: py -m venv env
+source env/bin/activate          # Windows: env\Scripts\activate
+pip install -r requirements.txt
+```
+
+`pybullet_utils`, used by the environment, comes with `pybullet`: it is not a separate package, and `pip install pybullet_utils` fails. On Windows, if `pip` cannot build `pybullet`, install it with conda instead: `conda install -c conda-forge pybullet`.
+
+**The step-by-step instructions are in `README.md`** inside the downloaded package.
 
 </div>
 </details>
@@ -1606,7 +1643,9 @@ The figure is read as follows. The intersection of the return-map curve with the
 
 This is the analytical content behind the shaded region of Figure 8: for each $(k, \alpha\_0)$ pair in that plot, one may construct the corresponding return map and test the two conditions. The band of self-stable parameters is exactly the set for which both hold.
 
-More broadly, return-map analysis is the standard tool for any strictly periodic, impact-driven legged system, including passive-dynamic walkers, and it reappears in 8.3 within the hybrid-zero-dynamics framework for underactuated bipeds.
+More broadly, return-map analysis is the standard tool for any strictly periodic, impact-driven legged system, including passive-dynamic walkers, and it also underlies the hybrid-zero-dynamics framework for underactuated bipeds. It is not specific to two legs: Schmitt and Holmes (2000), for example, analyse the stability of a model of running insects in the horizontal plane.
+
+*Reference: Schmitt, J., & Holmes, P. (2000). Mechanical models for insect locomotion: dynamics and stability in the horizontal plane I. Theory. Biological Cybernetics, 83(6), 501–515. [doi.org/10.1007/s004220000181](https://doi.org/10.1007/s004220000181)*
 
 ---
 
@@ -1620,8 +1659,8 @@ More broadly, return-map analysis is the standard tool for any strictly periodic
 
 Two candidate SLIP parameter sets both produce a periodic hopping solution, i.e. $y\_{i+1} = y\_i = y^\*\_{APEX}$ holds for both. Numerically evaluating the slope of the return map at that fixed point gives:
 
-- Configuration A: $\left.\dfrac{dy\_{i+1}}{dy\_i}\right|\_{y^\*\_{APEX}} = 0.6$
-- Configuration B: $\left.\dfrac{dy\_{i+1}}{dy\_i}\right|\_{y^\*\_{APEX}} = 1.3$
+- Configuration A: $\left.\dfrac{dy\_{i+1}}{dy\_i}\right\vert\_{y^\*\_{APEX}} = 0.6$
+- Configuration B: $\left.\dfrac{dy\_{i+1}}{dy\_i}\right\vert\_{y^\*\_{APEX}} = 1.3$
 
 ##### Question: Which configuration is self-stabilizing?
 
@@ -1754,6 +1793,21 @@ For a periodic hopping motion analyzed with a return map $y\_{i+1}(y\_i)$, the m
 
 </div>
 </details>
+
+---
+
+### Which criterion for which robot?
+
+Now that all four criteria are defined, we can compare them. The right tool depends less on the number of legs itself than on what that number allows: how many feet are on the ground, how large the resulting support region is, and how fast the robot moves.
+
+| Criterion | Bipeds and humanoids | Quadrupeds | Hexapods |
+|---|---|---|---|
+| **Static stability margin** | Only for very slow motion, because a biped spends much of its time on one foot. | The original use: creeping gaits with at least three feet down. | The natural tool: a tripod keeps a support triangle at all times. |
+| **Zero Moment Point** | The classical tool for flat-footed walking. | Used in planners, including on the support line of a trot. | Not covered on this page. |
+| **Capture point / DCM** | Standard for push recovery: where to step next. | A related foot-placement idea treats a stance pair as one virtual leg. | Not covered on this page. |
+| **Return maps** | Running, passive walkers and hybrid zero dynamics. | Through the SLIP, which also describes running dogs (Section 8.2.2.3). | Models of running insects (Schmitt & Holmes, 2000). |
+
+Two patterns stand out. Fewer feet on the ground means smaller support regions, so the controller has to rely on dynamics rather than geometry. And speed has the same effect regardless of the number of legs: a slow hexapod can be analysed with geometry alone, while a fast one, like the running cockroach of 8.1, cannot.
 
 ---
 

@@ -20,19 +20,25 @@ Exercise1_stability/
 
 ## Environment setup
 
-If you have already set up the environment from the Exercises before, simply install the extra dependency:
+If you have already set up the environment of a previous exercise, activate it and install the only extra dependency:
 
 ```bash
-pip install pybullet pybullet_utils
+pip install pybullet
 ```
 
 Otherwise, create a fresh virtual environment:
 
 ```bash
-python -m venv env
+python3 -m venv env              # Windows: py -m venv env
 source env/bin/activate          # Windows: env\Scripts\activate
 pip install -r requirements.txt
 ```
+
+Notes:
+
+- `pybullet_utils`, used by `lip_env.py`, is installed together with `pybullet`. It is not a separate package on PyPI, so do not install it on its own.
+- On macOS and Linux the command may be `python3` rather than `python`. Once the environment is activated, `python` works.
+- On Windows, `pip` may need to compile `pybullet` and fail without the Microsoft C++ Build Tools. In that case, install it with conda instead: `conda install -c conda-forge pybullet`.
 
 ## Running the exercise
 

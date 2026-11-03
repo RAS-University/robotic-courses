@@ -70,7 +70,7 @@ nav_exclude: true
 
 ### Prerequisites
 
-To get the most out of this Central Pattern Generator module, it is expected that you have:
+To get the most out of this Legged Locomotion module, it is expected that you have:
 
 - Basic knowledge of linear algebra, differential equations, and feedback control
 - Familiarity with fundamental concepts in robotics, kinematics, and dynamics, robot control including model predictive control (See [Robotics Foundation Courses](https://www.ieee-ras.org/ras-university/?ras_page=docs/robotic_foundation_chap0-3))
@@ -80,11 +80,9 @@ To get the most out of this Central Pattern Generator module, it is expected tha
 
 Legged locomotion enables robots to move across uneven terrain, stairs, obstacles, and other environments that are difficult for wheeled platforms. This capability is becoming increasingly relevant as industry shifts from fixed robots in structured factories toward mobile systems operating in uncertain, human-centered, and outdoor environments.
 
-A central challenge is generating stable, coordinated, and adaptable rhythmic motion. Central Pattern Generators (CPGs) provide a bio-inspired solution by producing oscillatory signals that can coordinate multiple legs and generate gaits such as walking, trotting, and bounding. Their compact structure also makes them suitable for real-time control, gait transitions, and integration with sensory feedback.
+This course presents tools and methods in legged locomotion, from a short history, to models and criteria used in legged locomotion control, to different control methods, and finally examples using reinforcement learning. It prepares students to understand how dynamics, feedback, rhythmic control, and learning can be combined to create robust locomotion systems for emerging robotic applications.
 
-This course develops these ideas progressively, from single-leg modeling and force control to quadruped locomotion, CPG-based gait generation, and reinforcement learning. It prepares students to understand how dynamics, feedback, rhythmic control, and learning can be combined to create robust locomotion systems for emerging robotic applications.
-
-Here is a video to for you to explore Anymal, a legged robot developped by Anybotics a spin-off from ETH Zurich :
+Here is a video for you to explore ANYmal, a legged robot developed by ANYbotics, a spin-off from ETH Zurich:
 
 <div style="text-align: center;">
   <iframe
@@ -103,11 +101,13 @@ ANYmal is a quadruped robot built for legged locomotion research. It walks, clim
 
 ---
 
-##  Module 0 : A brief history of legged robots
+##  Module 1 : A brief history of legged robots
 
-Before we model a single leg, it is worth knowing where legged machines come from. Almost every design decision made in the rest of this course, how many legs, how many joints per leg, rigid or compliant links, which actuator technology, was already explored by the machines below. Their successes and their failures explain why modern quadrupeds look the way they do.
+Before we model a single leg, it is worth knowing where legged machines come from. Almost every design decision made in the rest of this course, how many legs, how many joints per leg, rigid or compliant links, which actuator technology, was already explored by the machines below. Their successes and their failures explain why modern legged robots look the way they do.
 
-Studying legged locomotion is far older than robotics: Aristotle (384-322 BC) already reasoned about the forces an animal pushes against in *De Motu Animalium*, and Eadweard Muybridge (1830-1904) settled long-running disputes about footfall sequences with the first systematic stop-motion photography of animals in motion, the direct ancestor of the footfall diagrams of Module 2.
+> **A note on this history.** Any history of a technology is selective, and this one is no exception: it is necessarily incomplete, and the choice of which machines, dates and ideas to include reflects the perspective of its authors. If you think an important piece of work, a date, or a research group is missing or misrepresented, please <a href="mailto:ras@ieee.org,aude.billard@epfl.ch">send us your feedback</a> so that we can complete it.
+
+Studying legged locomotion is far older than robotics: Aristotle (384-322 BC) already reasoned about the forces an animal pushes against in *De Motu Animalium*, and Eadweard Muybridge (1830-1904) settled long-running disputes about footfall sequences with the first systematic stop-motion photography of animals, and of humans, in motion, the direct ancestor of the footfall diagrams of Module 3.
 
 <figure style="margin: 1.5rem auto; text-align: center;">
 
@@ -137,40 +137,43 @@ Studying legged locomotion is far older than robotics: Aristotle (384-322 BC) al
   </div>
 
   <figcaption style="max-width: 850px; margin: 0.5rem auto;">
-    <strong>Figure 0.1 : Two early studies of animal locomotion.</strong>
+    <strong>Figure 1.1 : Two early studies of animal locomotion.</strong>
     Nussbaum et al. (1985); Muybridge (1969).
   </figcaption>
 
 </figure>
 
-What animals do so easily is negotiate terrain through discrete footholds: only a few viable contact points are needed, not a continuous path. That is the property that motivates legged machines, and the price is many degrees of freedom, non-linear dynamics, intermittent contact, and a permanent balance problem. The rest of this module is the history of paying that price with the technology available at the time.
+What animals do so easily is negotiate terrain through discrete footholds: only a few viable contact points are needed, not a continuous path. That is the property that motivates legged machines, and the price is many degrees of freedom, non-linear dynamics, intermittent contact, and a permanent balance problem.
 
-### 1. Milestones in the development of legged robots
+Legged robots have followed three largely separate lines of development, each inspired by a different group of animals. The rest of this module therefore treats them one at a time: **quadrupeds**, **hexapods**, and **bipeds**. For each group, we first look at what biology taught us about how the animals move, then at how robots were designed, and finally at how they were controlled. Keeping design and control apart matters, because progress in one has often been independent of progress in the other.
 
-The table below, from Raibert's 1986 survey, is a compact map of the field's first 140 years. It is worth scanning once now and returning to as the rest of this module fills in the entries.
+### A. Quadrupeds
 
-<figure style="margin: 1.5rem auto; text-align: center;">
+The earliest legged machines imitated four-legged animals such as the horse, and quadrupeds remain the most common legged robots today.
 
-  <img
-    src="{{ '/assets/images/locomotion/history/hist_milestones.png' | relative_url }}"
-    alt="Table listing milestones in the development of legged robots from 1850 to 1983, with year, author, and a short description of each machine"
-    style="width: 48%; max-width: 560px; height: auto;">
+#### A.1 What the animals had already solved
 
-  <figcaption style="max-width: 750px; margin: 0.5rem auto;">
-    <strong>Figure 0.2 : Milestones in the development of legged robots.</strong>
-  </figcaption>
+Every decision a designer faces, how the leg attaches to the body, how many segments it has, which way the joints bend, whether the trunk is rigid, what the foot looks like, was settled long ago in animals. Fukuhara, Gunji and Masuda (2022) compare the anatomy of quadruped animals with that of modern quadruped robots, and the differences are systematic rather than accidental:
 
-</figure>
+| Design question | What animals do | What robots do |
+|---|---|---|
+| How does the leg attach to the trunk? | The hind leg is bolted to the pelvis through a ball-and-socket hip, so the push against the ground goes straight into the body. The front leg has no such bony attachment: in mammals the shoulder blade is slung in muscle and slides along the ribcage, which extends the reach of the limb. | All four legs are attached rigidly, and usually identically, to the trunk. |
+| How many segments, and are they elastic? | Three segments, moved by muscles that span two joints at once. Roughly half the limb muscles in humans are of this kind. They store and return energy, couple the joints mechanically, and react to a disturbance faster than any feedback loop. | Two or three rigid links, occasionally with a single spring imitating the muscle that couples knee and ankle. |
+| Which way do the joints bend? | Front and hind legs bend in opposite directions. | Often both backwards, which keeps the legs from colliding on stairs, although an elbow-backward and knee-forward arrangement tests as more stable. |
+| Rigid trunk or flexible spine? | It depends on the animal. A cheetah has a long, flexible lower back that bends vertically and lengthens the stride; an elephant or a rhinoceros has a short one and an almost rigid trunk. | Nearly always one rigid box, because it has to hold the batteries and electronics: closer to the rhinoceros than to the cheetah. |
+| What is the foot? | An articulated, compliant structure that also grips, feels the ground, and in many species manipulates objects. | Usually a ball. |
 
-A few patterns are already visible in this list:
+Two of these deserve a closer look, because they recur throughout this course.
 
-- The earliest entries (Chebyshev 1850, Rygg 1893) are pure mechanisms: a linkage converts one rotational input into a walking motion. There is no control.
-- From the 1960s onward the entries split into human-driven hydraulic machines (Mosher 1968, Bucyrus-Erie 1969, Sutherland 1983) and computer-controlled walkers (Frank and McGhee 1968, McGhee 1977, Gurfinkel 1977).
-- Only around 1980 do entries about dynamics and balance appear (Kato 1980, Matsuoka 1980, Miura and Shimoyama 1981, Raibert), which is when legged robots stop merely stepping and start running.
+The first is **elasticity in the leg**. A muscle that spans two joints, such as the calf muscle that bends the knee while it straightens the ankle, makes the joints move together without any controller deciding that they should. The same muscle stores energy at touch-down and returns it at push-off. Horses and giraffes go further: a hook on the kneecap locks the knee so that the animal can stand, and even sleep, at almost no muscular cost. The robotic equivalents, springs in parallel with the motor and pantograph legs, appear repeatedly in the machines below.
 
-*References: Raibert, M. H. (1986). Legged Robots. Commun. ACM, 29(6), 499–514. [doi.org/10.1145/5948.5950](https://doi.org/10.1145/5948.5950) — Silva, M. F., & Tenreiro Machado, J. A. (2007). A Historical Perspective of Legged Robots. Journal of Vibration and Control, 13(9–10), 1447–1486. [doi.org/10.1177/1077546307078276](https://doi.org/10.1177/1077546307078276) — Bekey, G. A. (2005). Autonomous Robots: From Biological Inspiration to Implementation and Control. MIT Press.*
+The second is the **head, neck and tail**, which robots tend to leave out. A mammal's neck has about eight joints and a bird's has up to twenty-seven, against roughly three in a robot; it aims the animal's sensors, doubles as a manipulator, and, nodding in time with the stride, moves the centre of mass so that walking costs less energy. A tail, swung in flight, produces the reaction torque that keeps the body from tumbling.
 
-### 2. Mechanisms without control : Rygg's mechanical horse, 1893
+The authors' wider point is that robots are assembled from parts that each do one job, whereas one animal part does several depending on the situation: the same lion forelimb that carries weight in stance grabs prey when it is off the ground. We will meet this difference again at the end of this module.
+
+None of this anatomy, however, is where legged machines began. The first ones copied what an animal looks like while walking, not how it is built.
+
+#### A.2 Mechanisms without control : Rygg's mechanical horse, 1893
 
 L. A. Rygg patented a human-powered mechanical horse in 1893: pedals drove a gear train and linkages that converted the rider's rotational input into a quadruped walking motion. There was no actuator and no controller, the gait was entirely encoded in the geometry of the linkage. It is not clear that the machine was ever constructed.
 
@@ -182,12 +185,12 @@ L. A. Rygg patented a human-powered mechanical horse in 1893: pedals drove a gea
     style="width: 38%; max-width: 440px; height: auto;">
 
   <figcaption style="max-width: 750px; margin: 0.5rem auto;">
-    <strong>Figure 0.3 : The Mechanical Horse, patented by L. A. Rygg, 1893 (US patent 491,927).</strong>
+    <strong>Figure 1.2 : The Mechanical Horse, patented by L. A. Rygg, 1893 (US patent 491,927).</strong>
   </figcaption>
 
 </figure>
 
-This is the extreme end of a trade-off you will meet repeatedly: put the gait in the mechanism, or put it in the controller. Rygg's design is 100% mechanism. Modern quadrupeds sit at the other end, with the mechanism reduced to a simple articulated leg and the gait generated in software, which is precisely what Central Pattern Generators do in Module 3.
+This is the extreme end of a trade-off you will meet repeatedly: put the gait in the mechanism, or put it in the controller. Rygg's design is 100% mechanism. Modern quadrupeds sit at the other end, with the mechanism reduced to a simple articulated leg and the gait generated in software.
 
 <!-- VIDEO SLOT:
 No footage exists for Rygg's mechanical horse (it was most likely never built).
@@ -205,7 +208,7 @@ If you find or produce an animation of the linkage, embed it here:
 </div>
 -->
 
-### 3. Human in the loop : the GE walking truck, 1968
+#### A.3 Human in the loop : the GE walking truck, 1968
 
 Ralph Mosher's quadruped at General Electric (also known as the **Cybernetic Anthropomorphous Machine**, CAM) was a four-legged, hydraulically actuated vehicle about 3 m tall and weighing over a tonne. The driver controlled it with four handles and pedals hydraulically coupled to the four legs: the operator's own limbs generated the coordination pattern, and force feedback let him feel the ground through the machine.
 
@@ -217,7 +220,7 @@ Ralph Mosher's quadruped at General Electric (also known as the **Cybernetic Ant
     style="width: 48%; max-width: 560px; height: auto;">
 
   <figcaption style="max-width: 750px; margin: 0.5rem auto;">
-    <strong>Figure 0.4 : The GE walking truck (Ralph Mosher, General Electric, ~1968).</strong>
+    <strong>Figure 1.3 : The GE walking truck (Ralph Mosher, General Electric, ~1968).</strong>
     Photograph courtesy of the General Electric Research and Development Center, reproduced in Raibert (1986).
   </figcaption>
 
@@ -238,313 +241,7 @@ Note two things in the footage: the machine really does cross obstacles no wheel
 
 *Source: "GE Walking Truck – Cybernetic Anthropomorphous Machine (CAM) 1969," YouTube ([youtube.com/watch?v=ZMGCFLEYakM](https://www.youtube.com/watch?v=ZMGCFLEYakM)).*
 
-### 4. The first computer-controlled walkers
-
-#### 4.1 McGhee's hexapods, 1970–1980
-
-Robert McGhee's group at Ohio State University built a series of **hexapods** driven by electric motors through worm gears. The OSU hexapod (1976) was the first machine whose leg coordination was entirely digital, with on-board sensing: strain gauges on the legs, contact sensors to stop the descent of a foot, and a gyroscope to hold the chassis attitude constant.
-
-<figure style="margin: 1.5rem auto; text-align: center;">
-
-  <img
-    src="{{ '/assets/images/locomotion/history/hist_osu_hexapod.png' | relative_url }}"
-    alt="Photograph of the 1976 Ohio State University hexapod walking machine in a laboratory, six legs with worm-gear actuators and on-board electronics"
-    style="width: 52%; max-width: 620px; height: auto;">
-
-  <figcaption style="max-width: 750px; margin: 0.5rem auto;">
-    <strong>Figure 0.5 : The OSU hexapod (Ohio State University, McGhee, 1976).</strong>
-    Legs of 40 + 50 cm; 18 actuators using worm gears; fully digital coordination.
-  </figcaption>
-
-</figure>
-
-Six legs are a deliberate choice here: with six legs a machine can always keep three feet down in a statically stable tripod, so balance is a geometric constraint rather than a dynamics problem. Much of the difficulty of quadruped and biped control disappears, at the cost of weight, actuator count, and speed. You will see the formal version of this argument in Module 2, under static versus dynamic stability.
-
-<!-- VIDEO SLOT:
-Add a video of the OSU hexapod here if you find suitable footage.
-
-<div style="text-align: center;">
-  <iframe
-    width="700"
-    height="394"
-    src="https://www.youtube.com/embed/VIDEO_ID"
-    title="TITLE"
-    frameborder="0"
-    allowfullscreen>
-  </iframe>
-</div>
--->
-
-*Further reading: [cyberneticzoo.com/walking-machines/1976-osu-hexapod-mcghee-american/](http://cyberneticzoo.com/walking-machines/1976-osu-hexapod-mcghee-american/)*
-
-#### 4.2 The Adaptive Suspension Vehicle, 1984
-
-Also from McGhee's group at Ohio State, the **Adaptive Suspension Vehicle (ASV)** was a 2'700 kg hydraulically actuated hexapod capable of carrying a human operator over rough terrain. Each leg is a **pantograph**: a planar linkage that decouples the vertical and horizontal motion of the foot, so that a simple actuator command maps onto a simple foot displacement. This is mechanical design used to *simplify the control problem*, the same philosophy as Rygg's linkage, but now combined with a computer.
-
-<figure style="margin: 1.5rem auto; text-align: center;">
-
-  <img
-    src="{{ '/assets/images/locomotion/history/hist_asv.png' | relative_url }}"
-    alt="Photograph of the Adaptive Suspension Vehicle, a large six-legged hydraulic walking machine with pantograph legs, standing in a workshop"
-    style="width: 52%; max-width: 620px; height: auto;">
-
-  <figcaption style="max-width: 750px; margin: 0.5rem auto;">
-    <strong>Figure 0.6 : The Adaptive Suspension Vehicle (McGhee and Waldron, Ohio State University, 1984).</strong>
-    2'700 kg, hydraulic actuation, six pantograph legs, carries a human operator.
-  </figcaption>
-
-</figure>
-
-<div style="text-align: center;">
-  <iframe
-    width="700"
-    height="394"
-    src="https://www.youtube.com/embed/DIiD1JimBXQ"
-    title="OSU Adaptive Suspension Vehicle"
-    frameborder="0"
-    allowfullscreen>
-  </iframe>
-</div>
-
-Watch the machine cross uneven outdoor terrain: the body glides almost horizontally while the legs absorb the terrain profile underneath. Decoupling body motion from foot placement is still the objective of every modern quadruped controller.
-
-*Source: "OSU Adaptive Suspension Vehicle," YouTube ([youtube.com/watch?v=DIiD1JimBXQ](https://www.youtube.com/watch?v=DIiD1JimBXQ)).*
-
-#### 4.3 Odetics, 1980s
-
-Odetics, a company in California, built the **ODEX** series of hexapods for the inspection of power plants. The design objective was different from the ASV's: instead of open terrain, ODEX had to move inside man-made structures, including narrow passages, which is why the legs fold radially around a central column and the whole machine can change its footprint. It could be fitted with a manipulator, and despite weighing only about 300 lb (roughly 135 kg) it could carry loads far heavier than itself.
-
-<figure style="margin: 1.5rem auto; text-align: center;">
-
-  <div style="
-    display: flex;
-    justify-content: center;
-    gap: 24px;
-    align-items: flex-end;
-    flex-wrap: wrap;" >
-
-  <div style="width: 27%; min-width: 200px;">
-      <img
-        src="{{ '/assets/images/locomotion/history/hist_odex_standing.png' | relative_url }}"
-        alt="Odetics ODEX hexapod robot standing with its six legs folded radially around a central cylindrical body topped by a spherical sensor dome"
-        style="width: 100%; height: auto;">
-      <p><strong>(a) ODEX, radial leg arrangement</strong></p>
-  </div>
-
-  <div style="width: 45%; min-width: 260px;">
-      <img
-        src="{{ '/assets/images/locomotion/history/hist_odex_truck.png' | relative_url }}"
-        alt="Photograph of ODEX I walking with an alternating tripod gait while carrying a 600 pound payload, next to a pickup truck for scale"
-        style="width: 100%; height: auto;">
-      <p><strong>(b) ODEX I carrying a payload</strong></p>
-  </div>
-
-  </div>
-
-  <figcaption style="max-width: 850px; margin: 0.5rem auto;">
-    <strong>Figure 0.7 : The Odetics ODEX hexapod, designed for inspection inside man-made structures.</strong>
-    (b) ODEX I walking with an alternating tripod gait while carrying a 600 pound payload on its head.
-  </figcaption>
-
-</figure>
-
-<div style="text-align: center;">
-  <iframe
-    width="700"
-    height="394"
-    src="https://www.youtube.com/embed/U9wZAjS1TKU"
-    title="Odex Functionoid 6-legged mobile robot (1984)"
-    frameborder="0"
-    allowfullscreen>
-  </iframe>
-</div>
-
-*Source: "Odex 'Functionoid' 6-legged mobile robot (1984)," YouTube ([youtube.com/watch?v=U9wZAjS1TKU](https://www.youtube.com/watch?v=U9wZAjS1TKU)).*
-
-*Reference: Bartholet, S. J. (1987). The Evolution of Odetics Walking Machine Technology. In Mobile Robots I (Vol. 0727, pp. 25–32). SPIE. [doi.org/10.1117/12.937781](https://doi.org/10.1117/12.937781)*
-
-### 5. Bipeds : Waseda University, 1967 – now
-
-While Ohio State was adding legs to buy static stability, Ichiro Kato's group at Waseda University in Japan went the other way and tackled the hardest case: two legs. The WL (Waseda Leg) series began in 1967 with pneumatically actuated pedipulators and evolved through decades into the WABIAN humanoids. Waseda is where **quasi-dynamic walking**, and much of the ZMP-based balance theory that dominated humanoid robotics for thirty years, was developed.
-
-<figure style="margin: 1.5rem auto; text-align: center;">
-
-  <div style="
-    display: flex;
-    justify-content: center;
-    gap: 24px;
-    align-items: center;
-    flex-wrap: wrap;" >
-
-  <div style="width: 58%; min-width: 300px;">
-      <img
-        src="{{ '/assets/images/locomotion/history/hist_waseda_early.png' | relative_url }}"
-        alt="Three black and white photographs of early Waseda biped machines: a pneumatic pedipulator, and two early WL series walking robots with external cabling"
-        style="width: 100%; height: auto;">
-      <p><strong>(a) Early WL-series machines</strong></p>
-  </div>
-
-  <div style="width: 22%; min-width: 160px;">
-      <img
-        src="{{ '/assets/images/locomotion/history/hist_wabian.png' | relative_url }}"
-        alt="Colour photograph of the WABIAN humanoid robot from Waseda University walking, seen from behind"
-        style="width: 100%; height: auto;">
-      <p><strong>(b) WABIAN</strong></p>
-  </div>
-
-  </div>
-
-  <figcaption style="max-width: 850px; margin: 0.5rem auto;">
-    <strong>Figure 0.8 : Fifty years of biped robots at Waseda University: the WL and WABIAN families.</strong>
-  </figcaption>
-
-</figure>
-
-<div style="text-align: center;">
-  <iframe
-    width="700"
-    height="394"
-    src="https://www.youtube.com/embed/n0oL1sHAKwE"
-    title="Robots of Waseda: WABOT-1"
-    frameborder="0"
-    allowfullscreen>
-  </iframe>
-</div>
-
-WABOT-1 (1973), built on the WL legs, is generally considered the first full-scale anthropomorphic robot. The walking is slow and flat-footed: the robot moves its centre of mass carefully from one support polygon to the next so that it is statically stable at every instant. Compare this to the Raibert machines in the next section, which are almost never statically stable and rely entirely on their dynamics.
-
-*Source: "Robots of Waseda: WABOT-1," YouTube ([youtube.com/watch?v=n0oL1sHAKwE](https://www.youtube.com/watch?v=n0oL1sHAKwE)).*
-
-*Reference: Lim, H., & Takanishi, A. (2007). Biped walking robots created at Waseda University: WL and WABIAN family. Philosophical Transactions of the Royal Society A, 365(1850), 49–64. See also [humanoid.waseda.ac.jp/booklet/kato_4.html](http://www.humanoid.waseda.ac.jp/booklet/kato_4.html)*
-
-### 6. Dynamic locomotion : Raibert's machines, 1980–1990
-
-Marc Raibert, first at Carnegie Mellon and then at the famous **MIT Leg Laboratory**, produced the decisive break with static walking. His machines hop and run: they spend most of the cycle in flight or on a single foot, and they are stable only in the sense that the *cycle* is stable, never the instantaneous posture.
-
-<figure style="margin: 1.5rem auto; text-align: center;">
-
-  <div style="
-    display: flex;
-    justify-content: center;
-    gap: 24px;
-    align-items: center;
-    flex-wrap: wrap;" >
-
-  <div style="width: 32%; min-width: 200px;">
-      <img
-        src="{{ '/assets/images/locomotion/history/hist_raibert_hopper.png' | relative_url }}"
-        alt="Photograph of Raibert's 3D one-leg hopping machine, a single telescopic leg with a body frame and gimbal"
-        style="width: 100%; height: auto;">
-      <p><strong>(a) 3D one-leg hopper</strong></p>
-  </div>
-
-  <div style="width: 46%; min-width: 260px;">
-      <img
-        src="{{ '/assets/images/locomotion/history/hist_raibert_quadruped.png' | relative_url }}"
-        alt="Photograph of Raibert's four-legged running machine with telescopic legs and hydraulic actuation"
-        style="width: 100%; height: auto;">
-      <p><strong>(b) Four-legged running machine</strong></p>
-  </div>
-
-  </div>
-
-  <figcaption style="max-width: 850px; margin: 0.5rem auto;">
-    <strong>Figure 0.9 : Raibert's legged machines (CMU and the MIT Leg Laboratory, 1980–1990).</strong>
-  </figcaption>
-
-</figure>
-
-Raibert's celebrated result is that running can be controlled by three nearly decoupled loops: one regulating hopping height (energy injected during stance), one regulating forward speed (through where the foot is placed at touch-down), and one regulating body attitude (through hip torque during stance). A behaviour that looks impossibly complex reduces to three simple regulators, because the mechanics do most of the work.
-
-<div style="text-align: center;">
-  <iframe
-    width="700"
-    height="394"
-    src="https://www.youtube.com/embed/XFXj81mvInc"
-    title="Robots from MIT's Leg Lab"
-    frameborder="0"
-    allowfullscreen>
-  </iframe>
-</div>
-
-Many of these ideas went on to found **Boston Dynamics**, and we will return to these machines later in the course when we study force control and dynamic gaits.
-
-*Source: "Robots from MIT's Leg Lab," YouTube ([youtube.com/watch?v=XFXj81mvInc](https://www.youtube.com/watch?v=XFXj81mvInc)).*
-
-*Reference: Raibert, M. H. (1986). Legged Robots. Commun. ACM, 29(6), 499–514. [doi.org/10.1145/5948.5950](https://doi.org/10.1145/5948.5950)*
-
-### 7. Passive walkers : locomotion (almost) for free, 1990 – now
-
-Tad McGeer's work on **passive dynamic walking** made the opposite point to Raibert's, and made it just as forcefully. A carefully proportioned pair of legs placed on a shallow slope will walk down it in a stable periodic gait with no motors, no sensors, no controller and no battery: gravity supplies the energy and the natural pendulum dynamics of the limbs supply the coordination.
-
-<figure style="margin: 1.5rem auto; text-align: center;">
-
-  <div style="
-    display: flex;
-    justify-content: center;
-    gap: 24px;
-    align-items: flex-end;
-    flex-wrap: wrap;" >
-
-  <div style="width: 32%; min-width: 200px;">
-      <img
-        src="{{ '/assets/images/locomotion/history/hist_mcgeer.png' | relative_url }}"
-        alt="Photograph of McGeer's passive dynamic walker, an unpowered pair of jointed legs with curved feet standing on a slope"
-        style="width: 100%; height: auto;">
-      <p><strong>(a) McGeer's passive walker</strong></p>
-  </div>
-
-  <div style="width: 30%; min-width: 190px;">
-      <img
-        src="{{ '/assets/images/locomotion/history/hist_cornell_ranger.png' | relative_url }}"
-        alt="Photograph of the Cornell Ranger, a four-legged minimally actuated walking robot with thin legs and orange handles on top"
-        style="width: 100%; height: auto;">
-      <p><strong>(b) Cornell Ranger, 2011</strong></p>
-  </div>
-
-  </div>
-
-  <figcaption style="max-width: 850px; margin: 0.5rem auto;">
-    <strong>Figure 0.10 : Passive dynamic walking and its descendants.</strong>
-  </figcaption>
-
-</figure>
-
-<div style="text-align: center;">
-  <iframe
-    width="700"
-    height="394"
-    src="https://www.youtube.com/embed/e2Q2Lx8O6Cg"
-    title="Passive dynamic walking robot with knees (Collins, Wisse, Ruina)"
-    frameborder="0"
-    allowfullscreen>
-  </iframe>
-</div>
-
-Walking without control and without a battery. This is the three-dimensional passive-dynamic walker with two legs and knees of Collins, Wisse and Ruina.
-
-*Source: "Steve Collins' Passive Dynamic Robot," YouTube ([youtube.com/watch?v=e2Q2Lx8O6Cg](https://www.youtube.com/watch?v=e2Q2Lx8O6Cg)).*
-
-Adding a minimal amount of actuation to a passive design, just enough to replace the energy lost at foot impact, gives extraordinarily efficient walkers. The **Cornell Ranger** walked 40.5 miles (about 65 km) non-stop on a single battery charge in 2011.
-
-<div style="text-align: center;">
-  <iframe
-    width="700"
-    height="394"
-    src="https://www.youtube.com/embed/rJ56d1UTlKQ"
-    title="Cornell Ranger 2011 - Marathon Walking Robot"
-    frameborder="0"
-    allowfullscreen>
-  </iframe>
-</div>
-
-*Source: "Cornell Ranger 2011 – Marathon Walking Robot," YouTube ([youtube.com/watch?v=rJ56d1UTlKQ](https://www.youtube.com/watch?v=rJ56d1UTlKQ)).*
-
-The lesson to carry into the rest of the course is that the body is part of the controller. Link lengths, mass distribution, foot shape and compliance are not fixed constraints to be compensated for, they are design variables that determine how much work the controller has to do. This is exactly the perspective behind the CPG approach in Module 3: an oscillator that entrains with the natural dynamics of the body, rather than a trajectory imposed on it.
-
-*Reference: McGeer, T. (1990). Passive dynamic walking. International Journal of Robotics Research, 9(2), 62–82. — Collins, S. H., Wisse, M., & Ruina, A. (2001). A Three-Dimensional Passive-Dynamic Walking Robot with Two Legs and Knees. International Journal of Robotics Research, 20(2), 607–615.*
-
-### 8. Sprawling quadrupeds : the TITAN series, 1976 – now
+#### A.4 Sprawling quadrupeds : the TITAN series, 1976 – now
 
 Shigeo Hirose's laboratory at the Tokyo Institute of Technology has produced the **TITAN** series of quadrupeds for nearly fifty years, and is known for exceptionally creative mechanical design. Its machines typically use a **sprawling posture**, with the legs extending sideways from the body as in a reptile rather than beneath it as in a mammal. The sprawling posture lowers the centre of mass and widens the support polygon, which buys stability, at the cost of larger joint torques to hold the body up.
 
@@ -576,7 +273,7 @@ Shigeo Hirose's laboratory at the Tokyo Institute of Technology has produced the
   </div>
 
   <figcaption style="max-width: 850px; margin: 0.5rem auto;">
-    <strong>Figure 0.11 : The TITAN quadrupeds of Hirose's laboratory, Tokyo Institute of Technology.</strong>
+    <strong>Figure 1.4 : The TITAN quadrupeds of Hirose's laboratory, Tokyo Institute of Technology.</strong>
   </figcaption>
 
 </figure>
@@ -594,26 +291,447 @@ Shigeo Hirose's laboratory at the Tokyo Institute of Technology has produced the
 
 *Source: "TITAN-XIII : Sprawling-type Quadruped Robot," YouTube ([youtube.com/watch?v=xuSAidTF5Jk](https://www.youtube.com/watch?v=xuSAidTF5Jk)).*
 
-*References: Arikawa, K., & Hirose, S. (1996). Development of quadruped walking robot TITAN-VIII. IROS '96, Vol. 1, 208–214. [doi.org/10.1109/IROS.1996.570670](https://doi.org/10.1109/IROS.1996.570670) — Kitano, S., Hirose, S., Endo, G., & Fukushima, E. F. (2013). Development of lightweight sprawling-type quadruped robot TITAN-XIII and its dynamic walking. IROS 2013, 6025–6030.*
+The sprawling posture is not a robotics invention. It is the posture of the first terrestrial vertebrates, and it is still used today by salamanders, lizards and crocodiles, whereas mammals adopted an erect posture with the limbs under the body. Ijspeert (2020) reviews this branch of locomotion and describes the same trade-off the TITAN machines make: a sprawling animal has a large support polygon and a low centre of mass, which makes balance easy, while an erect mammalian quadruped has a small support polygon and a high centre of mass. TITAN-XIII appears in that review as an example of a quadruped that adopts a sprawling posture purely to gain stability.
 
-### 9. Legged robots today
+Sprawling animals, however, do something the TITAN robots cannot: they bend their trunk and tail. A salamander walks with an S-shaped wave of lateral bending along its body, timed so that a leg in swing reaches furthest forward when the body is bent away from it, and that body movement contributes to the stride. Measured with the tools of Module 3, salamanders use a lateral-sequence walk when moving slowly and a walking trot when moving faster, in both cases with duty factors of roughly 60 to 80 %. Robots with an articulated spine, such as the Pleurobot of Ijspeert's laboratory, were built to reproduce these movements and to test how they are generated.
 
-Legged robots left the laboratory in the last fifteen years. The figure below collects some of the platforms that are, or were, commercially available.
+#### A.5 Dynamic running on four legs : Raibert's quadruped, 1980s
+
+Marc Raibert's group, first at Carnegie Mellon and then at the **MIT Leg Laboratory**, extended its work on dynamic hopping (see C.5) to four legs. Its four-legged running machine treated each pair of legs that strike the ground together as a single "virtual leg", so that the control principles developed for one-legged hopping could be reused for trotting, pacing and bounding.
 
 <figure style="margin: 1.5rem auto; text-align: center;">
 
   <img
-    src="{{ '/assets/images/locomotion/history/hist_commercial.png' | relative_url }}"
-    alt="Collage of commercial legged robots: Asimo and Qrio humanoids, Aibo, Rhex, Minitaur, ANYmal, A1 and Laikago quadrupeds, Cassie biped, Vision 60 and Spot quadrupeds"
-    style="width: 85%; max-width: 900px; height: auto;">
+    src="{{ '/assets/images/locomotion/history/hist_raibert_quadruped.png' | relative_url }}"
+    alt="Photograph of Raibert's four-legged running machine with telescopic legs and hydraulic actuation"
+    style="width: 46%; max-width: 560px; height: auto;">
 
-  <figcaption style="max-width: 850px; margin: 0.5rem auto;">
-    <strong>Figure 0.12 : Some commercial legged robots.</strong>
+  <figcaption style="max-width: 750px; margin: 0.5rem auto;">
+    <strong>Figure 1.5 : Raibert's four-legged running machine (CMU and the MIT Leg Laboratory).</strong>
   </figcaption>
 
 </figure>
 
-Humanoids in particular have gone from a handful of research platforms to a crowded commercial field in only a few years.
+Many of these ideas went on to found **Boston Dynamics**, and we will return to these machines later in the course when we study force control and dynamic gaits.
+
+#### A.6 Quadrupeds today : from the laboratory to the market, 2000 – now
+
+Raibert's machines proved that a four-legged robot could run, but they were laboratory prototypes, tethered to hydraulic pumps and computers. **BigDog**, built by Boston Dynamics with DARPA funding and shown in the mid-2000s, took the next step: a gasoline engine drove its hydraulic actuators, so it carried its own power and could walk outdoors over rocks, mud and snow. In the research literature, however, what happened next was quiet for a long time and then very fast. In a systematic survey of the literature from 2000 to 2023, Hamrani et al. (2024) find few publications on quadrupeds until about 2018, and a steep rise afterwards. The commercial machines listed at the end of this module are the result of those last few years.
+
+Four developments made it possible.
+
+**Actuation :** The hydraulics that gave BigDog its power were heavy and hard to maintain. They were gradually replaced by electric actuators with a high torque per unit of mass, used in two families: the *series-elastic* actuator, which places a spring between motor and joint so that impacts are absorbed and contact forces can be measured from the spring's deflection, as on ANYmal; and the *quasi-direct-drive* actuator, which keeps the gear ratio low so that the motor can be back-driven by the ground, as on the MIT Cheetah. Both replace in hardware what earlier machines had to compensate for in software. We return to the consequences of this choice in Section 3 of Module 2.
+
+**Design :** Surveying the field, Hamrani et al. sort quadrupeds into bio-inspired machines that copy an animal's anatomy, such as Spot with its segmented legs or the MIT Cheetah with its actuated spine; mechanically simplified machines, built from off-the-shelf parts and 3-D printed pieces for teaching and research; modular machines whose limbs can be rearranged; robots specialised for one task, such as climbing or carrying; and soft robots whose legs are elastomer rather than metal. The mechanism-versus-controller trade-off of A.2 is still being made, only with a wider choice of hardware.
+
+**Control :** This is where the change is largest, and most of it is studied later in this course:
+
+- A **PID controller** on each joint, of the kind you will write in Module 2, is still the innermost loop of almost every one of these robots. It is simple and reliable, but on its own it cannot reason about balance.
+- Around it sits a layer that decides where to put the feet and how to move the body. The reduced models and stability criteria it uses, the inverted pendulum, the zero-moment point and the capture point, are the subject of 8.2. This layer often uses **model predictive control**, which plans a short window of future motion and re-plans continuously.
+- **Reinforcement learning** now competes with model-based control: a policy trained in simulation is transferred to the robot. An early example is a Sony Aibo whose gait was tuned by policy-gradient learning in three hours, faster than any gait hand-tuned by its designers. Modern versions produce the agile behaviour in the ANYmal video at the top of this page.
+- **Central pattern generators**, the networks of coupled oscillators that produce rhythm in an animal's spinal cord and drive the salamander robots of A.4, appear here too, often combined with learned components.
+
+The fourth development is **perception**. A robot that senses only its own body, called *proprioception*, has to touch the ground before it can react to it, which limits how fast it can safely move. A robot that also looks ahead with cameras and LiDAR, called *exteroception*, can choose its footholds in advance, but vision fails in snow, tall grass, water and darkness. Combining the two, so that the robot trusts its eyes when they are reliable and its legs when they are not, is what allows ANYmal to cross the rubble in the video at the top of this page.
+
+None of this has made quadrupeds finished machines. The same survey lists what still limits them: battery life above all, then durability in harsh environments, the cost of the hardware, and the amount of human supervision they still need.
+
+### B. Hexapods
+
+Six legs offer a simple bargain: three feet can stay on the ground at all times, forming a support triangle, so balance becomes a question of geometry rather than of dynamics. Insects, however, do far more with six legs than keep a triangle on the ground.
+
+We look first at how insects walk and run, then at how hexapods have been built (B.2 and B.3), and finally at how they have been controlled (B.4 and B.5). As with bipeds, the dates overlap, and the first hexapods were built with little reference to the biology.
+
+#### B.1 What the insects had already solved
+
+Delcomyn (2004) reviews both the biology of insect walking and its use in robotics. Four ideas from that biology matter for what follows.
+
+**Gait follows speed.** Hughes (1952) described the leg movements of walking insects, and Wilson (1966) proposed a small set of coordination rules from which the observed patterns follow. As an insect speeds up, the same rules pass continuously from a slow wave of one leg at a time, through the tetrapod pattern, to the alternating tripod. Module 3 names these patterns. The insect is therefore not switching between distinct gaits in the way a horse does.
+
+**Coordination is local.** Cruse (1990) showed in stick insects that each leg exchanges simple signals with its neighbours: for example, a leg in swing inhibits its neighbour from lifting off. No central clock is needed for the legs to stay coordinated, because the pattern emerges from these local interactions.
+
+**Legs measure load.** Insects sense the strain in their legs, and therefore how hard, in which direction and how fast the ground is pushing back. This is the same quantity a robot reads from a strain gauge or from the deflection of a series-elastic actuator.
+
+**At speed, mechanics takes over.** Full and Tu (1991) found that a running cockroach bounces like a mass on a spring, with each tripod of legs acting as a single leg, which is the same spring-mass model that describes a running human in C.1. Jindrich and Full (2002) struck running cockroaches from the side and found that they recover within a single step, sooner than a nerve signal could travel to the brain and back. At that speed the legs behave as springs whose natural response corrects the disturbance before any controller could. Holmes et al. (2006) review the models behind these results.
+
+The first three ideas come largely from slow insects, which rely on sensing, and the last from fast ones, which rely on mechanics. Robots have explored both.
+
+#### B.2 Design : stable platforms, 1970s – 1980s
+
+Robert McGhee's group at Ohio State University built a series of **hexapods** driven by electric motors through worm gears. The OSU hexapod (1976) carried its sensing on board: strain gauges on the legs, contact sensors to stop the descent of a foot, and a gyroscope to hold the chassis attitude constant.
+
+<figure style="margin: 1.5rem auto; text-align: center;">
+
+  <img
+    src="{{ '/assets/images/locomotion/history/hist_osu_hexapod.png' | relative_url }}"
+    alt="Photograph of the 1976 Ohio State University hexapod walking machine in a laboratory, six legs with worm-gear actuators and on-board electronics"
+    style="width: 52%; max-width: 620px; height: auto;">
+
+  <figcaption style="max-width: 750px; margin: 0.5rem auto;">
+    <strong>Figure 1.6 : The OSU hexapod (Ohio State University, McGhee, 1976).</strong>
+    Legs of 40 + 50 cm; 18 actuators using worm gears; fully digital coordination.
+  </figcaption>
+
+</figure>
+
+Six legs are a deliberate choice here: with six legs a machine can always keep three feet down in a statically stable tripod, so balance is a geometric constraint rather than a dynamics problem. Much of the difficulty of quadruped and biped control disappears, at the cost of weight, actuator count, and speed. You will see the formal version of this argument in Module 3, under static versus dynamic stability.
+
+<!-- VIDEO SLOT:
+Add a video of the OSU hexapod here if you find suitable footage.
+
+<div style="text-align: center;">
+  <iframe
+    width="700"
+    height="394"
+    src="https://www.youtube.com/embed/VIDEO_ID"
+    title="TITLE"
+    frameborder="0"
+    allowfullscreen>
+  </iframe>
+</div>
+-->
+
+Also from McGhee's group at Ohio State, the **Adaptive Suspension Vehicle (ASV)** was a 2'700 kg hydraulically actuated hexapod capable of carrying a human operator over rough terrain. Each leg is a **pantograph**: a planar linkage that decouples the vertical and horizontal motion of the foot, so that a simple actuator command maps onto a simple foot displacement. This is mechanical design used to *simplify the control problem*, the same philosophy as Rygg's linkage, but now combined with a computer.
+
+<figure style="margin: 1.5rem auto; text-align: center;">
+
+  <img
+    src="{{ '/assets/images/locomotion/history/hist_asv.png' | relative_url }}"
+    alt="Photograph of the Adaptive Suspension Vehicle, a large six-legged hydraulic walking machine with pantograph legs, standing in a workshop"
+    style="width: 52%; max-width: 620px; height: auto;">
+
+  <figcaption style="max-width: 750px; margin: 0.5rem auto;">
+    <strong>Figure 1.7 : The Adaptive Suspension Vehicle (McGhee and Waldron, Ohio State University, 1984).</strong>
+    2'700 kg, hydraulic actuation, six pantograph legs, carries a human operator.
+  </figcaption>
+
+</figure>
+
+<div style="text-align: center;">
+  <iframe
+    width="700"
+    height="394"
+    src="https://www.youtube.com/embed/DIiD1JimBXQ"
+    title="OSU Adaptive Suspension Vehicle"
+    frameborder="0"
+    allowfullscreen>
+  </iframe>
+</div>
+
+Watch the machine cross uneven outdoor terrain: the body glides almost horizontally while the legs absorb the terrain profile underneath. Decoupling body motion from foot placement is still the objective of every modern quadruped controller.
+
+*Source: "OSU Adaptive Suspension Vehicle," YouTube ([youtube.com/watch?v=DIiD1JimBXQ](https://www.youtube.com/watch?v=DIiD1JimBXQ)).*
+
+Odetics, a company in California, built the **ODEX** series of hexapods for the inspection of power plants. The design objective was different from the ASV's: instead of open terrain, ODEX had to move inside man-made structures, including narrow passages, which is why the legs fold radially around a central column and the whole machine can change its footprint. It could be fitted with a manipulator, and despite weighing only about 300 lb (roughly 135 kg) it could carry loads far heavier than itself.
+
+<figure style="margin: 1.5rem auto; text-align: center;">
+
+  <div style="
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    align-items: flex-end;
+    flex-wrap: wrap;" >
+
+  <div style="width: 27%; min-width: 200px;">
+      <img
+        src="{{ '/assets/images/locomotion/history/hist_odex_standing.png' | relative_url }}"
+        alt="Odetics ODEX hexapod robot standing with its six legs folded radially around a central cylindrical body topped by a spherical sensor dome"
+        style="width: 100%; height: auto;">
+      <p><strong>(a) ODEX, radial leg arrangement</strong></p>
+  </div>
+
+  <div style="width: 45%; min-width: 260px;">
+      <img
+        src="{{ '/assets/images/locomotion/history/hist_odex_truck.png' | relative_url }}"
+        alt="Photograph of ODEX I walking with an alternating tripod gait while carrying a 600 pound payload, next to a pickup truck for scale"
+        style="width: 100%; height: auto;">
+      <p><strong>(b) ODEX I carrying a payload</strong></p>
+  </div>
+
+  </div>
+
+  <figcaption style="max-width: 850px; margin: 0.5rem auto;">
+    <strong>Figure 1.8 : The Odetics ODEX hexapod, designed for inspection inside man-made structures.</strong>
+    (b) ODEX I walking with an alternating tripod gait while carrying a 600 pound payload on its head.
+  </figcaption>
+
+</figure>
+
+<div style="text-align: center;">
+  <iframe
+    width="700"
+    height="394"
+    src="https://www.youtube.com/embed/U9wZAjS1TKU"
+    title="Odex Functionoid 6-legged mobile robot (1984)"
+    frameborder="0"
+    allowfullscreen>
+  </iframe>
+</div>
+
+*Source: "Odex 'Functionoid' 6-legged mobile robot (1984)," YouTube ([youtube.com/watch?v=U9wZAjS1TKU](https://www.youtube.com/watch?v=U9wZAjS1TKU)).*
+
+#### B.3 Design : built after the insect, 1990 – now
+
+From about 1990 a second family of hexapods was built on the biology of B.1 rather than on the support triangle alone. Some copy the geometry of a particular insect. Robot III, from Case Western Reserve University, takes its kinematics from a cockroach, with 24 degrees of freedom driven pneumatically (Quinn & Ritzmann, 2001). HECTOR, from Bielefeld University, is modelled on a stick insect scaled up by a factor of 20, with compliant joints as in the animal (Schneider et al., 2012).
+
+Others copy the mechanics and ignore the shape. **RHex** is the clearest example. It has six legs, like the machines of B.2, but almost nothing else in common with them: each leg is a single compliant C-shaped spring driven by one motor that turns continuously, and the controller is an open-loop clock that runs the legs in two alternating groups of three. There is no terrain sensing and no foot placement, yet the robot crosses rubble, climbs stairs and rights itself when flipped. The small Sprawl robots of Cham et al. (2002) follow the same principle, with compliance built into the legs at manufacture.
+
+<div style="text-align: center;">
+  <iframe
+    width="700"
+    height="394"
+    src="https://www.youtube.com/embed/ntlI-pDUxPE"
+    title="RHex the Parkour Robot"
+    frameborder="0"
+    allowfullscreen>
+  </iframe>
+</div>
+
+Watch what the legs do when the robot meets an obstacle: they deform. Nothing in the controller notices the step, and nothing needs to. This is the cockroach result of B.1 built into a machine: RHex puts that stabilisation entirely in its legs.
+
+*Source: "RHex the Parkour Robot," University of Pennsylvania ([youtube.com/watch?v=ntlI-pDUxPE](https://www.youtube.com/watch?v=ntlI-pDUxPE)).*
+
+#### B.4 Control : computing the gait, 1960s – 1980s
+
+The first control question for a hexapod was how to sequence its legs, and McGhee (1968) treated this as a finite-state problem, in which each leg is on the ground or in the air and a gait is a sequence of such states. The OSU hexapod put this into practice: it was the first machine whose leg coordination was entirely digital.
+
+This took the coordination away from the driver. On the GE truck of A.3 the operator's own limbs generated the pattern, and Section A showed how quickly that exhausts a person. Orin (1982) described the alternative as **supervisory control**: the operator commands the motion of the body, and the computer works out what each leg must do. The ASV used this arrangement at full scale, with an operator's joystick giving high-level commands, while on-board computers coordinated the legs using terrain data from a scanning rangefinder. Throughout this period the planning relied on static stability, which is what made it tractable: the computer only had to keep the centre of mass inside the polygon of the feet on the ground.
+
+#### B.5 Control : borrowing from the insect, 1989 – now
+
+From the late 1980s, controllers began to apply the local coordination of B.1. Rodney Brooks's **Genghis** (1989) walked using layers of simple behaviours running on small independent processors, with no central model of the robot or of the terrain, so that walking emerged from their interaction. The local reflexes of insects were tested in the same way: Espenschied et al. (1996) report that biologically based distributed control and local reflexes improve a hexapod's locomotion on rough terrain.
+
+**Walknet**, developed by Cruse's group, turns the stick-insect rules into a decentralised neural network. Each leg has its own controller and the coupling rules run between neighbours (Schmitz et al., 2001; Schilling et al., 2013). Applying it to hardware also shows the limits of copying. A stick insect's feet adhere to the surface, so the animal does not tip over, while a robot such as HECTOR needs continuous stability, and its coordination rules had to be adapted accordingly.
+
+The RHex controller of B.3 goes in another direction, and the two ideas it leaves out are what much of this field explores. The first is the **central pattern generator**, the coupled oscillators already met in the salamander of A.4: RHex's clock is a crude version of one, and replacing it with a network of oscillators gives a machine that can change gait and be entrained by the natural dynamics of its own body. Steingrube et al. (2010) show that a single small neural circuit can generate a range of gaits on a hexapod and adapt them through sensory feedback. The second is the **load sensing** of B.1, which is the reason force control in Module 2 matters as much as position control. Buschmann et al. (2015) compare how robotics and neurobiology have approached this control problem.
+
+### C. Bipeds
+
+Two legs are the hardest case. A biped has a small support area and spends much of its time on a single foot, so balance can never be taken for granted.
+
+We look first at what human walking teaches us, then at how bipeds have been built (C.2 and C.3), and finally at how they have been controlled (C.4 to C.6). The design and control stories run in parallel and the same machines appear in both, so their dates overlap.
+
+#### C.1 What the human body had already solved
+
+Studies of human gait produced three ideas that biped robotics has relied on ever since.
+
+**Walking is a pendulum.** During stance the leg stays fairly straight and the body vaults over it, slowing as it rises and speeding up as it falls. Kinetic and gravitational potential energy therefore trade places within each stride, as in an inverted pendulum. Cavagna, Heglund and Taylor (1977) measured this exchange and found that, at intermediate speeds, it can account for up to about 70 % of the energy changes within a stride.
+
+An older account pulls in the opposite direction. Saunders, Inman and Eberhart (1953) described six "determinants" of gait, joint motions that they argued flatten the path of the centre of mass and so save energy. Kuo (2007) reviews the two views and argues that the pendulum explains walking better: holding the centre of mass at a constant height is not free, it costs muscular work. This disagreement returns in hardware. The first humanoids walk with bent knees at a constant height, while the passive walkers of C.3 vault over a straight leg.
+
+**Running is a spring.** At running speeds the pendulum exchange almost disappears. The leg compresses during stance, stores energy elastically and returns it at push-off, and Blickhan (1989) showed that a point mass bouncing on a massless spring reproduces the main features of running and hopping. This is the origin of the spring-loaded inverted pendulum of 8.2.
+
+**Balance has several layers.** Horak and Nashner (1986) disturbed standing people with a moving platform and observed distinct responses: one based on the ankles and another based on the hips, chosen according to the support available. A strong enough push calls for a step. Biped controllers use the same three resources, through ankle and hip stabilisation and through the capture point of 8.2.
+
+Note also what the human foot does. The centre of pressure rolls from heel to toe during stance, and for much of the stride the body is supported by one foot with its centre of mass moving ahead of it. Human walking is therefore not statically stable, and it was not obvious how to give a machine this behaviour.
+
+#### C.2 Design : stiff, precise machines, 1967 – now
+
+While Ohio State was adding legs to buy static stability, Ichiro Kato's group at Waseda University in Japan went the other way and tackled the hardest case: two legs. The WL (Waseda Leg) series began in 1967 with pneumatically actuated pedipulators and evolved through decades into the WABIAN humanoids.
+
+<figure style="margin: 1.5rem auto; text-align: center;">
+
+  <div style="
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    align-items: center;
+    flex-wrap: wrap;" >
+
+  <div style="width: 58%; min-width: 300px;">
+      <img
+        src="{{ '/assets/images/locomotion/history/hist_waseda_early.png' | relative_url }}"
+        alt="Three black and white photographs of early Waseda biped machines: a pneumatic pedipulator, and two early WL series walking robots with external cabling"
+        style="width: 100%; height: auto;">
+      <p><strong>(a) Early WL-series machines</strong></p>
+  </div>
+
+  <div style="width: 22%; min-width: 160px;">
+      <img
+        src="{{ '/assets/images/locomotion/history/hist_wabian.png' | relative_url }}"
+        alt="Colour photograph of the WABIAN humanoid robot from Waseda University walking, seen from behind"
+        style="width: 100%; height: auto;">
+      <p><strong>(b) WABIAN</strong></p>
+  </div>
+
+  </div>
+
+  <figcaption style="max-width: 850px; margin: 0.5rem auto;">
+    <strong>Figure 1.9 : Fifty years of biped robots at Waseda University: the WL and WABIAN families.</strong>
+  </figcaption>
+
+</figure>
+
+<div style="text-align: center;">
+  <iframe
+    width="700"
+    height="394"
+    src="https://www.youtube.com/embed/n0oL1sHAKwE"
+    title="Robots of Waseda: WABOT-1"
+    frameborder="0"
+    allowfullscreen>
+  </iframe>
+</div>
+
+WABOT-1 (1973), built on the WL legs, is generally considered the first full-scale anthropomorphic robot. The walking is slow and flat-footed, at about 45 seconds per step: the robot moves its centre of mass carefully from one support polygon to the next so that it is statically stable at every instant. Compare this to Raibert's hopping machines in C.5, which are almost never statically stable and rely entirely on their dynamics.
+
+*Source: "Robots of Waseda: WABOT-1," YouTube ([youtube.com/watch?v=n0oL1sHAKwE](https://www.youtube.com/watch?v=n0oL1sHAKwE)).*
+
+Honda worked on bipeds for about a decade before announcing **P2** in 1996, and the announcement surprised the field. P2 carried its own computers and batteries and walked dynamically with no tether. It also fixed a template that many full-size humanoids followed: rigid links, electric motors with high-ratio gearboxes, stiff joints that track commanded angles accurately, and large flat feet. Such a machine is precise, but its stiff transmission gives it little natural compliance when a foot strikes the ground.
+
+Later machines kept the full-size humanoid form and changed the actuation. The hydraulic **Atlas** of Boston Dynamics, used in the DARPA Robotics Challenge, is controlled through its joint torques rather than by stiff tracking of joint angles. Figure 1.13 at the end of this module shows how far this family has spread.
+
+#### C.3 Design : letting the body do the work, 1990 – now
+
+Tad McGeer's work on **passive dynamic walking** took the opposite route from the stiff machines of C.2. A carefully proportioned pair of legs placed on a shallow slope will walk down it in a stable periodic gait with no motors, no sensors, no controller and no battery: gravity supplies the energy and the natural pendulum dynamics of the limbs supply the coordination. This is the vaulting pendulum of C.1, built in metal.
+
+<figure style="margin: 1.5rem auto; text-align: center;">
+
+  <div style="
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    align-items: flex-end;
+    flex-wrap: wrap;" >
+
+  <div style="width: 32%; min-width: 200px;">
+      <img
+        src="{{ '/assets/images/locomotion/history/hist_mcgeer.png' | relative_url }}"
+        alt="Photograph of McGeer's passive dynamic walker, an unpowered pair of jointed legs with curved feet standing on a slope"
+        style="width: 100%; height: auto;">
+      <p><strong>(a) McGeer's passive walker</strong></p>
+  </div>
+
+  <div style="width: 30%; min-width: 190px;">
+      <img
+        src="{{ '/assets/images/locomotion/history/hist_cornell_ranger.png' | relative_url }}"
+        alt="Photograph of the Cornell Ranger, a four-legged minimally actuated walking robot with thin legs and orange handles on top"
+        style="width: 100%; height: auto;">
+      <p><strong>(b) Cornell Ranger, 2011</strong></p>
+  </div>
+
+  </div>
+
+  <figcaption style="max-width: 850px; margin: 0.5rem auto;">
+    <strong>Figure 1.10 : Passive dynamic walking and its descendants.</strong>
+  </figcaption>
+
+</figure>
+
+<div style="text-align: center;">
+  <iframe
+    width="700"
+    height="394"
+    src="https://www.youtube.com/embed/e2Q2Lx8O6Cg"
+    title="Passive dynamic walking robot with knees (Collins, Wisse, Ruina)"
+    frameborder="0"
+    allowfullscreen>
+  </iframe>
+</div>
+
+Walking without control and without a battery. This is the three-dimensional passive-dynamic walker with two legs and knees of Collins, Wisse and Ruina.
+
+*Source: "Steve Collins' Passive Dynamic Robot," YouTube ([youtube.com/watch?v=e2Q2Lx8O6Cg](https://www.youtube.com/watch?v=e2Q2Lx8O6Cg)).*
+
+Adding a minimal amount of actuation to a passive design, just enough to replace the energy lost at foot impact, gives extraordinarily efficient walkers. The **Cornell Ranger** walked 40.5 miles (about 65 km) non-stop on a single battery charge in 2011.
+
+Collins et al. (2005) showed that this is more than a curiosity: powered robots built on passive-dynamic principles can walk with an energy cost comparable to a human's.
+
+<div style="text-align: center;">
+  <iframe
+    width="700"
+    height="394"
+    src="https://www.youtube.com/embed/rJ56d1UTlKQ"
+    title="Cornell Ranger 2011 - Marathon Walking Robot"
+    frameborder="0"
+    allowfullscreen>
+  </iframe>
+</div>
+
+*Source: "Cornell Ranger 2011 – Marathon Walking Robot," YouTube ([youtube.com/watch?v=rJ56d1UTlKQ](https://www.youtube.com/watch?v=rJ56d1UTlKQ)).*
+
+A second line of work put compliance into the actuator. Pratt and Williamson (1995) introduced the **series-elastic actuator**, which places a spring between motor and load, and the same MIT laboratory built it into the planar biped **Spring Flamingo**, which was controlled by exploiting its natural dynamics (Pratt & Pratt, 1998). At Oregon State University, **ATRIAS** took the spring of C.1 literally: its legs were configured to embody the spring-mass model. Its successor **Cassie** (2017), from the spin-off Agility Robotics, changed the leg configuration and added powered ankles so that the robot could stand still, which ATRIAS could not do.
+
+The lesson to carry into the rest of the course is that the body is part of the controller. Link lengths, mass distribution, foot shape and compliance are not fixed constraints to be compensated for, they are design variables that determine how much work the controller has to do. This is exactly the perspective behind the bio-inspired CPG approach: an oscillator that entrains with the natural dynamics of the body, rather than a trajectory imposed on it.
+
+#### C.4 Control : the zero-moment point, 1968 – now
+
+The history of biped control starts with a balance question. A foot can only push on the ground, so a walking machine stays upright only as long as its foot does not start to tip about one of its edges. **Miomir Vukobratović**, with Davor Juričić at the Mihailo Pupin Institute in Belgrade, answered this question with the idea that became the **zero-moment point (ZMP)**: the point on the ground where the ground reaction produces no tipping moment. As long as that point stays inside the support polygon, the foot stays flat. The idea was presented in 1968 and published in 1969, and it was developed further with Stepanenko (1972), around the time the name itself appeared. The motivation was medical: the Belgrade group was designing powered exoskeletons for paraplegic patients, so the first legs to use this analysis were meant to carry a person. The criterion itself is defined and derived in 8.2.
+
+In Japan, **Ichiro Kato's** group faced the same problem from the hardware side, and the Waseda robots of C.2 record the steps towards dynamic balance. WABOT-1 walked statically. WL-9DR (1980) reached *quasi-dynamic* walking, with fast transfers between statically stable postures, and WL-10RD (1984) walked dynamically at about 1.3 seconds per step, using torque sensors at the ankle and hip during the change of support. The WL-12 series then added a trunk whose motion compensates the moments on a planned ZMP, which is the same principle as the upper-body balance of later humanoids.
+
+These two strands, Vukobratović's analysis and Kato's machines, are what made the ZMP the working standard of humanoid robotics for decades. Honda's P2 relied on it, and Kajita et al. (2003) gave it a computationally efficient form by treating the desired ZMP as a reference signal and solving for the centre-of-mass motion that produces it, using the linear inverted pendulum of 8.2. The method has a price: it keeps the foot flat and the centre of mass at a constant height, which is why these robots walk with bent knees and at a high energy cost.
+
+#### C.5 Control : dynamic walking, 1984 – now
+
+The ZMP keeps a robot from tipping at every instant. The alternative is to accept that the robot is falling for part of each step and to make sure that the next step catches it. Stability then becomes a property of the whole cycle rather than of each moment.
+
+Miura and Shimoyama (1984) were early to treat walking in this way. Their BIPER robots, including the stilt-type BIPER-3 with point contact at the feet, walked by a series of inverted-pendulum motions joined at each step, which is the human pendulum of C.1 used as a control model.
+
+Marc Raibert, first at Carnegie Mellon and then at the **MIT Leg Laboratory**, built machines that hop and run: they spend most of the cycle in flight or on a single foot, and they are stable only in the sense that the *cycle* is stable, never the instantaneous posture. The simplest of them, the one-legged hopper, isolates the problem of dynamic balance.
+
+Raibert's machines are included here even though the hopper has only one leg, because the question it isolates, how to balance through the cycle, is the question every dynamic biped faces.
+
+<figure style="margin: 1.5rem auto; text-align: center;">
+
+  <img
+    src="{{ '/assets/images/locomotion/history/hist_raibert_hopper.png' | relative_url }}"
+    alt="Photograph of Raibert's 3D one-leg hopping machine, a single telescopic leg with a body frame and gimbal"
+    style="width: 32%; max-width: 400px; height: auto;">
+
+  <figcaption style="max-width: 750px; margin: 0.5rem auto;">
+    <strong>Figure 1.11 : Raibert's 3D one-leg hopping machine (CMU and the MIT Leg Laboratory).</strong>
+  </figcaption>
+
+</figure>
+
+Raibert's celebrated result is that running can be controlled by three nearly decoupled loops: one regulating hopping height (energy injected during stance), one regulating forward speed (through where the foot is placed at touch-down), and one regulating body attitude (through hip torque during stance). A behaviour that looks impossibly complex reduces to three simple regulators, because the mechanics do most of the work. The same principles were later applied to two-legged running machines and to the quadruped of A.5.
+
+<div style="text-align: center;">
+  <iframe
+    width="700"
+    height="394"
+    src="https://www.youtube.com/embed/XFXj81mvInc"
+    title="Robots from MIT's Leg Lab"
+    frameborder="0"
+    allowfullscreen>
+  </iframe>
+</div>
+
+*Source: "Robots from MIT's Leg Lab," YouTube ([youtube.com/watch?v=XFXj81mvInc](https://www.youtube.com/watch?v=XFXj81mvInc)).*
+
+The passive walkers of C.3 gave this view its theory: McGeer's machines settle into a stable **limit cycle**, the same notion of stability as Raibert's, reached with no control at all. Two families of controllers followed. **Hybrid zero dynamics** (Westervelt, Grizzle and Koditschek, 2003) gives formal stability guarantees for robots with point feet, such as RABBIT and MABEL, which have no support polygon for the ZMP to stay inside. The **capture point** (Pratt et al., 2006) asks where the robot must step in order to stop, which turns the human stepping response of C.1 into a quantity that a controller can compute. The capture point is treated in detail in 8.2.
+
+#### C.6 Control today : walking while doing something else, 2000 – now
+
+Contemporary humanoids are no longer asked only to walk. The task is **loco-manipulation**, moving and handling objects at the same time, and Gu et al. (2026) survey the state of that field. Their starting observation is the one this section opened with: a biped has a small support region and a high centre of mass, so early systems avoided the coupling by holding the upper body upright and treating the arms as a disturbance to be rejected, or by keeping the legs still during manipulation. In loco-manipulation no such separation exists, since every contact serves the task and the balance at once.
+
+Control has converged on a two-level architecture. A **predictive** layer plans a short window of future motion with model predictive control, using a reduced model of the robot: the linear inverted pendulum, a single rigid body, or the centroidal dynamics, all introduced in 8.2, with a direct trade-off between the fidelity of the model and the time available to solve. Beneath it, a **reactive** whole-body controller distributes the resulting forces over the joints at a much higher rate. Deciding *which* surfaces touch *what*, and *when*, remains the hard part, because the number of possible contact sequences grows combinatorially.
+
+Alongside this, policies trained by reinforcement learning in simulation and transferred to the hardware now produce running, jumping, stair climbing and parkour; Siekmann et al. (2021) taught Cassie to climb stairs without vision, and Radosavovic et al. (2024) brought learned locomotion to a full-size humanoid in the real world. The survey resists the usual opposition between the two paradigms: a simulator is itself a dynamics model, so sim-to-real learning is model-based in all but name, and the two are routinely combined. Their comparison is that learning gives robustness and versatility, while model-based control gives accuracy of motion.
+
+
+One number connects this section to the passive walkers of C.3. The cost of transport of current humanoids is above 0.7, against roughly 0.2 for a human, while McGeer's unpowered walkers were *more* efficient than either. Fifty years of control has bought versatility, not economy, which is why compliant limbs, elastic elements and backdriveable actuators continue to matter.
+
+<figure style="margin: 1.5rem auto; text-align: center;">
+
+  <img
+    src="{{ '/assets/images/locomotion/history/hist_humanoid_mpc.png' | relative_url }}"
+    alt="Schematic of model predictive control for humanoid loco-manipulation, comparing simplified models (linear inverted pendulum, single rigid body), whole-body models, and mixed-fidelity models, with methods for speeding up nonlinear MPC and for modelling interaction with objects and the environment"
+    style="width: 55%; max-width: 520px; height: auto;">
+
+  <figcaption style="max-width: 850px; margin: 0.5rem auto;">
+    <strong>Figure 1.12 : The models used inside a humanoid predictive controller.</strong>
+    Simplified models, such as the linear inverted pendulum and the single rigid body, are cheap to solve but coarse; whole-body models are accurate but expensive; mixed-fidelity schemes use an accurate model for the near future and a reduced one further ahead. Figure from Gu et al. (2026), arXiv:2501.02116v2, licensed CC BY 4.0.
+  </figcaption>
+
+</figure>
+
+### Legged robots today
+
+Legged robots left the laboratory in the last fifteen years, and quadrupeds are now sold as products: Spot, the Unitree machines, Vision 60, and the **ANYmal** shown in the Course overview above, which is the platform whose behaviour this course sets out to explain.
+
+Humanoids have made the same journey even faster, going from a handful of research platforms to a crowded commercial field in only a few years.
 
 <figure style="margin: 1.5rem auto; text-align: center;">
 
@@ -623,27 +741,26 @@ Humanoids in particular have gone from a handful of research platforms to a crow
     style="width: 92%; max-width: 950px; height: auto;">
 
   <figcaption style="max-width: 850px; margin: 0.5rem auto;">
-    <strong>Figure 0.13 : Great progress in humanoid robots.</strong>
+    <strong>Figure 1.13 : Great progress in humanoid robots.</strong>
   </figcaption>
 
 </figure>
 
-The **ANYmal** robot shown in the Course overview above belongs to this generation, and it is the platform whose behaviour this course sets out to explain.
+### What this history tells us
 
-### 10. What this history tells us
+Five threads run through everything above, and each one becomes a technical topic later in the course:
 
-Four threads run through everything above, and each one becomes a technical topic later in the course:
+- **Mechanism versus controller.** Rygg's linkage, the ASV's pantographs and McGeer's passive walkers all put intelligence in the hardware; modern quadrupeds put much more of it in software. Raibert's machines sit in between: excellent hardware combined with a few simple control laws built on good physical intuition. Most real designs combine both, and the balance they strike determines how hard the control problem is. This is why Module 2 starts by building an explicit model of the leg.
+- **Static versus dynamic stability.** Hexapods keep three feet down and never fall; running machines are almost never in equilibrium and are stable only over a whole cycle. Module 3 makes this distinction precise.
+- **Actuation sets the envelope.** Hydraulics gave the ASV and BigDog their power, electric motors gave the OSU hexapod its controllability, and modern series-elastic and direct-drive actuators gave ANYmal and the MIT Cheetah their ability to survive impacts. Section 3 of Module 2 returns to this.
+- **Coordination is the hard part.** The GE truck failed not for lack of power but because a human could not coordinate four legs for long. Generating and adapting that coordination automatically is a central problem of locomotion control.
+- **One part, one job.** Every machine above is built from parts that each do a single thing: a leg that carries the body, an arm added when something must be picked up, a sensor added when something must be seen. Animals cannot extend themselves that way, and a single part of them does different things depending on the situation, as the lion's forelimb of A.1 does. Fukuhara et al. (2022) call this the *polysemantic body* and argue that it, rather than the addition of further modules, is what gives animals their versatility.
 
-- **Mechanism versus controller.** Rygg's linkage, the ASV's pantographs and McGeer's passive walkers all put intelligence in the hardware; Raibert's machines and modern quadrupeds put it in software. Real designs sit somewhere in between, and where they sit determines how hard the control problem is. This is why Module 1 starts by building an explicit model of the leg.
-- **Static versus dynamic stability.** Hexapods keep three feet down and never fall; running machines are almost never in equilibrium and are stable only over a whole cycle. Module 2 makes this distinction precise.
-- **Actuation sets the envelope.** Hydraulics gave the ASV and BigDog their power, electric motors gave the OSU hexapod its controllability, and modern series-elastic and direct-drive actuators gave ANYmal and the MIT Cheetah their ability to survive impacts. Section 3 of Module 1 returns to this.
-- **Coordination is the hard part.** The GE truck failed not for lack of power but because a human could not coordinate four legs for long. Generating and adapting that coordination automatically is the subject of Module 3 and of Central Pattern Generators.
-
-With that context in place, we can now start from the smallest useful unit: a single leg.
+With that context in place, we can now start from the smallest useful unit: a single leg. The model we build next is a deliberate simplification, two rigid links and two motors, with none of the elasticity, spine or foot structure described in A.1. It is worth remembering what that simplification leaves out.
 
 ---
 
-## Module 1 : Foundation of legged locomotion
+## Module 2 : Mathematical and numerical models of legged systems
 
 ### 1. Introduction :
 We will start with a video that raise the foundational questions for our course :
@@ -672,12 +789,9 @@ This observation introduces a central idea of legged locomotion:
 
 > **A gait emerges from the interaction between the body, its actuation, and the coordination strategy controlling it.**
 
-Before studying how Central Pattern Generators produce and coordinate rhythmic movements, we must first understand the physical system on which these rhythms act. This lecture therefore examines how legged robots evolved, how their bodies and legs are structured, and how their actuators generate the forces required for locomotion.
+Before studying how legs are coordinated into gaits, we must first understand the physical system that produces them. This module therefore builds mathematical and numerical models of a single leg: its structure, its kinematics, its dynamics, and how it can be controlled.
 
-
-
-
-In this lecture, we simplify a robotic leg as a planar mechanism composed of two rigid links connected by rotational joints. This model is simple enough to analyse mathematically while still capturing the main motion of the hip, knee, and foot.
+In this module, we simplify a robotic leg as a planar mechanism composed of two rigid links connected by rotational joints. This model is simple enough to analyse mathematically while still capturing the main motion of the hip, knee, and foot.
 
 <figure style="margin: 1.5rem auto; text-align: center;">
 
@@ -707,7 +821,7 @@ In this lecture, we simplify a robotic leg as a planar mechanism composed of two
   </div>
 
   <figcaption style="max-width: 850px; margin: 0.5rem auto;">
-    <strong>Figure 1 : Simplification of a robotic leg.</strong>
+    <strong>Figure 2.1 : Simplification of a robotic leg.</strong>
   </figcaption>
 
 </figure>
@@ -738,7 +852,7 @@ For a typical quadruped, each leg often contains three actuated joints. However,
     alt="Quadruped leg and its planar two-link approximation">
 
   <figcaption style="max-width: 750px; margin: 0.5rem auto;">
-    <strong>Figure 2 : Mechanical structure of a quadruped leg.</strong>
+    <strong>Figure 2.2 : Mechanical structure of a quadruped leg.</strong>
   </figcaption>
 
 </figure>
@@ -762,12 +876,12 @@ However, actuator properties will later influence:
 
   <img
     src="{{ '/assets/images/locomotion/Image_slot4.png' | relative_url }}"
-    alt="Comparison of actuator technologies used in legged robots"
+    alt="Example of an actuated leg: hip and knee motors with a planetary gear at the hip, and a linkage mechanism transmitting the knee motion down the leg"
     style="width: 45%; max-width: 600px; height: auto;">
 
   <figcaption style="max-width: 750px; margin: 0.5rem auto;">
-    <strong>Figure 3 : Actuation technologies for legged robots.</strong>
-    
+    <strong>Figure 2.3 : Example of an actuated leg.</strong>
+    Left: the hip and knee motors and the planetary gear are grouped at the hip. Right: a linkage mechanism transmits the knee motor's motion down the leg, which keeps the leg itself light.
   </figcaption>
 
 </figure>
@@ -804,7 +918,7 @@ $$ \mathbf{p} = \begin{bmatrix} x \\ y \end{bmatrix} \in \mathbb{R}^2$$
     style="width: 45%; max-width: 600px; height: auto;">
 
   <figcaption style="max-width: 750px; margin: 0.5rem auto;">
-    <strong>Figure 4 : Planar two-link leg model.</strong>
+    <strong>Figure 2.4 : Planar two-link leg model.</strong>
   </figcaption>
 
 </figure>
@@ -858,7 +972,7 @@ What do $q_1$ and $q_2$ represent in this model?
     'sec4-mcq1',
     'a',
     'Correct! In this convention, both q1 and q2 are absolute angles measured from the downward vertical.',
-    'Incorrect. Revisit the angle convention described under Figure 4.'
+    'Incorrect. Revisit the angle convention described under Figure 2.4.'
   )">
   Check answer
 </button>
@@ -899,7 +1013,7 @@ What do $l_1, l_2, m_1, m_2$ represent?
     'sec4-mcq2',
     'a',
     'Correct! l1 and l2 are the link lengths, and m1 and m2 are the associated link masses.',
-    'Incorrect. Check the parameter definitions given below Figure 4.'
+    'Incorrect. Check the parameter definitions given below Figure 2.4.'
   )">
   Check answer
 </button>
@@ -1040,7 +1154,7 @@ $
 
 #### 5.1 Forward Kinematics
 
-Consider figure 4 for a planar two-link leg with link lengths
+Consider figure 2.4 for a planar two-link leg with link lengths
 
 $$
 l_1=l_2=0.50\text{ m}.
@@ -1538,11 +1652,11 @@ $$
   <img
     src="{{ '/assets/images/locomotion/Image_slot5.png' | relative_url }}"
     alt="Two configurations of a planar two-link leg reaching the same desired foot position"
-    style="width: 65%; max-width: 750px; height: auto;">
+    style="width: 100%; max-width: 1000px; height: auto;">
 
-  <figcaption style="max-width: 750px; margin: 0.5rem auto;">
-    <strong>Figure 5: Multiple inverse-kinematics solutions.</strong>
-    
+  <figcaption style="max-width: 850px; margin: 0.5rem auto;">
+    <strong>Figure 2.5: Multiple inverse-kinematics solutions.</strong>
+    Eight joint configurations (IK 1 to IK 8) of the same leg, attached to the grey body, that all place the foot at the same position. Each colour marks one leg segment: black is the hip joint at the body, blue the first segment, red the second segment, and green the last segment ending at the foot. The green segment is in the same place in every panel; only the blue and red segments change. This leg has more joints than our planar model, so it has more solutions; the planar two-link leg has at most two (knee bent one way or the other).
   </figcaption>
 
 </figure>
@@ -1968,7 +2082,7 @@ $$
 
 #### 6.3 Potential Energy
 
-Potential energy depends on the configuration \(\mathbf{q}\), but not on the joint velocities.
+Potential energy depends on the configuration $\mathbf{q}$, but not on the joint velocities.
 
 The vertical positions of the two masses are:
 
@@ -2225,7 +2339,7 @@ The kinematic and dynamic models allow us to compute the torques required to con
     style="width: 60%; max-width: 800px; height: auto;">
 
   <figcaption style="max-width: 850px; margin: 0.5rem auto;">
-    <strong>Figure 6 : Main kinematic relationships for a planar leg.</strong>
+    <strong>Figure 2.6 : Main kinematic relationships for a planar leg.</strong>
   </figcaption>
 
 </figure>
@@ -2607,18 +2721,18 @@ Two-link leg
 
 <div class="exercise-accordion-content" markdown="1">
 
-##### Question 1: Role of $\mathbf{K}_{p,C}$ versus $\mathbf{K}_{d,C}$
+##### Question 1: Role of $\mathbf{K}\_{p,C}$ versus $\mathbf{K}\_{d,C}$
 
-What is the role of $\mathbf{K}_{p,C}$ versus $\mathbf{K}_{d,C}$?
+What is the role of $\mathbf{K}\_{p,C}$ versus $\mathbf{K}\_{d,C}$?
 
 <label style="display: block;">
   <input type="radio" name="cpd-mcq1" value="a">
-  $\mathbf{K}_{p,C}$ acts on the position error; $\mathbf{K}_{d,C}$ acts on the velocity error
+  $\mathbf{K}\_{p,C}$ acts on the position error; $\mathbf{K}\_{d,C}$ acts on the velocity error
 </label>
 
 <label style="display: block;">
   <input type="radio" name="cpd-mcq1" value="b">
-  $\mathbf{K}_{p,C}$ acts on the velocity error; $\mathbf{K}_{d,C}$ acts on the position error
+  $\mathbf{K}\_{p,C}$ acts on the velocity error; $\mathbf{K}\_{d,C}$ acts on the position error
 </label>
 
 <label style="display: block;">
@@ -2932,7 +3046,7 @@ Why does force control not require solving inverse kinematics first?
 
 <label style="display: block;">
   <input type="radio" name="force-mcq2" value="b">
-  Because it maps a desired Cartesian force directly into joint torques, without needing $\mathbf{q}_d=f^{-1}(\mathbf{p}_d)$
+  Because it maps a desired Cartesian force directly into joint torques, without needing the inverse kinematics $\mathbf{q}_d=f^{-1}(\mathbf{p}_d)$, where $f$ is the forward kinematics
 </label>
 
 <label style="display: block;">
@@ -2973,7 +3087,7 @@ What does $\boldsymbol{\tau}_{final}$ combine?
 
 <label style="display: block;">
   <input type="radio" name="force-mcq3" value="b">
-  $\boldsymbol{\tau}_{joint} + \boldsymbol{\tau}_{Cartesian} + \mathbf{J}^{T}(\mathbf{q})\mathbf{F}_{extra}$
+  $\boldsymbol{\tau}\_{joint} + \boldsymbol{\tau}\_{Cartesian} + \mathbf{J}^{T}(\mathbf{q})\mathbf{F}\_{extra}$
 </label>
 
 <label style="display: block;">
@@ -3025,7 +3139,7 @@ Force control directly guarantees an exact foot position.
     'force-tf1',
     'false',
     'Correct! Force control commands a contact force, not a position &mdash; this is exactly the limitation listed in the comparison table below.',
-    'Incorrect. Recall the comparison table&#39;s stated limitation for force control.'
+    'Incorrect. Recall the comparison table’s stated limitation for force control.'
   )">
   Check answer
 </button>
@@ -3082,7 +3196,9 @@ $$
 f^{-1}(\mathbf{p}_d)
 $$
 
-A joint-space PD controller, with gains $\mathbf{K}_{p,j}, \mathbf{K}_{d,j} \in \mathbb{R}^{2\times2}$ (typically diagonal), then tracks this configuration $\mathbf{q}_d \in \mathbb{R}^2$:
+where $f$ is the forward kinematics of section 5.1, $\mathbf{p} = f(\mathbf{q})$, which gives the foot position from the joint angles, and $f^{-1}$ is its inverse, the inverse kinematics of section 5.2.
+
+A joint-space PD controller, with gains $\mathbf{K}\_{p,j}, \mathbf{K}\_{d,j} \in \mathbb{R}^{2\times2}$ (typically diagonal), then tracks this configuration $\mathbf{q}_d \in \mathbb{R}^2$:
 
 <div class="math-display">
 \[
@@ -3177,13 +3293,13 @@ Insert two different leg configurations reaching the same foot position.
     alt="Iterative inverse-kinematics algorithm using the Jacobian pseudoinverse to update joint angles until the desired foot position is reached">
 
   <figcaption style="max-width: 950px; margin: 0.5rem auto;">
-    <strong>Figure 7 : Iterative inverse kinematics using the Jacobian pseudoinverse.</strong>
+    <strong>Figure 2.7 : Iterative inverse kinematics using the Jacobian pseudoinverse.</strong>
   </figcaption>
 
 </figure>
 
 
-For more complex robots, inverse kinematics can be solved numerically. We will go through the algorithm presented in Figure 7 in more details below :
+For more complex robots, inverse kinematics can be solved numerically. We will go through the algorithm presented in Figure 2.7 in more details below :
 
 Starting from an initial configuration $\mathbf{q}_0 \in \mathbb{R}^2$, compute the Cartesian error $\Delta\mathbf{p} \in \mathbb{R}^2$:
 
@@ -3260,13 +3376,10 @@ Updated joint configuration
 | Cartesian PD control | Convert Cartesian position and velocity errors into a corrective force | Controls the foot directly in task space | Performance depends on Cartesian gains and the Jacobian |
 | Force control | Convert a desired foot force directly into joint torques | Well suited to ground contact and physical interaction | Does not directly impose an exact foot position |
 
-Inverse kinematics answers:
+In short, the methods answer two different questions:
 
-> **Which joint angles place the foot at the desired position?**
-
-Cartesian and force control answer:
-
-> **Which joint torques produce the desired Cartesian behaviour or contact force?**
+- **Inverse kinematics:** *which joint angles place the foot at the desired position?*
+- **Cartesian and force control:** *which joint torques produce the desired Cartesian behaviour or contact force?*
 
 <details class="exercise-accordion" markdown="1">
 
@@ -3448,7 +3561,7 @@ The method that is most naturally suited to controlling ground-contact force, wi
     style="width: 45%; max-width: 600px; height: auto;">
 
   <figcaption style="max-width: 800px; margin: 0.5rem auto;">
-    <strong>Figure 8 : Simulated planar two-link leg.</strong>
+    <strong>Figure 2.8 : Simulated planar two-link leg.</strong>
     
   </figcaption>
 
@@ -3587,7 +3700,7 @@ What is the difference between a single force pulse and a periodic force profile
     'hop-mcq2',
     'a',
     'Correct! As stated in the text, a single force pulse produces one jump, while a periodic force profile produces continuous hopping.',
-    'Incorrect. Reread the paragraph just above Figure 8&#39;s companion image on hopping force profiles.'
+    'Incorrect. Reread the paragraph just above Figure 2.8’s companion image on hopping force profiles.'
   )">
   Check answer
 </button>
@@ -3752,14 +3865,16 @@ Exercise_2/
 
 `locomotion_practical2.py` is the exercise: design a force profile, add Cartesian PD control, and map both to joint torques so the leg hops, either once or continuously.
 
+The environment option `on_rack` decides whether the leg can hop. With `on_rack=True`, its base is held in the air, which is useful to watch and debug the leg motion, but the hopping check then always reports `FAIL`. Use `on_rack=False`, the default of the exercise file, for the leg to stand on the ground and hop. The reference solution is set to `on_rack=True`: change it to `False` to see it pass.
+
 **Full environment setup and instructions are in `README.md`** inside the downloaded package.
 
 </div>
 </details>
 
-##  Module 2 : Gaits
+##  Module 3 : Gaits
 
-We now leave the single leg of Module 1 and look at the whole animal or robot: how its legs coordinate in time. This module introduces **gaits**, what they are, how to describe them quantitatively, and how they are classified.
+We now leave the single leg of Module 2 and look at the whole animal or robot: how its legs coordinate in time. This module introduces **gaits**, what they are, how to describe them quantitatively, and how they are classified.
 
 Before defining anything formally, it helps to simply watch the different gaits in action. The video below shows a dog walking, ambling, pacing and galloping, making the differences in footfall pattern easy to see at normal and slow-motion speed:
 
@@ -3800,7 +3915,7 @@ To describe and compare gaits quantitatively we need a small vocabulary:
     style="width: 55%; max-width: 380px; height: auto; border: 1px solid #e5e7eb; border-radius: 8px;">
 
   <figcaption style="max-width: 500px; margin: 0.5rem auto; font-size: 0.9rem; color: #4b5563;">
-    <strong>Figure 9: One gait cycle, three ways to look at it.</strong> The same leg cycle repeats three times: first as a full stride (touch-down to touch-down), then with the stance phase highlighted in green, then with the swing phase highlighted in orange. The dots below the leg track which of the three the animation is currently illustrating.
+    <strong>Figure 3.1: One gait cycle, three ways to look at it.</strong> The same leg cycle repeats three times: first as a full stride (touch-down to touch-down), then with the stance phase highlighted in green, then with the swing phase highlighted in orange. The dots below the leg track which of the three the animation is currently illustrating.
   </figcaption>
 
 </figure>
@@ -3813,44 +3928,11 @@ $$
 
 A duty factor close to $1$ means the foot is almost always on the ground (slow, cautious walking); a duty factor below $0.5$ means the foot spends more time in the air than on the ground (running or bounding), which is why low duty factors are associated with flight phases and more dynamic gaits.
 
-### 3. Static versus dynamic stability
+### 3. The Hildebrand classification of gaits
 
-A useful first distinction among gaits is whether they can, in principle, be frozen at any instant without the robot falling:
+The first systematic classification of quadruped gaits was proposed by Hildebrand (1965). The classification is useful both for biology and robotics. It separates gaits into two families:
 
-- **Statically stable gaits:** the vertical projection of the center of mass (CoM) stays, at all times, inside the **support polygon**, the convex hull of the ground-contact points. A hexapod tripod gait or a slow quadruped crawl are typically statically stable: you could stop the robot mid-stride and it would not tip over.
-- **Dynamically stable gaits:** the CoM projection is only inside the support polygon *on average* over the cycle; at some instants it may lie outside it (or the support polygon may even be a single point or a line, as during a running flight phase). Trotting quadrupeds and running/hopping robots are dynamically stable, stability is a property of the whole trajectory, not of any single frozen instant.
-
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin: 1.5rem auto;">
-
-  <figure style="margin: 0; text-align: center; max-width: 300px;">
-    <img
-      src="{{ '/assets/images/locomotion/Image_slot38.png' | relative_url }}"
-      alt="Tripod gait of a hexapod: three legs on the ground form a support triangle that contains the center of mass"
-      style="width: 100%; height: auto;">
-    <figcaption style="font-size: 0.85rem; color: #4b5563; margin-top: 0.3rem;">
-      <strong>Figure 10a: Statically stable.</strong> Filled circles are legs on the ground; open circles are legs in the air. The three grounded legs of this hexapod's tripod gait form a support triangle that contains the CoM projection (orange).
-    </figcaption>
-  </figure>
-
-  <figure style="margin: 0; text-align: center; max-width: 300px;">
-    <img
-      src="{{ '/assets/images/locomotion/Image_slot39.png' | relative_url }}"
-      alt="Trot gait of a quadruped: only two diagonal legs are on the ground, forming a line that does not contain the center of mass"
-      style="width: 100%; height: auto;">
-    <figcaption style="font-size: 0.85rem; color: #4b5563; margin-top: 0.3rem;">
-      <strong>Figure 10b: Dynamically stable.</strong> In a quadruped trot, only two diagonal legs touch the ground at once. Their "support polygon" degenerates to a line segment, which does not contain the CoM projection at this instant.
-    </figcaption>
-  </figure>
-
-</div>
-
-Static stability is easy to reason about and to guarantee, but it is inherently slow and energy-inefficient (the CoM must stay in a small polygon at all times, which restricts stride length and speed). Most fast, agile locomotion, animal or robotic, is dynamically, not statically, stable. This is precisely why Section 10 introduces dynamic stability criteria such as the Zero Moment Point and the capture point: static-stability reasoning alone cannot describe or guarantee stable trotting, running, or hopping.
-
-### 4. The Hildebrand classification of gaits
-
-The first systematic classification of quadruped gaits was proposed by Hildebrand (1965). It separates gaits into two families:
-
-- **Symmetric gaits:** the footfalls of a fore–hind pair are evenly spaced in time (e.g. walk, trot, pace).
+- **Symmetric gaits:** the footfalls of a fore–hind pair are evenly spaced in time (e.g. walk, trot, pace). In other words, there is always a 50 % phase difference (i.e. half a cycle) between left and right limbs.
 - **Asymmetric gaits:** they are not evenly spaced (e.g. gallop, bound).
 
 For **symmetric** gaits specifically, Hildebrand showed that just two numbers are enough to classify essentially any possible gait:
@@ -3867,14 +3949,14 @@ Plotting these two numbers against each other produces the classic Hildebrand di
     alt="Hildebrand footfall diagrams for trot, pace, lateral-sequence walk, and gallop, with the LH/LF/RF/RH leg labeling convention">
 
   <figcaption style="max-width: 750px; margin: 0.5rem auto;">
-    <strong>Figure 11: Hildebrand footfall diagrams.</strong> Grey blocks mark stance phases for each of the four legs (LH: left hind, LF: left front, RF: right front, RH: right hind) over one stride. Symmetric gaits (trot, pace, lateral-sequence walk) have the fore/hind footfalls of a side evenly spaced; the gallop, an asymmetric gait, does not.
+    <strong>Figure 3.2: Hildebrand footfall diagrams.</strong> Grey blocks mark stance phases for each of the four legs (LH: left hind, LF: left front, RF: right front, RH: right hind) over one stride. Symmetric gaits (trot, pace, lateral-sequence walk) have the fore/hind footfalls of a side evenly spaced; the gallop, an asymmetric gait, does not.
   </figcaption>
 
 </figure>
 
-**Why this matters beyond classification.** The same two numbers (duty factor, relative phase) are exactly the two parameters a Central Pattern Generator needs to *produce* a gait, this is the bridge to Module 3. A CPG network that lets you set a phase-lag matrix between oscillators and a duty-cycle shape is, in effect, implementing the Hildebrand parameterization in a dynamical system that can also transition smoothly between gaits as parameters are changed online, something a purely kinematic footfall table cannot do gracefully.
+**Why this matters beyond classification.** The same two numbers (duty factor, relative phase) are exactly the two parameters a Central Pattern Generator needs to *produce* a gait, this is the bridge to bio-inspired control. A CPG network that lets you set a phase-lag matrix between oscillators and a duty-cycle shape is, in effect, implementing the Hildebrand parameterization in a dynamical system that can also transition smoothly between gaits as parameters are changed online, something a purely kinematic footfall table cannot do gracefully.
 
-### 5. Common quadruped gaits and beyond
+### 4. Common quadruped gaits and beyond
 
 <figure style="margin: 1.5rem auto; text-align: center;">
 
@@ -3883,19 +3965,52 @@ Plotting these two numbers against each other produces the classic Hildebrand di
     alt="Duty-factor circle diagrams for lateral-sequence walk, diagonal-sequence walk, trot, pace, bound, rotary gallop, and transverse gallop">
 
   <figcaption style="max-width: 750px; margin: 0.5rem auto;">
-    <strong>Figure 12: Symmetric and asymmetric quadruped gaits.</strong> Numbers give the fraction of the cycle at which each leg touches down, relative to the LH leg at $t=0$. Symmetric gaits sit above the dashed line; asymmetric gaits (bound, rotary gallop, transverse gallop) below it.
+    <strong>Figure 3.3: Symmetric and asymmetric quadruped gaits.</strong> Numbers give the fraction of the cycle at which each leg touches down, relative to the LH leg at $t=0$. Symmetric gaits sit above the dashed line; asymmetric gaits (bound, rotary gallop, transverse gallop) below it.
   </figcaption>
 
 </figure>
 
 A few gaits are worth naming explicitly, since they recur throughout legged-robotics papers:
 
-- **Trot:** diagonal legs (e.g. LF+RH) move together, the other diagonal pair moves in the opposite half-cycle. The most commonly used quadruped robot gait because it is dynamically self-stabilizing and mechanically simple to coordinate (see Module 3).
+- **Trot:** diagonal legs (e.g. LF+RH) move together, the other diagonal pair moves in the opposite half-cycle. The most commonly used quadruped robot gait because it is dynamically self-stabilizing and mechanically simple to coordinate.
 - **Pace:** legs on the same side move together (LF+LH, then RF+RH). Prone to inducing more roll/lateral swaying than trot.
-- **Bound:** front legs move together, hind legs move together, front and hind out of phase, used by e.g. rabbits and some quadruped robots for high-speed locomotion.
+- **Bound:** front legs move together, hind legs move together, front and hind out of phase, used by e.g. rabbits and some quadruped robots for high-speed locomotion. This is an asymmetric gait (according to Hildebrand) because left and right limbs are not 50 % out of phase.
 - **Gallop (rotary/transverse):** an asymmetric gait with all four legs having distinct, unevenly-spaced phases; the fastest gait for most quadrupeds, and mechanically the most demanding to control and to actuate.
 
 Beyond mammals, insect gaits follow a related, but distinct, logic based on the number of legs that swing simultaneously rather than fore/hind coupling: a **metachronal wave** gait (only one leg in swing at a time, used at very low speeds), a **tetrapod gait** (up to two legs in swing simultaneously), and a **tripod gait** (three legs in swing simultaneously, the classic fast-insect gait, where the front-left, middle-right, and back-left legs swing together while the other triangle provides support). The tripod gait is directly relevant to hexapod robot design, since it is statically stable at every instant (three ground contacts always form a support triangle) while still allowing relatively fast locomotion.
+
+### 5. Static versus dynamic stability
+
+A useful first distinction among gaits is whether they can, in principle, be frozen at any instant without the robot falling:
+
+- **Statically stable gaits:** the vertical projection of the center of mass (CoM) stays, at all times, inside the **support polygon**, the convex hull of the ground-contact points. A hexapod tripod gait or a slow quadruped crawl are typically statically stable: you could stop the robot mid-stride and it would not tip over.
+- **Dynamically stable gaits:** the CoM projection is only inside the support polygon *on average* over the cycle; at some instants it may lie outside it (the support polygon may shrink to a line or a single point, as in trotting or hopping, or even disappear, as during a running flight phase). Trotting quadrupeds and running/hopping robots are dynamically stable, stability is a property of the whole trajectory, not of any single frozen instant.
+
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin: 1.5rem auto;">
+
+  <figure style="margin: 0; text-align: center; max-width: 300px;">
+    <img
+      src="{{ '/assets/images/locomotion/Image_slot38.png' | relative_url }}"
+      alt="Tripod gait of a hexapod: three legs on the ground form a support triangle that contains the center of mass"
+      style="width: 100%; height: auto;">
+    <figcaption style="font-size: 0.85rem; color: #4b5563; margin-top: 0.3rem;">
+      <strong>Figure 3.4a: Statically stable.</strong> Filled circles are legs on the ground; open circles are legs in the air. The three grounded legs of this hexapod's tripod gait form a support triangle that contains the CoM projection (orange).
+    </figcaption>
+  </figure>
+
+  <figure style="margin: 0; text-align: center; max-width: 300px;">
+    <img
+      src="{{ '/assets/images/locomotion/Image_slot39.png' | relative_url }}"
+      alt="Trot gait of a quadruped: only two diagonal legs are on the ground, forming a line that does not contain the center of mass"
+      style="width: 100%; height: auto;">
+    <figcaption style="font-size: 0.85rem; color: #4b5563; margin-top: 0.3rem;">
+      <strong>Figure 3.4b: Dynamically stable.</strong> In a quadruped trot, only two diagonal legs touch the ground at once. Their "support polygon" degenerates to a line segment, which does not contain the CoM projection at this instant.
+    </figcaption>
+  </figure>
+
+</div>
+
+Static stability is easy to reason about and to guarantee, but it is inherently slow and energy-inefficient (the CoM must stay in a small polygon at all times, which restricts stride length and speed). Most fast, agile locomotion, animal or robotic, is dynamically, not statically, stable. This is precisely why 8.2 introduces dynamic stability criteria such as the Zero Moment Point and the capture point: static-stability reasoning alone cannot describe or guarantee stable trotting, running, or hopping.
 
 <details class="exercise-accordion" markdown="1">
 
@@ -4018,7 +4133,7 @@ Which of the following gaits is **asymmetric** in the Hildebrand sense?
 
 ### 6. To conclude
 
-Everything in this module so far has been about describing and classifying gaits from the outside. The video below shows a real quadruped robot, the Stoch, executing several of the named gaits covered in Section 5, walk, trot, bound, and gallop, along with turning and live transitions between them:
+Everything in this module so far has been about describing and classifying gaits from the outside. The video below shows a real quadruped robot, the Stoch, executing several of the named gaits covered in Section 4, walk, trot, bound, and gallop, along with turning and live transitions between them:
 
 <div style="text-align: center;">
   <iframe
@@ -4048,17 +4163,84 @@ A single gait transition, in this case trot to gallop, is also worth watching in
 
 *Source: "MIT Cheetah runs at 22 km/h, gait transition from trot to gallop," MIT Biomimetic Robotics Lab ([youtube.com/watch?v=g9EOOdAicQU](https://www.youtube.com/watch?v=g9EOOdAicQU)).*
 
-Notice how each gait produces a visibly different footfall rhythm and body sway, exactly the duty factor and relative-phase differences formalized in the Hildebrand diagram of Section 4, and how the same robot body can shift from one gait to another without any change to its mechanical structure. Producing and switching between rhythms like these online, from a compact controller rather than a hand-tuned footfall table, is precisely the problem that Central Pattern Generators are built to solve, which is where Module 3 picks up.
+Notice how each gait produces a visibly different footfall rhythm and body sway, exactly the duty factor and relative-phase differences formalized in the Hildebrand diagram of Section 3, and how the same robot body can shift from one gait to another without any change to its mechanical structure. Producing and switching between rhythms like these online, from a compact controller rather than a hand-tuned footfall table, is precisely the problem that Central Pattern Generators are built to solve.
+
+Readers interested in how many different gaits can be produced on a quadruped robot can read the AllGaits study (2025), listed in the [References](#references).
 
 
+
+## References
+
+- Arikawa, K., & Hirose, S. (1996). Development of quadruped walking robot TITAN-VIII. IROS '96, Vol. 1, 208–214. [doi.org/10.1109/IROS.1996.570670](https://doi.org/10.1109/IROS.1996.570670)
+- Bartholet, S. J. (1987). The Evolution of Odetics Walking Machine Technology. In Mobile Robots I (Vol. 0727, pp. 25–32). SPIE. [doi.org/10.1117/12.937781](https://doi.org/10.1117/12.937781)
+- Bekey, G. A. (2005). Autonomous Robots: From Biological Inspiration to Implementation and Control. MIT Press.
+- Bellegarda, G., Shafiee, M., & Ijspeert, A. (2025). AllGaits: Learning All Quadruped Gaits and Transitions. *2025 IEEE International Conference on Robotics and Automation (ICRA)*, 15929–15935. [doi.org/10.1109/ICRA55743.2025.11127285](https://doi.org/10.1109/ICRA55743.2025.11127285)
+- Blickhan, R. (1989). The spring-mass model for running and hopping. Journal of Biomechanics, 22(11–12), 1217–1227. [doi.org/10.1016/0021-9290(89)90224-8](https://doi.org/10.1016/0021-9290(89)90224-8)
+- Brooks, R. A. (1989). A Robot that Walks; Emergent Behaviors from a Carefully Evolved Network. MIT AI Memo 1091. [doi.org/10.21236/ADA207958](https://doi.org/10.21236/ADA207958)
+- Buschmann, T., Ewald, A., von Twickel, A., & Büschges, A. (2015). Controlling legs for locomotion — insights from robotics and neurobiology. Bioinspiration & Biomimetics, 10(4), 041001. [doi.org/10.1088/1748-3190/10/4/041001](https://doi.org/10.1088/1748-3190/10/4/041001)
+- Cavagna, G. A., Heglund, N. C., & Taylor, C. R. (1977). Mechanical work in terrestrial locomotion: two basic mechanisms for minimizing energy expenditure. American Journal of Physiology, 233(5), R243–R261. [doi.org/10.1152/ajpregu.1977.233.5.r243](https://doi.org/10.1152/ajpregu.1977.233.5.r243)
+- Cham, J. G., Bailey, S. A., Clark, J. E., Full, R. J., & Cutkosky, M. R. (2002). Fast and Robust: Hexapedal Robots via Shape Deposition Manufacturing. International Journal of Robotics Research, 21(10–11), 869–882. [doi.org/10.1177/0278364902021010837](https://doi.org/10.1177/0278364902021010837)
+- Collins, S. H., Wisse, M., & Ruina, A. (2001). A Three-Dimensional Passive-Dynamic Walking Robot with Two Legs and Knees. International Journal of Robotics Research, 20(2), 607–615.
+- Collins, S., Ruina, A., Tedrake, R., & Wisse, M. (2005). Efficient Bipedal Robots Based on Passive-Dynamic Walkers. Science, 307(5712), 1082–1085. [doi.org/10.1126/science.1107799](https://doi.org/10.1126/science.1107799)
+- Cruse, H. (1990). What mechanisms coordinate leg movement in walking arthropods? Trends in Neurosciences, 13(1), 15–21. [doi.org/10.1016/0166-2236(90)90057-H](https://doi.org/10.1016/0166-2236(90)90057-H)
+- Cyberneticzoo. 1976 – OSU Hexapod – McGhee (American). [cyberneticzoo.com/walking-machines/1976-osu-hexapod-mcghee-american/](http://cyberneticzoo.com/walking-machines/1976-osu-hexapod-mcghee-american/)
+- Delcomyn, F. (2004). Insect Walking and Robotics. Annual Review of Entomology, 49, 51–70. [doi.org/10.1146/annurev.ento.49.061802.123257](https://doi.org/10.1146/annurev.ento.49.061802.123257)
+- Espenschied, K. S., Quinn, R. D., Beer, R. D., & Chiel, H. J. (1996). Biologically based distributed control and local reflexes improve rough terrain locomotion in a hexapod robot. Robotics and Autonomous Systems, 18(1–2), 59–64. [doi.org/10.1016/0921-8890(96)00003-6](https://doi.org/10.1016/0921-8890(96)00003-6)
+- Fukuhara, A., Gunji, M., & Masuda, Y. (2022). Comparative anatomy of quadruped robots and animals: a review. Advanced Robotics, 36(13), 612–630. [doi.org/10.1080/01691864.2022.2086018](https://doi.org/10.1080/01691864.2022.2086018)
+- Full, R. J., & Tu, M. S. (1991). Mechanics of a Rapid Running Insect: Two-, Four- and Six-Legged Locomotion. Journal of Experimental Biology, 156, 215–231. [doi.org/10.1242/jeb.156.1.215](https://doi.org/10.1242/jeb.156.1.215)
+- Gu, Z., Li, J., Shen, W., et al. (2026). Humanoid Locomotion and Manipulation: Current Progress and Challenges in Control, Planning, and Learning. IEEE/ASME Transactions on Mechatronics, 31(2), 2300–2330. [doi.org/10.1109/TMECH.2025.3579247](https://doi.org/10.1109/TMECH.2025.3579247). Open-access version: [arXiv:2501.02116](https://arxiv.org/abs/2501.02116) (CC BY 4.0).
+- Hamrani, A., Rayhan, M. M., Mackenson, T., McDaniel, D., & Lagos, L. (2024). Smart quadruped robotics: a systematic review of design, control, sensing and perception. Advanced Robotics, 39(1), 3–29. [doi.org/10.1080/01691864.2024.2411684](https://doi.org/10.1080/01691864.2024.2411684)
+- Hirai, K., Hirose, M., Haikawa, Y., & Takenaka, T. (1998). The development of Honda humanoid robot. ICRA 1998, Vol. 2, 1321–1326. [doi.org/10.1109/ROBOT.1998.677288](https://doi.org/10.1109/ROBOT.1998.677288)
+- Holmes, P., Full, R. J., Koditschek, D., & Guckenheimer, J. (2006). The Dynamics of Legged Locomotion: Models, Analyses, and Challenges. SIAM Review, 48(2), 207–304. [doi.org/10.1137/S0036144504445133](https://doi.org/10.1137/S0036144504445133)
+- Horak, F. B., & Nashner, L. M. (1986). Central programming of postural movements: adaptation to altered support-surface configurations. Journal of Neurophysiology, 55(6), 1369–1381. [doi.org/10.1152/jn.1986.55.6.1369](https://doi.org/10.1152/jn.1986.55.6.1369)
+- Hughes, G. M. (1952). The Co-Ordination of Insect Movements: I. The Walking Movements of Insects. Journal of Experimental Biology, 29(2), 267–285. [doi.org/10.1242/jeb.29.2.267](https://doi.org/10.1242/jeb.29.2.267)
+- Hutter, M., Gehring, C., Jud, D., et al. (2016). ANYmal — a highly mobile and dynamic quadrupedal robot. IROS 2016, 38–44. [doi.org/10.1109/IROS.2016.7758092](https://doi.org/10.1109/IROS.2016.7758092)
+- Ijspeert, A. J. (2020). Amphibious and Sprawling Locomotion: From Biology to Robotics and Back. Annual Review of Control, Robotics, and Autonomous Systems, 3, 173–193. [doi.org/10.1146/annurev-control-091919-095731](https://doi.org/10.1146/annurev-control-091919-095731)
+- Jindrich, D. L., & Full, R. J. (2002). Dynamic stabilization of rapid hexapedal locomotion. Journal of Experimental Biology, 205(18), 2803–2823. [doi.org/10.1242/jeb.205.18.2803](https://doi.org/10.1242/jeb.205.18.2803)
+- Kajita, S., Kanehiro, F., Kaneko, K., et al. (2003). Biped walking pattern generation by using preview control of zero-moment point. ICRA 2003, 1620–1626. [doi.org/10.1109/ROBOT.2003.1241826](https://doi.org/10.1109/ROBOT.2003.1241826). See also [humanoid.waseda.ac.jp/booklet/kato_4.html](http://www.humanoid.waseda.ac.jp/booklet/kato_4.html)
+- Kitano, S., Hirose, S., Endo, G., & Fukushima, E. F. (2013). Development of lightweight sprawling-type quadruped robot TITAN-XIII and its dynamic walking. IROS 2013, 6025–6030.
+- Kuindersma, S., Deits, R., Fallon, M., et al. (2016). Optimization-based locomotion planning, estimation, and control design for the Atlas humanoid robot. Autonomous Robots, 40(3), 429–455. [doi.org/10.1007/s10514-015-9479-3](https://doi.org/10.1007/s10514-015-9479-3). See also the IEEE Milestone record for P2: [ethw.org/Milestones:Honda_P2_Self-Contained,_Dynamically-Walking_Humanoid_Robot,_1996](https://ethw.org/Milestones:Honda_P2_Self-Contained,_Dynamically-Walking_Humanoid_Robot,_1996)
+- Kuo, A. D. (2007). The six determinants of gait and the inverted pendulum analogy: A dynamic walking perspective. Human Movement Science, 26(4), 617–656. [doi.org/10.1016/j.humov.2007.04.003](https://doi.org/10.1016/j.humov.2007.04.003)
+- Lim, H., & Takanishi, A. (2007). Biped walking robots created at Waseda University: WL and WABIAN family. Philosophical Transactions of the Royal Society A, 365(1850), 49–64. See also [humanoid.waseda.ac.jp/booklet/kato_4.html](http://www.humanoid.waseda.ac.jp/booklet/kato_4.html)
+- McGeer, T. (1990). Passive dynamic walking. International Journal of Robotics Research, 9(2), 62–82.
+- McGhee, R. B. (1968). Some finite state aspects of legged locomotion. Mathematical Biosciences, 2(1–2), 67–84. [doi.org/10.1016/0025-5564(68)90007-2](https://doi.org/10.1016/0025-5564(68)90007-2)
+- Miura, H., & Shimoyama, I. (1984). Dynamic Walk of a Biped. International Journal of Robotics Research, 3(2), 60–74. [doi.org/10.1177/027836498400300206](https://doi.org/10.1177/027836498400300206)
+- Orin, D. E. (1982). Supervisory Control of a Multilegged Robot. International Journal of Robotics Research, 1(1), 79–91. [doi.org/10.1177/027836498200100105](https://doi.org/10.1177/027836498200100105)
+- Pratt, G. A., & Williamson, M. M. (1995). Series elastic actuators. IROS 1995, Vol. 1, 399–406. [doi.org/10.1109/IROS.1995.525827](https://doi.org/10.1109/IROS.1995.525827)
+- Pratt, J., & Pratt, G. (1998). Exploiting natural dynamics in the control of a planar bipedal walking robot. 36th Annual Allerton Conference on Communication, Control and Computing. See also [spectrum.ieee.org/agility-robotics-introduces-cassie-a-dynamic-and-talented-robot-delivery-ostrich](https://spectrum.ieee.org/agility-robotics-introduces-cassie-a-dynamic-and-talented-robot-delivery-ostrich)
+- Pratt, J., Carff, J., Drakunov, S., & Goswami, A. (2006). Capture Point: A Step toward Humanoid Push Recovery. Humanoids 2006, 200–207. [doi.org/10.1109/ICHR.2006.321385](https://doi.org/10.1109/ICHR.2006.321385)
+- Quinn, R. D., & Ritzmann, R. E. (2001). Construction of a Hexapod Robot with Cockroach Kinematics Benefits both Robotics and Biology. In Biorobotics, 87–106. MIT Press. [doi.org/10.7551/mitpress/1624.003.0008](https://doi.org/10.7551/mitpress/1624.003.0008)
+- Radosavovic, I., Xiao, T., Zhang, B., Darrell, T., Malik, J., & Sreenath, K. (2024). Real-world humanoid locomotion with reinforcement learning. Science Robotics, 9(89), eadi9579. [doi.org/10.1126/scirobotics.adi9579](https://doi.org/10.1126/scirobotics.adi9579)
+- Raibert, M. H. (1986). Legged Robots. Commun. ACM, 29(6), 499–514. [doi.org/10.1145/5948.5950](https://doi.org/10.1145/5948.5950)
+- Raibert, M., Blankespoor, K., Nelson, G., Playter, R., & the BigDog Team (2008). BigDog, the Rough-Terrain Quadruped Robot. IFAC Proceedings Volumes, 41(2), 10822–10825. [doi.org/10.3182/20080706-5-KR-1001.01833](https://doi.org/10.3182/20080706-5-KR-1001.01833)
+- Saranli, U., Buehler, M., & Koditschek, D. E. (2001). RHex: A Simple and Highly Mobile Hexapod Robot. International Journal of Robotics Research, 20(7), 616–631. [doi.org/10.1177/02783640122067570](https://doi.org/10.1177/02783640122067570)
+- Saunders, J. B., Inman, V. T., & Eberhart, H. D. (1953). The major determinants in normal and pathological gait. Journal of Bone & Joint Surgery, 35(3), 543–558. [doi.org/10.2106/00004623-195335030-00003](https://doi.org/10.2106/00004623-195335030-00003)
+- Schilling, M., Hoinville, T., Schmitz, J., & Cruse, H. (2013). Walknet, a bio-inspired controller for hexapod walking. Biological Cybernetics, 107(4), 397–419. [doi.org/10.1007/s00422-013-0563-5](https://doi.org/10.1007/s00422-013-0563-5)
+- Schmitz, J., Dean, J., Kindermann, T., Schumm, M., & Cruse, H. (2001). A Biologically Inspired Controller for Hexapod Walking: Simple Solutions by Exploiting Physical Properties. The Biological Bulletin, 200(2), 195–200. [doi.org/10.2307/1543315](https://doi.org/10.2307/1543315)
+- Schneider, A., Paskarbeit, J., Schaeffersmann, M., & Schmitz, J. (2012). HECTOR, a New Hexapod Robot Platform with Increased Mobility - Control Approach, Design and Communication. In Advances in Autonomous Mini Robots, 249–264. Springer. [doi.org/10.1007/978-3-642-27482-4_24](https://doi.org/10.1007/978-3-642-27482-4_24)
+- Siekmann, J., Green, K., Warila, J., Fern, A., & Hurst, J. (2021). Blind Bipedal Stair Traversal via Sim-to-Real Reinforcement Learning. RSS 2021. [doi.org/10.15607/RSS.2021.XVII.061](https://doi.org/10.15607/RSS.2021.XVII.061)
+- Silva, M. F., & Tenreiro Machado, J. A. (2007). A Historical Perspective of Legged Robots. Journal of Vibration and Control, 13(9–10), 1447–1486. [doi.org/10.1177/1077546307078276](https://doi.org/10.1177/1077546307078276)
+- Song, S.-M., & Waldron, K. J. (1989). Machines That Walk: The Adaptive Suspension Vehicle. MIT Press.
+- Stasse, O., & Flayols, T. (2019). An Overview of Humanoid Robots Technologies. In Biomechanics of Anthropomorphic Systems, 281–310. Springer. [doi.org/10.1007/978-3-319-93870-7_13](https://doi.org/10.1007/978-3-319-93870-7_13)
+- Steingrube, S., Timme, M., Wörgötter, F., & Manoonpong, P. (2010). Self-organized adaptation of a simple neural circuit enables complex robot behaviour. Nature Physics, 6(3), 224–230. [doi.org/10.1038/nphys1508](https://doi.org/10.1038/nphys1508)
+- Takanishi, A., Ishida, M., Yamazaki, Y., & Kato, I. (1985). The realization of dynamic walking by the biped walking robot WL-10RD. Journal of the Robotics Society of Japan, 3(4), 325–336. [doi.org/10.7210/jrsj.3.325](https://doi.org/10.7210/jrsj.3.325)
+- Takanishi, A., Lim, H., Tsuda, M., & Kato, I. (1990). Realization of dynamic biped walking stabilized by trunk motion on a sagittally uneven surface. IROS 1990, 323–330. [doi.org/10.1109/IROS.1990.262408](https://doi.org/10.1109/IROS.1990.262408)
+- Vukobratović, M., & Borovac, B. (2004). Zero-moment point — thirty five years of its life. International Journal of Humanoid Robotics, 1(1), 157–173. [doi.org/10.1142/S0219843604000083](https://doi.org/10.1142/S0219843604000083)
+- Vukobratović, M., & Juričić, D. (1969). Contribution to the Synthesis of Biped Gait. IEEE Transactions on Biomedical Engineering, BME-16(1), 1–6. [doi.org/10.1109/TBME.1969.4502596](https://doi.org/10.1109/TBME.1969.4502596)
+- Vukobratović, M., & Stepanenko, J. (1972). On the stability of anthropomorphic systems. Mathematical Biosciences, 15(1–2), 1–37. [doi.org/10.1016/0025-5564(72)90061-2](https://doi.org/10.1016/0025-5564(72)90061-2)
+- Vukobratović, M., Hristić, D., & Stojiljković, Z. (1974). Development of active anthropomorphic exoskeletons. Medical & Biological Engineering, 12(1), 66–80. [doi.org/10.1007/BF02629836](https://doi.org/10.1007/BF02629836)
+- Westervelt, E. R., Grizzle, J. W., & Koditschek, D. E. (2003). Hybrid zero dynamics of planar biped walkers. IEEE Transactions on Automatic Control, 48(1), 42–56. [doi.org/10.1109/TAC.2002.806653](https://doi.org/10.1109/TAC.2002.806653)
+- Wilson, D. M. (1966). Insect Walking. Annual Review of Entomology, 11, 103–122. [doi.org/10.1146/annurev.en.11.010166.000535](https://doi.org/10.1146/annurev.en.11.010166.000535)
+
+---
 
 ## Credits
 
-**Module 0 — History of legged robots.** Figures 0.1 to 0.13 are taken from Lecture 1 ("History of legged robots, Mechanical structure, Actuation") of the **Legged Robots** course at EPFL by **Pr. Auke Ijspeert**, and are themselves reproduced there from the original sources cited alongside each figure: Muybridge (1887); the General Electric Research and Development Center (~1968); McGhee & Frank (1968); McGhee & Waldron (1984); Bartholet (1987) for the Odetics ODEX; Lim & Takanishi (2007) for the Waseda robots; Raibert (1986) for the MIT/CMU hoppers; McGeer (1990) for passive-dynamic walking; Arikawa & Hirose (1996) for the TITAN series; and Kitano et al. (2013) / Rygg's 1893 US patent 491,927. The videos embedded in Module 0 are sourced from YouTube and linked individually beneath each player (GE Walking Truck, OSU Adaptive Suspension Vehicle, Odetics ODEX, Waseda WABOT, MIT Leg Lab, Steve Collins passive walker, Cornell Ranger, TITAN-XIII).
+**Module 1 — History of legged robots.** Figure 1.12 is reproduced from Gu et al. (2026), *Humanoid Locomotion and Manipulation*, arXiv:2501.02116v2, under a Creative Commons Attribution 4.0 licence. The other figures, 1.1 to 1.11 and 1.13, are taken from Lecture 1 ("History of legged robots, Mechanical structure, Actuation") of the **Legged Robots** course at EPFL by **Pr. Auke Ijspeert**, and are themselves reproduced there from the original sources cited alongside each figure: Muybridge (1887); the General Electric Research and Development Center (~1968); McGhee & Frank (1968); McGhee & Waldron (1984); Bartholet (1987) for the Odetics ODEX; Lim & Takanishi (2007) for the Waseda robots; Raibert (1986) for the MIT/CMU hoppers; McGeer (1990) for passive-dynamic walking; Arikawa & Hirose (1996) for the TITAN series; and Kitano et al. (2013) / Rygg's 1893 US patent 491,927. The videos embedded in Module 1 are sourced from YouTube and linked individually beneath each player (GE Walking Truck, OSU Adaptive Suspension Vehicle, Odetics ODEX, Waseda WABOT, MIT Leg Lab, Steve Collins passive walker, Cornell Ranger, TITAN-XIII).
 
-**Module 1 — Foundation of legged locomotion.** Figures 1–8 (the planar two-link leg model, actuation comparison, forward/inverse kinematics, Jacobian, and the simulated hopping leg) are adapted from the **Legged Robots** course at EPFL, supervised by **Pr. Auke Ijspeert**. The iterative inverse-kinematics algorithm (Figure 7) follows the presentation in that course. The opening video (five gaits of the Icelandic horse, Figure 0 of Module 1) is sourced from YouTube (2017). The ANYmal parkour video in the course overview is sourced from ETH Zürich / Rudin et al., "ANYmal Parkour: Learning Agile Navigation for Quadrupedal Robots," *Science Robotics*, 2023.
+**Module 2 — Mathematical and numerical models of legged systems.** Figures 2.1–2.8 (the planar two-link leg model, example of an actuated leg, forward/inverse kinematics, Jacobian, and the simulated hopping leg) are adapted from the **Legged Robots** course at EPFL, supervised by **Pr. Auke Ijspeert**. The iterative inverse-kinematics algorithm (Figure 2.7) follows the presentation in that course. The opening video (five gaits of the Icelandic horse, at the start of Module 2) is sourced from YouTube (2017). The ANYmal parkour video in the course overview is sourced from ETH Zürich / Rudin et al., "ANYmal Parkour: Learning Agile Navigation for Quadrupedal Robots," *Science Robotics*, 2023.
 
-**Module 2 — Gaits.** The animated GIF (Figure 9) was created for this course. Figures 10a and 10b (tripod-gait and trot-gait stability diagrams) were also created for this course. Figures 11 and 12 (Hildebrand footfall diagrams and common quadruped gaits, including the phase-diagram notation) are adapted from Lecture 2 ("Gaits, Models, Stability Criteria, and Locomotion Metrics") of the **Legged Robots** course by **Pr. Auke Ijspeert**, following the original classification of Hildebrand (1965). The two videos in the conclusion (dog gaits: Stoch quadruped, ICRA 2019, IISc Bengaluru; and the MIT Cheetah trot-to-gallop transition, MIT Biomimetic Robotics Lab) are sourced from YouTube and linked beneath each player.
+**Module 3 — Gaits.** The animated GIF (Figure 3.1) was created for this course. Figures 3.4a and 3.4b (tripod-gait and trot-gait stability diagrams) were also created for this course. Figures 3.2 and 3.3 (Hildebrand footfall diagrams and common quadruped gaits, including the phase-diagram notation) are adapted from Lecture 2 ("Gaits, Models, Stability Criteria, and Locomotion Metrics") of the **Legged Robots** course by **Pr. Auke Ijspeert**, following the original classification of Hildebrand (1965). The two videos in the conclusion (dog gaits: Stoch quadruped, ICRA 2019, IISc Bengaluru; and the MIT Cheetah trot-to-gallop transition, MIT Biomimetic Robotics Lab) are sourced from YouTube and linked beneath each player.
 
 We thank **Pr. Auke Ijspeert** (EPFL Biorobotics Laboratory) for making the Legged Robots course material available, and **Guillaume Bellegarda** (EPFL) for the single-leg PyBullet environment used in Practicals 1 and 2.
 

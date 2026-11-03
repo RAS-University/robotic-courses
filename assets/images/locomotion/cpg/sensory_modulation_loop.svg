@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1f2937">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4b5563"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+  <rect width="760" height="270" fill="#ffffff"/>
+
+  <rect x="20" y="60" width="130" height="64" rx="6" fill="#f3f4f6" stroke="#4b5563"/>
+  <text x="85" y="97" text-anchor="middle">Brain</text>
+
+  <rect x="225" y="60" width="130" height="64" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="290" y="88" text-anchor="middle" font-weight="bold">CPG</text>
+  <text x="290" y="108" text-anchor="middle">(spinal cord)</text>
+
+  <rect x="430" y="60" width="110" height="64" rx="6" fill="#f3f4f6" stroke="#4b5563"/>
+  <text x="485" y="97" text-anchor="middle">Muscles</text>
+
+  <rect x="610" y="60" width="130" height="64" rx="6" fill="#f3f4f6" stroke="#4b5563"/>
+  <text x="675" y="88" text-anchor="middle">Body and</text>
+  <text x="675" y="108" text-anchor="middle">ground</text>
+
+  <line x1="150" y1="92" x2="223" y2="92" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="355" y1="92" x2="428" y2="92" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="540" y1="92" x2="608" y2="92" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
+
+  <text x="187" y="30" text-anchor="middle" font-size="14">Non-rhythmic</text>
+  <text x="187" y="48" text-anchor="middle" font-size="14">command</text>
+  <text x="392" y="30" text-anchor="middle" font-size="14">Rhythmic</text>
+  <text x="392" y="48" text-anchor="middle" font-size="14">output</text>
+
+  <path d="M675 124 V196 H290 V126" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#b)"/>
+  <text x="482" y="224" text-anchor="middle" fill="#c2410c" font-weight="bold">Sensory feedback</text>
+  <text x="482" y="246" text-anchor="middle" fill="#374151">speeds up, slows down or resets the rhythm</text>
+</svg>

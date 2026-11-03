@@ -1,4 +1,4 @@
-"""Grading helper for Practical 4. Thresholds below are placeholders --
+"""Grading helper for Practical 2. Thresholds below are placeholders --
 calibrate against a real reference-solution run before using for grading.
 """
 

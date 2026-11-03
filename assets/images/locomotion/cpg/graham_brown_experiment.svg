@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1f2937">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4b5563"/>
+    </marker>
+  </defs>
+  <rect width="760" height="368" fill="#ffffff"/>
+
+  <!-- Left: the preparation -->
+  <rect x="130" y="16" width="120" height="44" rx="6" fill="#f3f4f6" stroke="#4b5563"/>
+  <text x="190" y="43" text-anchor="middle">Brain</text>
+  <line x1="190" y1="60" x2="190" y2="146" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
+  <text x="178" y="108" text-anchor="end">Descending commands</text>
+
+  <rect x="110" y="148" width="160" height="56" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="190" y="182" text-anchor="middle" font-weight="bold">Spinal circuit</text>
+
+  <rect x="8" y="272" width="354" height="66" rx="8" fill="none" stroke="#9ca3af" stroke-dasharray="6 5"/>
+  <text x="185" y="358" text-anchor="middle" fill="#4b5563">Hind limb</text>
+  <rect x="20" y="284" width="140" height="42" rx="6" fill="#f3f4f6" stroke="#2563eb" stroke-width="2"/>
+  <text x="90" y="310" text-anchor="middle">Flexor muscles</text>
+  <rect x="210" y="284" width="140" height="42" rx="6" fill="#f3f4f6" stroke="#ea580c" stroke-width="2"/>
+  <text x="280" y="310" text-anchor="middle">Extensor muscles</text>
+  <line x1="150" y1="204" x2="95" y2="282" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="215" y1="204" x2="270" y2="282" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
+
+  <path d="M330 272 L330 176 L272 176" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
+  <text x="344" y="172">Sensory</text>
+  <text x="344" y="190">nerves</text>
+
+  <!-- Cuts -->
+  <g stroke="#dc2626" stroke-width="4" stroke-linecap="round">
+    <line x1="176" y1="86" x2="204" y2="74"/>
+    <line x1="176" y1="96" x2="204" y2="84"/>
+    <line x1="316" y1="240" x2="344" y2="228"/>
+    <line x1="316" y1="250" x2="344" y2="238"/>
+  </g>
+  <text x="214" y="88" fill="#dc2626" font-weight="bold">Cut</text>
+  <text x="354" y="246" fill="#dc2626" font-weight="bold">Cut</text>
+
+  <!-- Right: the result -->
+  <line x1="420" y1="20" x2="420" y2="350" stroke="#d1d5db"/>
+  <text x="595" y="36" text-anchor="middle" font-weight="bold">Result: alternating activity</text>
+
+  <text x="450" y="82" fill="#2563eb" font-weight="bold">Flexor</text>
+  <path d="M450 150 H470 V100 H520 V150 H570 V100 H620 V150 H670 V100 H720 V150 H735" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+
+  <text x="450" y="182" fill="#ea580c" font-weight="bold">Extensor</text>
+  <path d="M450 250 H520 V200 H570 V250 H620 V200 H670 V250 H720 V200 H735" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+
+  <line x1="450" y1="282" x2="736" y2="282" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
+  <text x="736" y="306" text-anchor="end">Time</text>
+</svg>

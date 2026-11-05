@@ -1,0 +1,70 @@
+{
+  "extracted_lecture_videos": [
+    {
+      "file": "lecture-rnn-manipulation-1.mp4",
+      "source_lecture": "ANN-Hopfield-Backprop.pdf",
+      "slide": 77,
+      "original_embedded_file": "Picture-12-2005 014.mpg",
+      "conversion": "H.264/AAC MP4, yuv420p, faststart; content unchanged",
+      "bytes": 2323078,
+      "credit": "A. Billard lecture material; original video credits retained in the recording"
+    },
+    {
+      "file": "lecture-rnn-manipulation-2.mp4",
+      "source_lecture": "ANN-Hopfield-Backprop.pdf",
+      "slide": 77,
+      "original_embedded_file": "Picture-12-2005 012.mpg",
+      "conversion": "H.264/AAC MP4, yuv420p, faststart; content unchanged",
+      "bytes": 4738995,
+      "credit": "A. Billard lecture material; original video credits retained in the recording"
+    },
+    {
+      "file": "lecture-rnn-manipulation-3.mp4",
+      "source_lecture": "ANN-Hopfield-Backprop.pdf",
+      "slide": 78,
+      "original_embedded_file": "Picture-12-2005 015.mpg",
+      "conversion": "H.264/AAC MP4, yuv420p, faststart; content unchanged",
+      "bytes": 1271356,
+      "credit": "A. Billard lecture material; original video credits retained in the recording"
+    },
+    {
+      "file": "lecture-robota-association.mp4",
+      "source_lecture": "ANN-Hebbian-learning.pdf",
+      "slide": 24,
+      "original_embedded_file": "LanguagePot.avi",
+      "conversion": "H.264/AAC MP4, yuv420p, faststart; content unchanged",
+      "bytes": 3599172,
+      "credit": "A. Billard lecture material; original video credits retained in the recording"
+    },
+    {
+      "file": "lecture-whegs-phonotaxis.mp4",
+      "source_lecture": "ANN-Hebbian-learning.pdf",
+      "slide": 28,
+      "original_embedded_file": "whegs_phonotaxis.mpeg",
+      "conversion": "H.264/AAC MP4, yuv420p, faststart; content unchanged",
+      "bytes": 1765139,
+      "credit": "A. Billard lecture material; original video credits retained in the recording"
+    },
+    {
+      "file": "lecture-whegs-phonotaxis-closeup.mp4",
+      "source_lecture": "ANN-Hebbian-learning.pdf",
+      "slide": 28,
+      "original_embedded_file": "whegs_phonotaxis_closeup.mpeg",
+      "conversion": "H.264/AAC MP4, yuv420p, faststart; content unchanged",
+      "bytes": 2314001,
+      "credit": "A. Billard lecture material; original video credits retained in the recording"
+    }
+  ],
+  "existing_esn_video": {
+    "file": "ESN-tactile_force.mp4",
+    "title": "A Predictive Model for Tactile Force Estimation Using Audio-Tactile Data",
+    "authors": [
+      "Loïc Niederhauser",
+      "Ahalya Prabhakar",
+      "Dominic Reber",
+      "Aude Billard"
+    ],
+    "doi": "10.1109/LRA.2023.3340614",
+    "note": "Already present in the repository; title and author frame verified."
+  }
+}

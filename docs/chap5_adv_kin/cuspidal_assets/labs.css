@@ -1,0 +1,50 @@
+.cusp-chapter { --cusp-blue:#245e96; --cusp-red:#b33227; --cusp-green:#277448; }
+.cusp-chapter .cusp-callout, .cusp-chapter .cusp-lab, .cusp-chapter .cusp-quiz {
+  border:1px solid #d5dde5; border-radius:8px; padding:1rem; margin:1.5rem 0;
+}
+.cusp-chapter .cusp-callout { border-left:4px solid var(--cusp-blue); background:#f4f8fc; }
+.cusp-chapter .cusp-question { border-left-color:#a66a16; background:#fff9ef; }
+.cusp-chapter .cusp-result { border-left-color:var(--cusp-green); background:#f2f9f4; }
+.cusp-chapter .cusp-lab { background:#fafbfc; }
+.cusp-chapter .cusp-lab h3, .cusp-chapter .cusp-lab h4 { margin-top:.3rem; }
+.cusp-chapter .cusp-lab button, .cusp-chapter .cusp-quiz button {
+  cursor:pointer; border:1px solid #9ba9b7; border-radius:5px; padding:.45rem .7rem;
+  background:#fff; color:#192b40; line-height:1.4; font:inherit;
+}
+.cusp-chapter .cusp-lab button[aria-pressed="true"] { background:#245e96; color:#fff; }
+.cusp-chapter .cusp-lab button:disabled { opacity:.5; cursor:default; }
+.cusp-chapter .cusp-controls { display:flex; flex-wrap:wrap; gap:.7rem; align-items:center; margin:.7rem 0; }
+.cusp-chapter .cusp-controls label { display:flex; align-items:center; gap:.5rem; }
+.cusp-chapter .cusp-controls input[type="number"] { width:6rem; padding:.3rem; font:inherit; }
+.cusp-chapter .cusp-controls input[type="range"] { width:min(230px,45vw); }
+.cusp-chapter .cusp-plots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.cusp-chapter .cusp-plot { min-width:0; }
+.cusp-chapter .cusp-plot canvas { width:100%; height:310px; display:block; background:white; border:1px solid #d5dde5; }
+.cusp-chapter .cusp-robot { height:340px; width:100%; border:1px solid #d5dde5; background:#f4f7fb; position:relative; }
+.cusp-chapter .cusp-robot canvas { width:100%; height:100%; display:block; touch-action:none; }
+.cusp-chapter .cusp-readout { display:block; white-space:pre-wrap; overflow-wrap:anywhere; margin:.6rem 0; line-height:1.65; font-variant-numeric:tabular-nums; }
+.cusp-chapter .cusp-status { padding:.6rem .8rem; background:#eef3f8; border-radius:5px; margin:.6rem 0; }
+.cusp-chapter .cusp-caption { color:#46586a; font-size:.88em; }
+.cusp-chapter .cusp-iks { display:flex; gap:.4rem; flex-wrap:wrap; margin:.6rem 0; }
+.cusp-chapter .cusp-iks button { border-bottom:4px solid var(--ik-color); }
+.cusp-chapter details { padding:.75rem 1rem; border:1px solid #d5dde5; border-radius:6px; margin:1rem 0; }
+.cusp-chapter summary { cursor:pointer; font-weight:600; }
+.cusp-chapter .cusp-quiz label { display:block; margin:.6rem 0; cursor:pointer; }
+.cusp-chapter .cusp-quiz input { margin-right:.5rem; }
+.cusp-chapter .cusp-quiz output { display:block; margin:.6rem 0 0; }
+.cusp-chapter .cusp-quiz[data-correct="true"] { border-left:4px solid var(--cusp-green); }
+.cusp-chapter pre { overflow-x:auto; }
+.cusp-chapter mjx-container[display="true"] { max-width:100%; overflow-x:auto; overflow-y:hidden; padding-bottom:.3rem; }
+.cusp-chapter table { display:block; overflow-x:auto; }
+.cusp-chapter .cusp-diagram { width:100%; height:auto; display:block; margin:1rem 0; }
+.cusp-chapter :focus-visible { outline:3px solid #bd7416; outline-offset:3px; }
+@media(max-width:760px) {
+  .cusp-chapter .cusp-plots { grid-template-columns:1fr; }
+  .cusp-chapter .cusp-plot canvas { height:300px; }
+  .cusp-chapter .cusp-lab { padding:.65rem; }
+  .cusp-chapter .cusp-robot { height:300px; }
+}
+@media print {
+  .cusp-chapter .cusp-controls, .cusp-chapter .cusp-iks { display:none; }
+  .cusp-chapter .cusp-lab { break-inside:avoid; }
+}

@@ -65,7 +65,7 @@ section: 4
     padding: 0.55em 1.2em;
     /* Border and shape */
     border: 1px solid #f0bf1fff;
-    border-radius: 10px;
+    border-radius: 5px;
     /* Background */
     background: #ffffff;
     box-shadow: 0 2px 8px rgba(186, 115, 2, 0.08);
@@ -110,7 +110,8 @@ section: 4
     padding: 0.6em 1.4em;
     /* Border and shape */
     border: 1px solid #333;
-    border-radius: 10px;
+    border-radius: 5px;
+    background: #f8f9fa
   }
   .quiz-question-text {
     /* Layout */
@@ -321,11 +322,11 @@ This page is separated into the following sections:
 - **Section 2.4.3.1: Tactile Sensing Technologies**  
   Overview of the main physical sensing principles.
 
-- **Section 2.4.3.2: Advanced Tactile Sensing**  
-  Presentation of flexible and stretchable tactile sensors.
-
-- **Section 2.4.3.3: Comparison of Tactile Sensing Technologies**
+- **Section 2.4.3.2: Comparison of Tactile Sensing Technologies**  
   Comparative overview of the covered sensing technologies.
+
+- **Section 2.4.3.3: Advanced Tactile Sensing**  
+  Presentation of flexible and stretchable tactile sensors.
 
 - **Section 2.4.3.4: Difficulties of Tactile Sensing**  
   Discussion of hardware challenges in large sensor arrays.
@@ -336,29 +337,25 @@ This page is separated into the following sections:
 
 This section presents the following tactile sensing technologies:
 
-- Resistive sensors  
+- Resistive / piezoresistive sensors  
 - Capacitive sensors  
 - Piezoelectric sensors  
 - Optical sensors  
 - Magnetism-based sensors  
 
-<!-- - Vision-based sensors  -->
-
-<!-- - Electrorheological / magnetorheological sensors  -->
-
 Let's begin with **resistive tactile** sensors.
 
-#### A) Resistive Sensors
+#### A) Resistive / Piezoresistive Sensors
 
-There are two different types of resistive tactile sensors:
+On this page we will distinguish two types of resistive tactile sensors:
 
-- **Type 1:** Sensors designed to determine the **contact location** on a surface.
-- **Type 2:** Sensors designed to measure the **contact force or pressure**.
+- **Resistive:** Sensors designed to determine the **contact location** on a surface.
+- **Piezoresistive:** Sensors designed to measure the **contact force or pressure**.
 
-We will first take a closer look at resistive tactile sensors of the **first type** and see how resistive technology can be used to localize contact on a surface.  
+We will first take a closer look at **resistive** tactile sensors and see how they can be used to localize contact on a surface.
 
 <h4 class="section-title">
-  <span class="section-label">Type 1</span>
+  <span class="section-label">Resistive sensors</span>
   Determination of contact location
 </h4>
 
@@ -482,7 +479,7 @@ Where $V_{x,\text{out}}$ and $V_{y,\text{out}}$ are the measured voltages used t
 ---
 
 <div class="quiz-question-text">
-  Exercise: Contact localization with a single-strip resistive sensor
+  Exercise 1: Contact localization with a single-strip resistive sensor
 </div>
 
 A single-strip resistive sensor of total length $L = 100\ \text{mm}$ is energised with a voltage $V_x = 5\ \text{V}$.  
@@ -680,7 +677,7 @@ Furthermore, the **wiring complexity** increases with the number of strips. Whil
 ---
 
 <div class="quiz-question-text">
-  Exercise: Contact position and width estimation on a multi-strip resistive sensor
+  Exercise 2: Contact position and width estimation on a multi-strip resistive sensor
 </div>
 
 A single strip of length $L = 60\ \text{mm}$ is energised with a reference voltage
@@ -794,10 +791,10 @@ $V_{\text{ref}} = 5\ \text{V}$.
   </div>
 </details>
 
-Next, we move on to sensors of the second type: how resistive tactile sensors are used to **measure force and pressure**.
+Next, we move on to **piezoresistive** tactile sensors: how resistive technology is used to **measure force and pressure**.
 
 <h4 class="section-title">
-  <span class="section-label">Type 2</span>
+  <span class="section-label">Piezoresistive sensors</span>
   Determination of applied force or pressure
 </h4>
 
@@ -883,7 +880,7 @@ These sensors are **low cost**, offer good sensitivity and have **simple electro
 Test your knowledge about resistive tactile sensors in the quiz below.
 
 <details class="quiz-details" markdown="1">
-  <summary class="quiz-btn"><span class="quiz-label">Quiz</span></summary>
+  <summary class="quiz-btn"><span class="quiz-label">Quiz 1</span></summary>
   <div class="quiz-window">
 
   <!-- ===================== QUESTION 1 ===================== -->
@@ -920,6 +917,8 @@ Test your knowledge about resistive tactile sensors in the quiz below.
 
   <p id="type1-q1-feedback"></p>
   </form>
+
+  <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
 
   <!-- ===================== QUESTION 2 ===================== -->
   <div class="quiz-question-text">
@@ -958,6 +957,8 @@ Test your knowledge about resistive tactile sensors in the quiz below.
   <p id="type1-q2-feedback"></p>
   </form>
 
+  <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
+
   <!-- ===================== QUESTION 3 ===================== -->
   <div class="quiz-question-text">
     What happens inside a piezoresistive tactile sensor when a force is applied?
@@ -993,6 +994,8 @@ Test your knowledge about resistive tactile sensors in the quiz below.
 
   <p id="type2-q1-feedback"></p>
   </form>
+
+  <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
 
   <!-- ===================== QUESTION 4 ===================== -->
   <div class="quiz-question-text">
@@ -1168,7 +1171,7 @@ An illustrative implementation of a capacitive tactile array is the system devel
 In this example, the mutual capacitance $C_{mutual}$ of a single sensing node is read in $100\,\mu\text{s}$, which results in the entire grid being scanned 20 times per second. Such fast scanning is needed for generating a high-resolution tactile image in real time, like for mobile touch screens.
 
 <details class="quiz-details" markdown="1">
-  <summary class="quiz-btn"><span class="quiz-label">Quiz</span></summary>
+  <summary class="quiz-btn"><span class="quiz-label">Quiz 2</span></summary>
   <div class="quiz-window">
 
   <!-- ===================== QUESTION 1 ===================== -->
@@ -1207,6 +1210,8 @@ In this example, the mutual capacitance $C_{mutual}$ of a single sensing node is
   <p id="cap-q1-feedback"></p>
   </form>
 
+  <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
+
   <!-- ===================== QUESTION 2 ===================== -->
   <div class="quiz-question-text">
     In a self-capacitance tactile sensor, why does the measured capacitance increase when a finger approaches the electrode?
@@ -1242,6 +1247,8 @@ In this example, the mutual capacitance $C_{mutual}$ of a single sensing node is
   <p id="cap-q2-feedback"></p>
   </form>
 
+  <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
+
   <!-- ===================== QUESTION 3 ===================== -->
   <div class="quiz-question-text">
     In a mutual-capacitance tactile sensor, why does the measured capacitance decrease when a finger touches an X–Y electrode crossing?
@@ -1276,6 +1283,8 @@ In this example, the mutual capacitance $C_{mutual}$ of a single sensing node is
 
   <p id="cap-q3-feedback"></p>
   </form>
+
+  <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
 
   <!-- ===================== QUESTION 4 ===================== -->
   <div class="quiz-question-text">
@@ -1554,7 +1563,7 @@ The design utilizes a multi-layered sensing unit integrated into the grasper's j
 The sensor structure consists of a **silicon** top layer with a rigid tooth-like pattern that concentrates the force onto the **PVDF film**, as shown on panel (b) of the figure. The independent electrodes allow the system to distinguish between different contact points across the grasper's surface.
 
 <details class="quiz-details" markdown="1">
-  <summary class="quiz-btn"><span class="quiz-label">Quiz</span></summary>
+  <summary class="quiz-btn"><span class="quiz-label">Quiz 3</span></summary>
   <div class="quiz-window">
 
   <div class="quiz-question-text">
@@ -1566,6 +1575,8 @@ The sensor structure consists of a **silicon** top layer with a rigid tooth-like
          width="480px"
          alt="Oscilloscope trace of output potential V(t)">
   </figure>
+
+  <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
 
   <div class="quiz-question-text">
     1) Based on the voltage curve $V(t)$ seen on the oscilloscope, which applied force $F(t)$ produced this output? (single answer possible)
@@ -1873,7 +1884,7 @@ On panel (b) of the figure below, we can see an example in action. When a force 
 Optical tactile sensors don't react to **electromagnetic interference**, which can be useful in some applications.
 
 <details class="quiz-details" markdown="1">
-  <summary class="quiz-btn"><span class="quiz-label">Quiz</span></summary>
+  <summary class="quiz-btn"><span class="quiz-label">Quiz 4</span></summary>
   <div class="quiz-window">
 
   <!-- QUESTION 1 -->
@@ -1909,6 +1920,8 @@ Optical tactile sensors don't react to **electromagnetic interference**, which c
     </button>
     <p id="opt-q3-feedback"></p>
   </form>
+
+  <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
 
   <!-- QUESTION 2 -->
   <div class="quiz-question-text">
@@ -1946,6 +1959,8 @@ Optical tactile sensors don't react to **electromagnetic interference**, which c
     <p id="opt-q2-feedback"></p>
   </form>
 
+  <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
+
   <!-- QUESTION 3 -->
   <div class="quiz-question-text">
     3) A robotic gripper needs to handle small electronic components requiring contact forces between $0.2\text{ N}$ and $1.0\text{ N}$, as well as heavier metal parts requiring grip forces up to $8.5\text{ N}$<br><br>
@@ -1976,6 +1991,8 @@ Optical tactile sensors don't react to **electromagnetic interference**, which c
     <p id="opt-q2-followup-feedback"></p>
   </form>
 
+  <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
+
   <!-- QUESTION 4 -->
   <div class="quiz-question-text">
     4) The three images below show the light patches recorded by the CCD sensor of a hemispherical FTIR robotic fingertip, similar to the one seen in the course, under three different contact states.<br><br>
@@ -1985,7 +2002,7 @@ Optical tactile sensors don't react to **electromagnetic interference**, which c
   <div style="display: flex; gap: 15px; justify-content: space-between; flex-wrap: wrap; margin-bottom: 20px;">
     
     <!-- State 1: Light Touch -->
-    <div style="flex: 1; min-width: 200px; text-align: center; border: 1px solid #ccc; padding: 10px; border-radius: 6px;">
+    <div style="flex: 1; min-width: 200px; text-align: center; border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
       <img src="{{ site.baseurl }}{{ '/assets/images/tactile_perception/optical_ex_monitor1.png' }}"
            width="100%" style="max-width: 170px; display: block; margin: 0 auto 10px auto;"
            alt="Monitor View 1">
@@ -1998,7 +2015,7 @@ Optical tactile sensors don't react to **electromagnetic interference**, which c
     </div>
 
     <!-- State 2: High Normal Force -->
-    <div style="flex: 1; min-width: 200px; text-align: center; border: 1px solid #ccc; padding: 10px; border-radius: 6px;">
+    <div style="flex: 1; min-width: 200px; text-align: center; border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
       <img src="{{ site.baseurl }}{{ '/assets/images/tactile_perception/optical_ex_monitor2.png' }}"
            width="100%" style="max-width: 170px; display: block; margin: 0 auto 10px auto;"
            alt="Monitor View 2">
@@ -2011,7 +2028,7 @@ Optical tactile sensors don't react to **electromagnetic interference**, which c
     </div>
 
     <!-- State 3: Normal + Rightward Shear -->
-    <div style="flex: 1; min-width: 200px; text-align: center; border: 1px solid #ccc; padding: 10px; border-radius: 6px;">
+    <div style="flex: 1; min-width: 200px; text-align: center; border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
       <img src="{{ site.baseurl }}{{ '/assets/images/tactile_perception/optical_ex_monitor3.png' }}"
            width="100%" style="max-width: 170px; display: block; margin: 0 auto 10px auto;"
            alt="Monitor View 3">
@@ -2155,7 +2172,7 @@ An example of magnetism-based tactile sensors can be found below.
 ---
 
 <div class="quiz-question-text">
-  Exercise: Force Estimation with a Magnetism-Based Tactile Sensor
+  Exercise 3: Force Estimation with a Magnetism-Based Tactile Sensor
 </div>
 
 <p>
@@ -2255,6 +2272,337 @@ An example of magnetism-based tactile sensors can be found below.
     <strong>Answer:</strong>
     The measured magnetic flux density change is \(\Delta B' = 24\\ \text{mT}\). Doubling the stiffness halves the sensor's variation in magnetic flux density for a given applied force.
   </p>
+
+  </div>
+</details>
+
+---
+
+### Comparison of Tactile Sensing Technologies
+
+Each tactile sensing technology comes with **trade-offs**, which must be considered for a given robotic application. The table below summarizes the **operating principles**, **measured signals**, **advantages** ($+$) and **limitations** ($-$) of the sensing technologies we have tackled on this page. Illustrations are also shown below.
+
+| Technology | Operating Principle | Measured Signal | $+$ | $-$ |
+| :--- | :--- | :--- | :--- | :--- |
+| **Resistive** | Mechanical contact between two resistive sheets separated by spacers | $V_{x,\text{out}}$, $V_{y,\text{out}}$ | • Direct coordinate calculation of touch location<br>• Multi-strip variant enables simultaneous multi-touch detection and contact width estimation | • High wiring complexity and longer scanning times for multi-strip arrays |
+| **Piezoresistive** | Mechanical deformation of the piezoresistive layer changes its electrical resistance | $\Delta R$ | • Low cost<br>• Simple readout electronics | • Hysteresis |
+| **Capacitive** | Mechanical compression of the dielectric layer changes the sensor's capacitance | $\Delta C$ | • Can measure static touch and pressure<br>• Arrays enable multi-touch detection | • Susceptible to parasitic capacitance and environmental disturbances (e.g. water on surface)<br>• Mutual capacitance requires conductive objects |
+| **Piezoelectric** | Mechanical compression of the piezoelectric material accumulates charge on the material's surface | $V \approx \frac{d}{C} F$<br> (self-generated voltage) | • Active sensor (generates charge directly, requires no external current)<br>• Ideal for dynamic sensing: high-frequency vibrations or force onset | • Not suited for static loads |
+| **Optical** | Mechanical deformation of a piston or rubber feelers changes light transmission along an optical path | •$V_{\text{out}} \propto F$ <br>• Scattered light spot brightness | • Immune to electromagnetic interference <br>• Sensitivity and force range can be modified by tuning membrane stiffness | • Can be bulky due to waveguides, light sources, or cameras<br>• Soft membranes can saturate at high loads, while stiffer membranes reduce sensitivity to light touches |
+| **Magnetism-Based** | Applied force displaces permanent magnet relative to underlying Hall sensor | $\Delta B$ | • Full force vector measurement ($F_x, F_y, F_z$) using 3D Hall chips <br>• Sensitivity and force range can be modified by changing elastomer stiffness | • Susceptible to external magnetic disturbances |
+
+<figure style="text-align: center;">
+  <img src="{{ site.baseurl }}{{ '/assets/images/tactile_perception/overview1.jpg' }}"
+       width="550px"
+       style="display: block; margin: 0 auto 10px auto;"
+       alt="Schematic illustrations of piezoresistive, capacitive and piezoelectric tactile sensing principles">
+  <img src="{{ site.baseurl }}{{ '/assets/images/tactile_perception/overview2.jpg' }}"
+       width="340px"
+       style="display: block; margin: 0 auto;"
+       alt="Schematic illustrations of magnetic and optical tactile sensing principles">
+  <figcaption style="margin-top: 8px;">
+    <sub><i>
+      Figure 29: Schematic of the tactile sensing principles: (A) Piezoresistive, (B) Capacitive, (C) Piezoelectric, (D) Magnetic and (E) Optical 
+      (<a href="https://doi.org/10.20517/ss.2022.34" target="_blank">J. Jin, S. Wang et al., Soft Sci. 2023</a>)
+    </i></sub>
+  </figcaption>
+</figure>
+
+There is **rarely only one** possible tactile sensing technology for a given application. To wrap up your understanding of the main tactile sensor types, try the quiz below.
+
+<details class="quiz-details" markdown="1">
+  <summary class="quiz-btn"><span class="quiz-label">Quiz 5</span></summary>
+  <div class="quiz-window">
+
+  <p>
+    For each of the robotic scenarios below, decide if the given tactile sensor <strong>can be used</strong>. Pay attention to the situational constraints and recall the sensor's operating principles.
+  </p>
+
+  <!-- ===================== QUESTION 1: ===================== -->
+  <div class="quiz-question-text">
+    1) Scenario A:
+  </div>
+
+  <p>
+    An MRI-guided surgical robot is used to palpate the patient's skin ahead of a surgical intervention. The surgial robot is working close to active MRI imaging equipment.
+  </p>
+
+  <figure style="text-align: center; margin: 12px 0;">
+    <img src="{{ site.baseurl }}{{ '/assets/images/tactile_perception/mri_surgery.jpeg' }}"
+         width="450px"
+         alt="MRI-guided robotic surgical setup">
+    <figcaption>
+      <sub><i>
+        Illustration of an MRI-guided robotic surgical setup 
+        (<a href="https://doi.org/10.1007/s11701-025-02328-y" target="_blank">Y. Zhang, J. Yang et al., J. Robotic Surg. 2025</a>)
+      </i></sub>
+    </figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>Tactile sensor location:</strong> Mounted directly on the surgical tools.</li>
+    <li><strong>Constraints:</strong> Strong magnetic fields, high electromagnetic interference.</li>
+  </ul>
+
+  <p>
+    Decide if the following tactile sensors could be used in this scenario.
+  </p>
+
+  <form id="wrapup-q1">
+    <p>
+      <strong>Optical sensor</strong><br>
+      <label><input type="radio" name="q1-s1" value="yes"> Yes</label>
+      <label style="margin-left: 14px;"><input type="radio" name="q1-s1" value="no"> No</label>
+    </p>
+    <p id="q1-s1-feedback"></p>
+
+    <p>
+      <strong>Magnetism-based sensor</strong><br>
+      <label><input type="radio" name="q1-s2" value="yes"> Yes</label>
+      <label style="margin-left: 14px;"><input type="radio" name="q1-s2" value="no"> No</label>
+    </p>
+    <p id="q1-s2-feedback"></p>
+
+    <p>
+      <strong>Capacitive sensor</strong><br>
+      <label><input type="radio" name="q1-s3" value="yes"> Yes</label>
+      <label style="margin-left: 14px;"><input type="radio" name="q1-s3" value="no"> No</label>
+    </p>
+    <p id="q1-s3-feedback"></p>
+
+    <button type="button" onclick="
+      checkMultipleTrueFalseMapped('q1-s1', 'yes', {
+        yes: ' ',
+        no: 'It is immune to electromagnetic interference, so it is feasible here.'
+      });
+      checkMultipleTrueFalseMapped('q1-s2', 'no', {
+        yes: 'It is susceptible to external magnetic disturbances.',
+        no: ' '
+      });
+      checkMultipleTrueFalseMapped('q1-s3', 'yes', {
+        yes: ' ',
+        no: 'Capacitive sensors can measure touch and pressure in that scenario. Note: electromagnetic interference can affect capacitive sensors in practice, though that is not covered on this page.'
+      });
+    ">
+      Check Answers
+    </button>
+  </form>
+
+  <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
+
+  <!-- ===================== QUESTION 2: ===================== -->
+  <div class="quiz-question-text">
+    2) Scenario B:
+  </div>
+
+  <p>
+    An industrial gripper is used in a logistics warehouse to move around cardboard boxes. The gripper continuously monitors the steady clamping force.
+  </p>
+
+  <figure style="text-align: center; margin: 12px 0;">
+    <img src="{{ site.baseurl }}{{ '/assets/images/tactile_perception/carboard_gripper.jpeg' }}"
+         width="250px"
+         alt="Industrial manipulator gripping a cardboard box">
+    <figcaption>
+      <sub><i>
+        Image of an industrial gripper used to carry cardboard boxes 
+        (<a href="https://www.directindustry.com/prod/dalmec/product-13956-1886326.html" target="_blank">Dalmec/DirectIndustry</a>)
+      </i></sub>
+    </figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>Tactile sensor location:</strong> Integrated onto the flat inner gripping pads of the gripper.</li>
+    <li><strong>Constraints:</strong> Prolonged static loading (\(\frac{dF}{dt} = 0\)) over several minutes.</li>
+  </ul>
+
+  <p>
+    Decide if the following tactile sensors could be used in this scenario.
+  </p>
+
+  <form id="wrapup-q2">
+    <p>
+      <strong>Piezoresistive sensor</strong><br>
+      <label><input type="radio" name="q2-s1" value="yes"> Yes</label>
+      <label style="margin-left: 14px;"><input type="radio" name="q2-s1" value="no"> No</label>
+    </p>
+    <p id="q2-s1-feedback"></p>
+
+    <p>
+      <strong>Piezoelectric sensor</strong><br>
+      <label><input type="radio" name="q2-s2" value="yes"> Yes</label>
+      <label style="margin-left: 14px;"><input type="radio" name="q2-s2" value="no"> No</label>
+    </p>
+    <p id="q2-s2-feedback"></p>
+
+    <p>
+      <strong>Capacitive sensor</strong><br>
+      <label><input type="radio" name="q2-s3" value="yes"> Yes</label>
+      <label style="margin-left: 14px;"><input type="radio" name="q2-s3" value="no"> No</label>
+    </p>
+    <p id="q2-s3-feedback"></p>
+
+    <button type="button" onclick="
+      checkMultipleTrueFalseMapped('q2-s1', 'yes', {
+        yes: ' ',
+        no: 'It can measure static force and pressure.'
+      });
+      checkMultipleTrueFalseMapped('q2-s2', 'no', {
+        yes: 'It is not suited for static loads.',
+        no: ' '
+      });
+      checkMultipleTrueFalseMapped('q2-s3', 'yes', {
+        yes: ' ',
+        no: 'It can measure static force and pressure.'
+      });
+    ">
+      Check Answers
+    </button>
+  </form>
+
+  <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
+
+  <!-- ===================== QUESTION 3: ===================== -->
+  <div class="quiz-question-text">
+    3) Scenario C:
+  </div>
+
+  <p>
+    A robotic arm is used for pick-and-place tasks. It is operated through direct human touch by drawing gestures on a tactile skin
+  </p>
+
+  <figure style="text-align: center; margin: 12px 0;">
+    <img src="{{ site.baseurl }}{{ '/assets/images/tactile_perception/HRI_gesture_command.jpg' }}"
+         width="360px"
+         alt="Human-robot interaction using touch gestures on a tactile skin around a robotic arm">
+    <figcaption>
+      <sub><i>
+        Human-robot interaction with tactile skin on a robotic arm 
+        (<a href="https://doi.org/10.48550/arXiv.2509.25951" target="_blank">C. Lam, X. Chen et al., 2025</a>)
+      </i></sub>
+    </figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>Tactile sensor location:</strong> Mounted directly around a robot link as a thin outer sensing layer.</li>
+    <li><strong>Constraints:</strong> Thin profile required.</li>
+  </ul>
+
+  <p>
+    Decide if the following tactile sensors could be used in this scenario.
+  </p>
+
+  <form id="wrapup-q3">
+    <p>
+      <strong>Capacitive sensor</strong><br>
+      <label><input type="radio" name="q3-s1" value="yes"> Yes</label>
+      <label style="margin-left: 14px;"><input type="radio" name="q3-s1" value="no"> No</label>
+    </p>
+    <p id="q3-s1-feedback"></p>
+
+    <p>
+      <strong>Resistive sensor</strong><br>
+      <label><input type="radio" name="q3-s2" value="yes"> Yes</label>
+      <label style="margin-left: 14px;"><input type="radio" name="q3-s2" value="no"> No</label>
+    </p>
+    <p id="q3-s2-feedback"></p>
+
+    <p>
+      <strong>Optical sensor</strong><br>
+      <label><input type="radio" name="q3-s3" value="yes"> Yes</label>
+      <label style="margin-left: 14px;"><input type="radio" name="q3-s3" value="no"> No</label>
+    </p>
+    <p id="q3-s3-feedback"></p>
+
+    <button type="button" onclick="
+      checkMultipleTrueFalseMapped('q3-s1', 'yes', {
+        yes: ' ',
+        no: 'Capacitive tactile sensors can form thin surface layers and detect touch.'
+      });
+      checkMultipleTrueFalseMapped('q3-s2', 'yes', {
+        yes: ' ',
+        no: 'Resistive tactile sensors can be made thin and support touch localization on a surface.'
+      });
+      checkMultipleTrueFalseMapped('q3-s3', 'no', {
+        yes: 'Optical sensors can be bulky due to waveguides, light sources or cameras. It makes them unsuitable for thin tactile skins.',
+        no: ' '
+      });
+    ">
+      Check Answers
+    </button>
+  </form>
+
+  <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
+
+  <!-- ===================== QUESTION 4: ===================== -->
+  <div class="quiz-question-text">
+    4) Scenario D:
+  </div>
+
+  <p>
+    A robotic manipulator picks up, holds and releases mechanical parts during an assembly task.
+  </p>
+
+  <figure style="text-align: center; margin: 12px 0;">
+    <img src="{{ site.baseurl }}{{ '/assets/images/tactile_perception/robotic_assembly_grip.png' }}"
+         width="360px"
+         alt="Robotic arm and gripper manipulating mechanical parts on an assembly table">
+    <figcaption>
+      <sub><i>
+        Robotic gripper manipulating a mechanical part 
+        (<a href="https://doi.org/10.48550/arXiv.2406.05331" target="_blank">K. Ota, D. K. Jha et al., 2024</a>)
+      </i></sub>
+    </figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>Tactile sensor location:</strong> Mounted on the inner surface of the robot gripper.</li>
+    <li><strong>Constraints:</strong> Force measurement across loading and unloading cycles without hysteresis.</li>
+  </ul>
+
+  <p>
+    Decide if the following tactile sensors could be used in this scenario.
+  </p>
+
+  <form id="wrapup-q4">
+    <p>
+      <strong>Optical sensor</strong><br>
+      <label><input type="radio" name="q4-s1" value="yes"> Yes</label>
+      <label style="margin-left: 14px;"><input type="radio" name="q4-s1" value="no"> No</label>
+    </p>
+    <p id="q4-s1-feedback"></p>
+
+    <p>
+      <strong>Piezoresistive sensor</strong><br>
+      <label><input type="radio" name="q4-s2" value="yes"> Yes</label>
+      <label style="margin-left: 14px;"><input type="radio" name="q4-s2" value="no"> No</label>
+    </p>
+    <p id="q4-s2-feedback"></p>
+
+    <p>
+      <strong>Capacitive sensor</strong><br>
+      <label><input type="radio" name="q4-s3" value="yes"> Yes</label>
+      <label style="margin-left: 14px;"><input type="radio" name="q4-s3" value="no"> No</label>
+    </p>
+    <p id="q4-s3-feedback"></p>
+
+    <button type="button" onclick="
+      checkMultipleTrueFalseMapped('q4-s1', 'yes', {
+        yes: ' ',
+        no: 'Optical tactile sensors measure force accurately without hysteresis.'
+      });
+      checkMultipleTrueFalseMapped('q4-s2', 'no', {
+        yes: 'Piezoresistive sensors suffer from hysteresis, which limits repeatable force readings across loading and unloading.',
+        no: ' '
+      });
+      checkMultipleTrueFalseMapped('q4-s3', 'yes', {
+        yes: ' ',
+        no: 'Capacitive tactile sensors measure force accurately without hysteresis.'
+      });
+    ">
+      Check Answers
+    </button>
+  </form>
 
   </div>
 </details>
@@ -2475,74 +2823,45 @@ Here is an example of how this type of sensor can be used in **wearable electron
       (<a href="https://doi.org/10.1002/adma.201701218" target="_blank">S.-Z.Guo, K.Qiu et al., Adv. Mater. 2017</a>)
     </i></sub>
   </figcaption>
-
 </figure>
-
----
-
-### Comparison of Tactile Sensing Technologies
-
-Each tactile sensing technology comes with trade-offs, which must be considered for a given robotic application. The table below summarizes the operating principles, measured signals, advantages ($+$) and limitations ($-$) of the sensing technologies covered on this page.
-
-| Technology | Physical Principle | Output Signal | $+$ | $-$ |
-| :--- | :--- | :--- | :--- | :--- |
-| **Resistive (Contact Localization)** | Mechanical contact between two resistive sheets separated by spacers | $V_{x,\text{out}}$, $V_{y,\text{out}}$ | • Direct coordinate calculation of touch location<br>• Multi-strip variant enables simultaneous multi-touch detection and contact width estimation | • High wiring complexity and longer scanning times for multi-strip arrays |
-| **Piezoresistive / FSR** | Mechanical deformation of conductive rubber, polymers, or gels changes electrical resistance | $\Delta R$ | • Low cost<br>• Simple readout electronics (voltage divider) | • Hysteresis (loading and unloading curves differ)<br>• Cannot cleanly measure dynamic slip |
-| **Capacitive** | Mechanical compression of a dielectric ($C \propto \frac{1}{d}$) | $\Delta C$ | • Can measure static touch and pressure<br>• Mutual-capacitance arrays enable multi-touch imaging | • Susceptible to parasitic capacitance and environmental disturbances (e.g. water on surface)<br>• Mutual capacitance requires conductive objects |
-
-
-<!--
-| **Piezoelectric** | Charge generation ($+Q, -Q$) via molecular dipole displacement in crystalline/polymer lattice (PVDF) under stress | $V(t) \approx \frac{d}{C} F$ (self-generated voltage) | • **Active transducer** (generates charge directly, requires no external excitation current)<br>• Ideal for **dynamic sensing**: high-frequency vibrations, slip onset, and surface texture scanning | • **Charge decays to zero under static load**: cannot measure steady weight or prolonged static clamping forces<br>• Outputs voltage only during changes in force ($\frac{dF}{dt}$) |
-| **Optical: Light Intensity Variation** | Moving internal piston mechanically obstructs the optical path between LED emitter and photodiode | $V_{\text{out}} \propto F$ | • Simple construction and electrical circuitry<br>• **Immune to electromagnetic interference (EMI)**<br>• Sensitivity and force range can be tuned by selecting membrane stiffness | • Soft membranes saturate quickly at high loads ($V_{\max}$)<br>• Stiff membranes reduce sensitivity to light touches |
-| **Optical: Light Path Variation** | Rubber feelers contact waveguide, frustrating total internal reflection and scattering light to a CCD camera | Spot brightness ($F_z$) & centroid displacement ($F_x, F_y$) | • **Immune to electromagnetic interference (EMI)**<br>• Measures 3D force vectors (normal force via brightness, shear force via centroid tracking)<br>• Well-suited for hemispherical robotic fingertips | • Requires optical routing (acrylic dome/waveguide, camera housing), making it physically bulkier than thin-film sensors |
-| **Magnetism-Based** | Applied force displaces an embedded permanent magnet relative to an underlying Hall sensor | $\Delta B$ (magnetic flux density) or Hall voltage $\Delta V_H$ | • Full 3D force vector measurement ($F_x, F_y, F_z$) using 3D Hall chips or arrays<br>• Non-contact magnetic transduction inside an elastic dome reduces mechanical wear<br>• Tunable sensitivity and range via elastomer stiffness ($K_E$) | • Susceptible to external magnetic disturbances or nearby ferromagnetic objects<br>• Trade-off: softer elastomers increase sensitivity but reduce maximum force range |
-| **Advanced Flexible & Stretchable Skins** | Conductive nanoparticle inks (AgNPs) printed on flexible (PEN) or stretchable (silicone) matrices | $\Delta C/C_0$ (capacitive) or $\Delta R / \Delta I$ (resistive) | • Conforms to robot bodies like biological skin<br>• **Flexible**: bendable around single-curvature surfaces (forearms, torso)<br>• **Stretchable**: bendable and expandable over articulating joints (elbows, knuckles)<br>• Fabricated via additive manufacturing / 3D printing | • Stretchable matrices subject to mechanical hysteresis and complex multi-axis strain coupling<br>• Multi-step printing processes and sacrificial layer removal (Pluronic ink) required |
-
-
--->
-
-
-
-
-
-
-
-
 
 ---
 
 ### Difficulties of Tactile Sensing
 
-When used in robotics, tactile sensors often need to cover **broad areas**. This can be challenging as simply scaling up individual sensors creates significant hurdles in **physical integration** and also in **data processing**. To cover larger areas, tactile sensor arrays are formed out of hundreds of individual sensing elements, which leads to issues we are adressing below.
+When used in robotics, tactile sensors often need to cover **broad areas**. Scaling up individual sensors creates challenges in **physical integration** and in **data processing**. To cover larger areas, tactile sensor arrays are formed out of hundreds of individual sensing elements, the so-called **taxels**. A taxel is the smallest sensing unit of a tactile skin, similar to a **pixel** of a camera. Depending on the design, a taxel can be a single sensing element or a small module that combines several sensors and a microcontroller.
 
-#### A) Wiring Complexity
+Below we address the main difficulties of tactile skins, such as **wiring**, **data transfer** and **power consumption**.
 
-<!--
-tactile sensing chapter 4.4.5
-emphasize the wealth of computation, issues with electronic and cabling to tackle so much input, compute, etc. give examples of how this is computed today.
+#### A) Wiring
 
-add challenges of electronics: wiring, data transfer, power consumption  
--> examples of how it is done today
--> look at latest paper of Gordon Cheng (TUM) on humanoïd robot
--->
+The most immediate problem with scaling is the **physical connection** between the taxels and the controller. Let's consider the simplest, brute-force wiring case, where each taxel is individually connected to the controller. Assuming that each taxel needs 4 wires (for example two data lines and two power lines), a system with $n$ taxels would require **$4n$ wires**. For a robot covered in thousands of taxels, this leads to a huge amount of wiring. Thick wire bundles make the robot stiff and can be problematic in moving joints.
 
-The most immediate problem with scaling is the **physical connection** between the sensors and the controller. In a *brute-force* approach, a system with $n$ sensors would require $2n$ or $n+1$ wires (if sharing a ground). For a robot covered in thousands of sensors, this leads to a huge amount of wires. These wire bundles make the robot stiff and can be source of problems in moving joints. How to reduce the number of wires?
+To reduce the number of wires, different wiring architectures have been developed:
+
+- **Common Bus Architecture:** Multiple taxels are connected to the main controller using the same physical wires.
+- **Modular Architecture:** Multiple taxels are grouped into patches to form a module with its own microcontroller. Modules are then linked to the main controller.
+- **Cellular Architecture:** Each taxel has its own local microcontroller and is connected to its adjacent taxels. Data hops from taxel to taxel until reaching the main controller.
+
+These architectures are detailed below.
 
 <h4 class="section-title">
-  Bus-based Architectures
+  Common Bus Architecture
 </h4>
 
-A possible solution is to use **bus-based architectures**. Instead of each sensor having a direct line to the controller, multiple sensors share the same physical wires. Below is an example of multiple integrated sensors that share the same communication bus.
+As mentioned, in **common bus architectures**, instead of each taxel having a direct line to the controller, multiple taxels share the same wires.
+
+In the figure below, each **taxel** integrates a force sensor, an analog-to-digital converter (ADC) and a bus controller. All taxels are connected in parallel to shared power lines (*VDD18*, *VDD33*, *GND*) and a common *DATA* line. When an external force acts on a force sensor, the corresponding taxel transmits a **sensing data packet with an ID** to a relay node, which forwards the data to the computer (the main controller).
 
 <figure style="text-align: center;">
   <div style="display: flex; justify-content: center; gap: 20px; align-items: flex-end;">
     <div style="flex: 1;">
       <img src="{{ site.baseurl }}{{ '/assets/images/tactile_perception/bus_architecture_a.png' }}"
            width="350px"
-           alt="Circuit diagram of bus-based sensor integration">
+           alt="Circuit diagram of common bus sensor integration">
       <figcaption>
         <sub><i>
-          (a) Circuit schematic of a bus-based shared wiring system
+          (a) Schematic of a common bus wiring system
         </i></sub>
       </figcaption>
     </div>
@@ -2552,77 +2871,80 @@ A possible solution is to use **bus-based architectures**. Instead of each senso
            alt="Micrograph of integrated sensor bus">
       <figcaption>
         <sub><i>
-          (b) Integrated sensor nodes sharing a common flexible bus
+          (b) Integrated taxels sharing a flexible common bus
         </i></sub>
       </figcaption>
     </div>
   </div>
   <figcaption style="margin-top: 15px;">
     <sub><i>
-      Figure 29: Implementation of bus-based shared wiring to reduce wiring complexity 
+      Figure 29: Implementation of a common bus architecture to reduce wiring
       (<a href="https://doi.org/10.1109/Transducers.2013.6627370" target="_blank">M. Makihata, M. Muroyama et al., Transducers 2013</a>)
     </i></sub>
   </figcaption>
 </figure>
 
-The difficulty of this architecture lies in identifying which sensor the data on the bus is coming from. To solve this problem, various **multiplexing protocols** exist, like for example:
+The difficulty of the common bus architecture is that all taxels share the same data line: the controller has to know which taxel the data is coming from and two taxels should not send at the same time. This is why each data packet carries an ID.
+
+<!--
+To solve this problem, various **multiplexing protocols** exist, like for example:
 
 - **Time Multiplexing:** Sensors are read one after another. The controller knows which sensor the data belongs to based on the specific time slot in which the signal arrives.
 
 - **Frequency Multiplexing:** Each sensor is assigned a unique frequency. All sensors can send data simultaneously over the same wire, and the controller uses filters to separate the signals.
+-->
 
 <h4 class="section-title">
-  Local Modular Routing
+  Modular Architecture
 </h4>
 
-Another way of solving the wiring problem is through **local modular routing**. Instead of every sensor communicating directly with the central controller, sensors are organized into independent **modules**. 
+Next, in **modular architectures**, each taxel connects directly to a local sensor module that acquires and preprocesses the tactile data. These sensor modules then communicate over a bus with the **main controller**. This confines the dense wiring to each module, so the wiring to the main controller is much lighter. A further advantage is that individual modules can be swapped out easily and independently.
 
-This system is achieved by separating the architecture into **sensor modules** and a **main controller**. Each sensor module is connected directly to a specific sensor array to take local measurements. These modules contain their own microcontrollers that collect and process data from the local *taxels*. The main controller then manages a common bus that connects multiple sensor modules, reading the pre-processed data from each one.
-
-Because the complex wiring is handled entirely inside the small, local patch, only a single communication cable is needed to connect the entire module to the rest of the robot. This hierarchical structure mimics the human peripheral nervous system, where local clusters of nerves process information before sending it to the spinal cord.
-
-Below is a schematic of such an architecture.
+In the schematic below, each **sensor array** (a group of taxels) connects to a **sensor module** (the local controller). Multiple sensor modules share an **I²C bus** to the **main controller**, which forwards the data to the host computer.
 
 <figure style="text-align: center;">
   <img src="{{ site.baseurl }}{{ '/assets/images/tactile_perception/modular_system_architecture.png' }}"
-       width="600px"
-       alt="Modular system architecture showing sensor modules and main controller">
+       width="480px"
+       alt="Modular tactile architecture showing sensor arrays, sensor modules, I2C bus, main controller, and PC (ROS)">
   <figcaption>
     <sub><i>
-      Figure 30: Architecture of a modular tactile system
+      Figure 30: Schematic of a modular tactile sensor architecture 
       (<a href="https://doi.org/10.1109/IROS51168.2021.9635851" target="_blank">N. Fiedler, P. Ruppel et al., IROS 2021</a>)
     </i></sub>
   </figcaption>
 </figure>
 
-<!--
-
 <h4 class="section-title">
-  Wireless Communication for Critical Joints
+  Cellular Architecture
 </h4>
 
-Another way of solving the wiring problem is through **wireless communication**. In areas where mechanical rotation is extreme, such as the wrist or shoulder, wires may eventually fail due to fatigue. **Wireless communication** can bypass these critical regions entirely. By using **electromagnetic coils**, data can be transmitted via inductive coupling. This allows the signal to "jump" across a physical gap or a rotating joint without any mechanical connection, ensuring the robot maintains tactile feedback without the risk of wire breakage.
+Lastly, in **cellular architectures**, the tactile skin is organised as a network of self-contained sensing cells. Each taxel has its own local microcontroller and is directly linked to adjacent taxels. The links carry data in both directions, as well as power.
 
--->
+The figure below shows such a cellular network. Each hexagon represents a taxel (*ID 1* to *ID 10*). The neighbouring IDs are written along its edges and the bold edge segments mark the active connections between neighbouring cells. The **blue lines** show how packets hop from cell to cell until they reach one of the two interfaces (*Interface 1* and *Interface 2*) connected to the main controller.
 
-#### B) Big Data Management
-
-As the number of sensing elements in an array increases, the volume of generated information increases as well and affects the robot's ability to interact with its environment in **real-time**.
-
-A primary cause of this problem is the way data is collected. In large sensor arrays, a **scanning algorithm** is typically used to read the sensor matrix, moving systematically from one end of the grid to the other (from left to right and top to bottom). Because each value is read one at a time, a significant **time latency** is introduced between the first and last sensor measurement, which makes it difficult for a robot to react instantaneously to a quick touch. The plot below illustrates this growing latency with an increasing number of sensors.
+A major advantage of this architecture is that, since each cell has several connections, data can be re-routed around broken links. Each cell can also discover its neighbours automatically during a self-organisation process, instead of relying on fixed routing.
 
 <figure style="text-align: center;">
-  <img src="{{ site.baseurl }}{{ '/assets/images/tactile_perception/scanning_latency.png' }}"
-       width="600px"
-       alt="Comparison of different data management and scanning strategies">
-  <figcaption>
+  <img src="{{ site.baseurl }}{{ '/assets/images/tactile_perception/cellular_network_routing.png' }}"
+       width="360px"
+       alt="Cellular network of hexagonal sensor cells routing data to Interface 1 and Interface 2">
+  <figcaption style="margin-top: 15px;">
     <sub><i>
-      Figure 31: Graph showing the linear relationship between read-out speed (latency) and number of sensors of a tactile sensor array
-      (<a href="https://doi.org/10.1109/JPROC.2026.3660184" target="_blank">A. Slepyan, J. Chen and N. Thakor, Proceedings of the IEEE 2025</a>)
+      Figure 31: Schematic of a cellular tactile sensing network
+      (<a href="https://doi.org/10.1080/01691864.2014.952493" target="_blank">P. Mittendorfer et al., Advanced Robotics 2015</a>)
     </i></sub>
   </figcaption>
 </figure>
 
+In practice, tactile systems often combine the different wiring architectures.
+
+#### B) Data Transfer
+
+As the number of taxels in an array increases, the volume of generated information increases as well and affects the robot's ability to interact with its environment in **real-time**.
+
+A primary cause of this problem is how data is acquired and transmitted. If tactile arrays are read sequentially with scanning algorithms, a significant **time latency** is introduced between the first and last taxel measurement. In sequential scanning, every taxel is read out, even when most of the tactile skin is untouched. This is were event-driven sensing comes in, in oppositon to clock-driven sensing.
+
+<!--
 Here are some solutions to address the data problem:
 
 - **Event-Driven Sensing:** This method replaces continuous scanning with *send-on-delta* logic. Sensors only transmit data when a significant change is detected, such as a new contact. This keeps the communication network quiet when there is no interaction and reduces the amount of data.
@@ -2630,17 +2952,285 @@ Here are some solutions to address the data problem:
 - **Edge Computing** Instead of sending all raw data to the central controller, data processing is distributed to local microcontrollers. By filtering noise and only sending essential tactile features, the amount of data traveling through the main bus is minimized.
 
 - **Machine Learning Methods:** It is also possible to enhance tactile perception using AI algorithms, without needing additional tactile sensors. By combining strategically placed sensors with machine learning, the system can predict high-resolution tactile maps from a smaller amount of data.
+-->
 
-#### C) Power Management
+<h4 class="section-title">
+  Event-Driven Sensing
+</h4>
 
-A final challenge worth mentioning is the power consumption of large sensor arrays.
+**Event-driven sensing** reduces unnecessary data traffic by transmitting information only when meaningful changes occur, rather than sending data at a fixed clock rate. Because tactile contact is sparse in time and space, most taxels experience little or no change during long periods.
 
-For example, in applications like **prosthetics**, it is not ideal to rely on large and heavy batteries. Batteries require frequent recharging, which limits the user's independence and the overall autonomy of the device.
+A simple way to implement event-driven sensing is the **send-on-delta** principle: a taxel checks locally the difference between its current reading $x(t_k)$ and the last value it transmitted to the main controller, $x(t_{K_{i-1}})$. An **event** is generated and the current tactile value is sent only when the difference reaches or exceeds a threshold $\delta$:
 
+$$\delta \le \lvert x(t_k) - x(t_{K_{i-1}}) \rvert$$
+
+where $t_k = k\,T_s$ is the time of the $k$-th sample ($T_s$ the sampling period of the taxel), $x(t_k)$ is the current reading, $t_{K_{i-1}}$ is the time of the last event, $x(t_{K_{i-1}})$ is the last transmitted value and $\delta$ is the threshold.
+
+The figure below shows this principle on a robot arm covered with hexagonal skin cells, each one acting as a taxel. Most of the skin is not touched: only the cells under the hands are stimulated, and they light up in red and blue while the others stay green. Only these cells generate events, which are sent towards the main controller. The zoomed cell shows the send-on-delta rule that triggers such an event.
+
+<figure style="text-align: center;">
+  <img src="{{ site.baseurl }}{{ '/assets/images/tactile_perception/event_driven_skin.png' }}"
+       width="500px"
+       alt="Event-driven robot skin generating discrete events above a delta threshold and sending them over UART">
+  <figcaption>
+    <sub><i>
+      Figure 32: Event-driven tactile sensing using the send-on-delta principle
+      (<a href="https://doi.org/10.1109/JPROC.2019.2933348" target="_blank">G. Cheng et al., Proceedings of the IEEE 2019</a>)
+    </i></sub>
+  </figcaption>
+</figure>
+
+Event-driven sensing keeps the data bus quiet **during static or idle periods** and reduces the processing load of the main controller. The downside is a **lower temporal precision**, which is limited by the sampling rate of the taxel. There is also a varying load on the main controller when many events occur at once.
+
+#### C) Power Consumption
+
+A final challenge is the **power consumption** of large tactile arrays, which is a problem for battery-powered systems such as humanoids or prosthetics. Batteries require frequent recharging, which reduces the overall autonomy of the device.
+
+To get an order of magnitude, let's have a look at the capacitive skin developed for the humanoid **iCub** by <a href="https://doi.org/10.1109/TRO.2011.2132930" target="_blank">A. Schmitz et al.</a> The figure below shows the hand and forearm of the robot covered with this tactile skin.
+
+<figure style="text-align: center;">
+  <img src="{{ site.baseurl }}{{ '/assets/images/tactile_perception/icub_skin_hand.png' }}"
+       width="360px"
+       alt="Hand and forearm of the iCub robot covered with capacitive tactile skin">
+  <figcaption>
+    <sub><i>
+      Figure 33: Hand and forearm of the humanoid iCub covered with tactile skin
+      (<a href="https://doi.org/10.1109/TRO.2011.2132930" target="_blank">A. Schmitz et al., IEEE Trans. Robot. 2011</a>)
+    </i></sub>
+  </figcaption>
+</figure>
+
+The skin is made of **triangular modules**, each carrying **12 capacitive sensors**. The next figure shows how the skin is built. First the **support** shaped to fit the body part, then the **triangular tactile network** covering it and finally the triangles bonded to the support and covered with a layer of silicone foam.
+
+<figure style="text-align: center;">
+  <img src="{{ site.baseurl }}{{ '/assets/images/tactile_perception/icub_skin_forearm_modules.png' }}"
+       width="640px"
+       alt="Construction steps of the iCub skin: support, mesh of triangular modules, and silicone foam cover">
+  <figcaption>
+    <sub><i>
+      Figure 34: Construction of the iCub tactile skin on the forearm. From left to right: support, triangular network, and assembly covered with silicone foam
+      (<a href="https://doi.org/10.1109/TRO.2011.2132930" target="_blank">A. Schmitz et al., IEEE Trans. Robot. 2011</a>)
+    </i></sub>
+  </figcaption>
+</figure>
+
+The power consumption of this tactile skin is given below.
+
+| **Power consumption per square meter** | $\approx 5\ \text{W/m}^2$ |
+
+The capacitive sensing element itself draws almost no current. The power is mainly consumed by the **electronics** that read it. Each module carries a ADC and a **microcontroller** board collects the data of several modules. These electronics work continuously, whether the skin is touched or not.
+
+<!--
 Here are some paths that address these energy constraints:
 
 * **Energy-Autonomous Skin:** The idea is to integrate energy-harvesting materials directly into the sensor array. This includes using *tactile solar patches* that charge from light or *triboelectric nanogenerators* that convert the robot's own mechanical movements into electricity.
 * **Low-Power Sensors:** The idea is to develop new sensing materials that allow sensors to consume almost no power when they are not in active use.
+-->
+
+Let's see what this number means for a robot, with the following exercises.
+
+---
+
+<div class="quiz-question-text">
+  Exercise 4: Compare the tactile skin with human skin
+</div>
+
+Consider the iCub tactile skin described above: triangular modules with sides of $30\ \text{mm}$ and a height of $26\ \text{mm}$, $12$ sensors per module and a power consumption of $5\ \text{W/m}^2$.
+
+Moreover, consider that human skin has around $45\,000$ mechanoreceptors over about $1.5\ \text{m}^2$.
+
+*Note*: Assume that the modules cover the surface without gaps.
+
+<div style="margin-left: 1.2em;">
+  <p>
+    <strong>1)</strong> Compute the sensor density (in $\text{sensors/cm}^2$) and the power consumed by one sensor.
+  </p>
+  <p>
+    <strong>2)</strong> How many sensors are needed to cover $1.5\ \text{m}^2$ at this density?
+  </p>
+  <p>
+    <strong>3)</strong> Compute the power needed by this skin over the $1.5\ \text{m}^2$. Assume a portable device has a battery of $20\ \text{Wh}$, how long does it last if it only powers the skin?
+  </p>
+  <p>
+    <em>Hint:</em> A device that draws a constant power $P$ (in W) empties a battery after a time $t = E / P$ (in h), with $E$ the battery capacity.
+  </p>
+</div>
+
+<details class="solution-details" markdown="1">
+  <summary class="solution-btn">
+    <span class="solution-label">Solution</span>
+  </summary>
+  <div class="solution-window">
+  <!-- ===================== PART 1 ===================== -->
+  <p><strong>1)</strong></p>
+  <p>
+    The surface of the module is a triangle.
+  </p>
+  <p>
+    With $30\ \text{mm} = 3\ \text{cm}$ and $26\ \text{mm} = 2.6\ \text{cm}$, we have:
+  </p>
+  <p>
+    \[
+    A_{module} = \frac{1}{2} \cdot 3 \cdot 2.6 = \boxed{3.9\ \text{cm}^2}
+    \]
+  </p>
+  <p>
+    The sensor density is
+  </p>
+  <p>
+    \[
+    \rho_{sensor} = \frac{12}{3.9\ \text{cm}^2} \approx \boxed{3.08\\ \text{sensors/cm}^2}
+    \]
+  </p>
+  <p>
+    The power density is $5\ \text{W/m}^2 = 0.5\ \text{mW/cm}^2$.
+  </p>
+  <p>
+    Therefore:
+  </p>
+  <p>
+    \[
+    P_{module} = 0.5\ \text{mW/cm}^2 \times 3.9\ \text{cm}^2 = 1.95\ \text{mW}
+    \]
+    \[
+    p_{sensor} = \frac{P_{module}}{12} = 0.1625\ \text{mW} \approx \boxed{0.163\ \text{mW}}
+    \]
+  </p>
+  <hr>
+  <!-- ===================== PART 2 ===================== -->
+  <p><strong>2)</strong></p>
+  <p>
+    The area is $1.5\ \text{m}^2 = 15\,000\ \text{cm}^2$. Using the density of $3.08\\ \text{sensors/cm}^2$, we have:
+  </p>
+  <p>
+    \[
+    N = 15\,000 \times 3.08 \approx \boxed{46\,200\\ \text{sensors}}
+    \]
+  </p>
+  <p>
+    <strong>Note:</strong>
+    this is almost exactly the $45\,000$ mechanoreceptors of human skin. The iCub skin has about the same density of sensing points as the average human skin.
+  </p>
+  <hr>
+  <!-- ===================== PART 3 ===================== -->
+  <p><strong>3)</strong></p>
+  <p>
+    Needed power:
+  </p>
+  <p>
+    \[
+    P = 5\ \text{W/m}^2 \times 1.5\ \text{m}^2 = \boxed{7.5\ \text{W}}
+    \]
+  </p>
+  <p>
+    Time until emptied battery:
+  </p>
+  <p>
+    \[
+    t = \frac{E}{P} = \frac{20\ \text{Wh}}{7.5\ \text{W}} = 2.67\ \text{h} = \boxed{2\ \text{h}\ 40\ \text{min}}
+    \]
+  </p>
+  <p>
+    <strong>Note:</strong>
+    The tactile skin of a robot the size of a human needs about $7.5\ \text{W}$, even though each sensor consumes only $0.163\ \text{mW}$. On a small battery, the tactile skin alone would empty it in less than three hours, before considering motors.
+  </p>
+  </div>
+</details>
+
+---
+
+<div class="quiz-question-text">
+  Exercise 5: Reducing the power
+</div>
+
+Still consider the iCub tactile skin ($5\ \text{W/m}^2$). A humanoid robot has two arms, each modeled as a **cylinder** of diameter $d = 8\ \text{cm}$ and length $L = 30\ \text{cm}$. Only the two arms are covered with this skin.
+
+<div style="margin-left: 1.2em;">
+  <p>
+    <strong>1)</strong> Compute the skin area of one arm (lateral surface of the cylinder), the number of sensors (use the sensor density of Exercise 4) and the power needed.
+  </p>
+  <p>
+    <strong>2)</strong> The robot lifts a box with both arms. Only $10\%$ of the sensors are in contact with the box. To save energy, the sensors that are not in contact switch to an idle mode. Assume that they consume $75\%$ less power than an active sensor. Compute the power needed by the skin of the two arms and the battery life with a $20\ \text{Wh}$ battery, (a) with all sensors active and (b) with the idle mode.
+  </p>
+</div>
+
+<details class="solution-details" markdown="1">
+  <summary class="solution-btn">
+    <span class="solution-label">Solution</span>
+  </summary>
+  <div class="solution-window">
+  <!-- ===================== PART 1 ===================== -->
+  <p><strong>1)</strong></p>
+  <p>
+    The lateral surface of a cylinder is:
+  </p>
+  <p>
+    \[
+    A = \pi \, d \, L = \pi \cdot 8 \cdot 30 = \boxed{754\ \text{cm}^2} = 0.0754\ \text{m}^2
+    \]
+  </p>
+  <p>
+    From Exercise 4 we know that the iCub sensor density is $12 / 3.9 = 3.08\\ \text{sensors/cm}^2$.
+  </p>
+  <p>
+    \[
+    N = 754 \times 3.08 \approx \boxed{2\,320\\ \text{sensors}}
+    \]
+    \[
+    P = 5\ \text{W/m}^2 \times 0.0754\ \text{m}^2 = \boxed{0.377\ \text{W}}
+    \]
+  </p>
+  <hr>
+  <!-- ===================== PART 2 ===================== -->
+  <p><strong>2)</strong></p>
+  <p>
+    If all sensors are active, the two arms together consume:
+  </p>
+  <p>
+    \[
+    P_{all} = 2 \times 0.377\ \text{W} = 0.754\ \text{W}
+    \]
+  </p>
+  <p>
+    (a) All sensors active:
+  </p>
+  <p>
+    \[
+    P_a = \boxed{0.754\ \text{W}}, \qquad
+    t_a = \frac{20\ \text{Wh}}{0.754\ \text{W}} = \boxed{26.5\ \text{h}}
+    \]
+  </p>
+  <p>
+    (b) With the idle mode, $10\%$ of the sensors are active and consume:
+  </p>
+  <p>
+    \[
+    P_{active} = 0.10 \times 0.754\ \text{W} = 0.0754\ \text{W}
+    \]
+  </p>
+  <p>
+    The other $90\%$ of the sensors are in idle mode, where they each consume $25\%$ of the power of an active sensor:
+  </p>
+  <p>
+    \[
+    P_{idle} = 0.90 \times 0.25 \times 0.754\ \text{W} = 0.170\ \text{W}
+    \]
+  </p>
+  <p>
+    Therefore:
+  </p>
+  <p>
+    \[
+    P_b = P_{active} + P_{idle} = \boxed{0.245\ \text{W}}, \qquad
+    t_b = \frac{20\ \text{Wh}}{0.245\ \text{W}} = \boxed{81.6\ \text{h}}
+    \]
+  </p>
+  <p>
+    <strong>Answer:</strong>
+    The idle mode divides the power by about $3$ ($0.754\ \text{W} \to 0.245\ \text{W}$) and extends the battery life from about one day ($26.5\ \text{h}$) to about three and a half days ($81.6\ \text{h}$).
+  </p>
+  </div>
+</details>
 
 This concludes the tactile perception page.
 
@@ -2669,6 +3259,20 @@ The following resources were used:
 - [Scalable Tactile Sensing Skins: Wiring and Data Management](https://doi.org/10.1109/JPROC.2026.3660184) (A. Slepyan, J. Chen and N. Thakor, Proceedings of the IEEE 2025)
 
 - [Large-Area Soft e-Skin: The Challenges Beyond Sensor Designs](https://doi.org/10.1109/JPROC.2019.2941366) (R. Dahiya et al., Proceedings of the IEEE 2019)
+
+- [Progress on flexible tactile sensors in robotic applications on objects properties recognition, manipulation and human-machine interactions](https://doi.org/10.20517/ss.2022.34) (J. Jin et al., Soft Science 2023)
+
+- [A review of image guidance and localization methods for liver puncture robots](https://doi.org/10.1007/s11701-025-02328-y) (Y. Zhang, J. Yang et al., Journal of Robotic Surgery 2025)
+
+- [Methods and Technologies for the Implementation of Large-Scale Robot Tactile Sensors](https://doi.org/10.1109/TRO.2011.2132930) (A. Schmitz, P. Maiolino et al., IEEE Trans. Robot. 2011)
+
+- [A Comprehensive Realization of Robot Skin: Sensors, Sensing, Control, and Applications](https://doi.org/10.1109/JPROC.2019.2933348) (G. Cheng, E. Dean-Leon et al., Proceedings of the IEEE 2019)
+
+- [A 1.7 mm3 MEMS-on-CMOS tactile sensor using human-inspired autonomous common bus communication](https://doi.org/10.1109/Transducers.2013.6627370) (M. Makihata, M. Muroyama et al., Transducers 2013)
+
+- [A Low-Cost Modular System of Customizable, Versatile, and Flexible Tactile Sensor Arrays](https://doi.org/10.1109/IROS51168.2021.9635851) (N. Fiedler, P. Ruppel et al., IROS 2021)
+
+- [Realizing whole-body tactile interactions with a self-organizing, multi-modal artificial skin on a humanoid robot](https://doi.org/10.1080/01691864.2014.952493) (P. Mittendorfer, E. Yoshida and G. Cheng, Advanced Robotics 2015)
 
 ### Additional Resources
 <!-- List all the sources that could be relevant to a reader who would like to know more, including the page on haptics under Human-Robot Interaction chapter -->

@@ -65,7 +65,7 @@ section: 3
     padding: 0.55em 1.2em;
     /* Border and shape */
     border: 1px solid #f0bf1fff;
-    border-radius: 10px;
+    border-radius: 5px;
     /* Background */
     background: #ffffff;
     box-shadow: 0 2px 8px rgba(186, 115, 2, 0.08);
@@ -110,7 +110,8 @@ section: 3
     padding: 0.6em 1.4em;
     /* Border and shape */
     border: 1px solid #333;
-    border-radius: 10px;
+    border-radius: 5px;
+    background: #f8f9fa
   }
   .quiz-question-text {
     /* Layout */
@@ -252,8 +253,6 @@ section: 3
 
 ## Prerequisites
 
-<!-- ⚠️ Adapt in the end ⚠️ -->
-
 - Read [Kinematics]({{ '/docs/chap1_basic_motion_ctrl/kinematics' | relative_url }}) and [Dynamics]({{ '/docs/chap1_basic_motion_ctrl/dynamics' | relative_url }})
 - Read [Sensors and Sensing]({{ '/docs/chap2_sensing/new-sensors-for-robotics' | relative_url }}) page
 - Basics of mechanics (Hooke's Law, stress-strain curve, etc.)
@@ -283,84 +282,6 @@ A robotic hand is shown holding continuous contact with a fake human arm. The **
 As you can imagine, force perception is used in many areas. From biomedical robotics such as [surgical robots]({{ '/docs/chap14_robotic_application_domain_II/surgical' | relative_url }}), to rehabilitation systems like [exoskeletons]({{ '/docs/chap14_robotic_application_domain_II/Exoskeletons' | relative_url }}) and [humanoid robots]({{ '/docs/chap10_robotic_application_domain_I/humanoids' | relative_url }}).
 
 ---
-
-<!--
-
-Before moving on, try the quiz below.
-
-<details class="quiz-details" markdown="1">
-<summary class="quiz-btn"><span class="quiz-label">Quiz</span></summary>
-<div class="quiz-window">
-
-<div class="quiz-question-text">
-Why is the sense of touch used in robotics? (multiple answers possible)
-</div>
-
-<form id="quiz-motivation">
-
-  <input type="checkbox" name="quiz-motivation" value="option1">
-  It enables robots to interact safely with humans and their environment.<br>
-
-  <input type="checkbox" name="quiz-motivation" value="option2">
-  It replaces the need for vision in all robotic tasks.<br>
-
-  <input type="checkbox" name="quiz-motivation" value="option3">
-  It allows robots to perceive forces exchanged during physical interactions.<br>
-
-  <input type="checkbox" name="quiz-motivation" value="option4">
-  It helps robots adapt their behavior during physical contact.<br><br>
-
-  <button type="button" onclick="checkMultipleAnswersMapped(
-    'quiz-motivation',
-    ['option1', 'option3', 'option4'],
-    {
-      option1: 'A) Correct. Touch sensing is essential for safe physical interaction with humans and the environment',
-      option2: 'B) Incorrect. Touch does not replace vision, but complements it.',
-      option3: 'C) Correct. Touch allows robots to perceive forces exchanged during contact.',
-      option4: 'D) Correct. Touch sensing allows robots to adapt their behavior in real time during physical contact.'
-    }
-  )">
-    Check Answer
-  </button>
-
-  <p id="quiz-motivation-feedback"></p>
-</form>
-
-<div class="quiz-question-text">
-Which statements correctly describe the three interaction categories seen earlier? (multiple answers possible)
-</div>
-
-<form id="quiz-categories">
-  <input type="checkbox" name="quiz-categories" value="option1">
-  In manipulation, the robot uses touch to physically control an object and adapt its actions based on interaction forces.<br>
-
-  <input type="checkbox" name="quiz-categories" value="option2">
-  In exploration, the robot uses touch to discover object properties, with the goal of controlling the object during interaction.<br>
-
-  <input type="checkbox" name="quiz-categories" value="option3">
-  In reaction, the robot adapts its behavior in real time to assure safe interaction with another active agent.<br><br>
-
-  <button type="button" onclick="checkMultipleAnswersMapped(
-    'quiz-categories',
-    ['option1', 'option3'],
-    {
-      option1: 'A) Correct. Manipulation focuses on physically controlling an object and adapting actions based on interaction forces.',
-      option2: 'B) Incorrect. Exploration targets learning about object properties only, not at directly controlling the object.',
-      option3: 'C) Correct.'
-    }
-  )">
-    Check Answer
-  </button>
-
-  <p id="quiz-categories-feedback"></p>
-</form>
-
-</div>
-</details>
-
----
-
--->
 
 ## Course Content
 
@@ -457,11 +378,11 @@ As described earlier, F/T sensing in robotics relies on intrinsic sensors, which
 Try the quiz to make sure that you understood forces and torques.
 
 <details class="quiz-details" markdown="1">
-<summary class="quiz-btn"><span class="quiz-label">Quiz</span></summary>
+<summary class="quiz-btn"><span class="quiz-label">Quiz 1</span></summary>
 <div class="quiz-window">
 
 <div class="quiz-question-text">
-Which statements correctly describe forces? (multiple answers possible)
+1) Which statements correctly describe forces? (multiple answers possible)
 </div>
 
 <form id="quiz-forces">
@@ -489,8 +410,10 @@ Which statements correctly describe forces? (multiple answers possible)
   <p id="quiz-forces-feedback"></p>
 </form>
 
+<hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
+
 <div class="quiz-question-text">
-Which statement correctly describes torques? (multiple answers possible)
+2) Which statement correctly describes torques? (multiple answers possible)
 </div>
 
 <form id="quiz-torques">
@@ -931,7 +854,7 @@ $$
 \Leftrightarrow W = (J_c^T(\theta))^{-1} \ \tau_{\text{ext}}
 $$
 
-<!-->
+<!--
 <div class="note-window">
   <div class="window-title">Note</div>
   This three-step approach is based on <a href="https://doi.org/10.1109/IROS.2014.6942848">Estimation of Contact Forces Using a Virtual Force Sensor, IROS 2014</a> (E. Magrini, F. Flacco and A. De Luca).
@@ -1537,7 +1460,7 @@ To conclude sensorless F/T estimation, here are its main advantages and disadvan
 Try the wrap-up quiz about force sensing below.
 
 <details class="quiz-details" markdown="1">
-<summary class="quiz-btn"><span class="quiz-label">Quiz</span></summary>
+<summary class="quiz-btn"><span class="quiz-label">Quiz 2</span></summary>
 <div class="quiz-window">
 
 <div class="quiz-question-text">
@@ -1585,6 +1508,8 @@ Which contact scenario could produce this output? (single answer possible)
   <p id="quiz-ft-scenario-select-feedback"></p>
 </form>
 
+<hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
+
 <div class="quiz-question-text">
 2) The robot is in scenario (c). It pushes down on a horizontal surface while the contact is sliding, so friction acts along the x-axis.<br><br>
 
@@ -1616,6 +1541,8 @@ Which measurement output is corresponding to that scenario? (single answer possi
 
   <p id="quiz-ft-output-predict-feedback"></p>
 </form>
+
+<hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
 
 <div class="quiz-question-text">
 3) The robot is in scenario (b). A pure vertical force is applied. The contact point is shifted from the center.
@@ -1652,6 +1579,8 @@ Which of the following statements is correct? (single answer possible)
   <p id="quiz-ft-invariance-feedback"></p>
 </form>
 
+<hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
+
 <div class="quiz-question-text">
 4) The robot was originally equipped with a 6DOF F/T sensor, but it is now damaged and can't be used anymore.
 Due to cost, replacing the sensor is not an option.<br><br>
@@ -1684,6 +1613,8 @@ Which solution is the most appropriate to still estimate interaction forces? (si
 
   <p id="quiz-sensorless-choice-feedback"></p>
 </form>
+
+<hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
 
 <div class="quiz-question-text">
 5) A neural-network-based sensorless force estimator is trained and tested extensively in the laboratory.

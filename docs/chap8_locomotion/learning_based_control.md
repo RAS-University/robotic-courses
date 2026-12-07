@@ -1971,6 +1971,14 @@ Every TODO raises an error until it is written, so nothing fails silently, and e
 
 ---
 
+## Conclusion
+
+A legged robot learns its controller by maximising a reward in simulation. The policy is a feedback law, found offline by an algorithm such as PPO from millions of simulated steps rather than solved online from a model. The reward states the task and the regularisation that make the motion transferable, and the action space decides how much of the controller is given in advance, from joint torques to the parameters of a CPG or of an MPC. A policy trained in simulation works on the real robot when the reality gap is closed: by randomising what the simulator gets wrong, by modelling its largest error, and by training the policy to infer what it cannot observe from the history of its own measurements. Perception extends the same approach to terrain that must be anticipated.
+
+The three control pages of this chapter answer the same question with different knowledge. Model-based control writes a model and a cost, solves them online under explicit constraints, and can prove stability, but it is bounded by its model. A CPG writes a rhythm, which is cheap and robust, but it only produces what its oscillators can produce. A learned policy writes a reward and handles contacts and terrains that no one modelled, but it offers no guarantee outside the conditions it was trained in. Current robots therefore combine them, as the programming exercise does with a policy above a CPG: each layer of the control hierarchy goes to the approach that handles it best.
+
+---
+
 ## References
 
 - Agarwal, A., Kumar, A., Malik, J., & Pathak, D. (2023). Legged locomotion in challenging terrains using egocentric vision. In Proceedings of the 6th Conference on Robot Learning, PMLR 205 (pp. 403–415). [proceedings.mlr.press/v205/agarwal23a.html](https://proceedings.mlr.press/v205/agarwal23a.html)
@@ -1989,5 +1997,17 @@ Every TODO raises an error until it is written, so nothing fails silently, and e
 - Zhuang, Z., Fu, Z., Wang, J., Atkeson, C. G., Schwertfeger, S., Finn, C., & Zhao, H. (2023). Robot parkour learning. In Proceedings of the 7th Conference on Robot Learning, PMLR 229 (pp. 73–92). [proceedings.mlr.press/v229/zhuang23a.html](https://proceedings.mlr.press/v229/zhuang23a.html)
 
 ---
+
+## Credits
+
+**Figures created for this course.** Figures 1, 2, 3, 5 and 6 were drawn for this course. Figure 5 follows the architecture described by Kumar et al. (2021).
+
+**Reproduced figures.** Figure 4 is cropped from Lecture 3 ("Overview of control approaches") of the **Legged Robots** course at EPFL by **Pr. Auke Ijspeert**, where it is reproduced from Hwangbo et al. (2019).
+
+**Videos.** The embedded videos are linked from their original sources, and each is credited beneath it.
+
+**Programming exercise.** The simulation environment, the robot interface and the CPG (`quadruped_gym_env.py`, `quadruped.py`, `quadruped_motor.py`, `configs_a1.py`, `hopf_network.py`) are adapted from the exercise package of the Legged Robots course at EPFL, © 2022 Guillaume Bellegarda, EPFL, under the BSD 3-Clause licence. The CPG-RL formulation is from Bellegarda and Ijspeert (2022). The A1 model is that of Unitree Robotics. Reinforcement learning uses stable-baselines3. The exercises, the training and evaluation scripts and the solutions were written for this course.
+
+We thank **Pr. Auke Ijspeert** (EPFL Biorobotics Laboratory) for making the Legged Robots course material available.
 
 [Back to Top](#top)

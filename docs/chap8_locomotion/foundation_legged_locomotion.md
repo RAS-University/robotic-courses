@@ -192,22 +192,6 @@ L. A. Rygg patented a human-powered mechanical horse in 1893: pedals drove a gea
 
 This is the extreme end of a trade-off you will meet repeatedly: put the gait in the mechanism, or put it in the controller. Rygg's design is 100% mechanism. Modern quadrupeds sit at the other end, with the mechanism reduced to a simple articulated leg and the gait generated in software.
 
-<!-- VIDEO SLOT:
-No footage exists for Rygg's mechanical horse (it was most likely never built).
-If you find or produce an animation of the linkage, embed it here:
-
-<div style="text-align: center;">
-  <iframe
-    width="700"
-    height="394"
-    src="https://www.youtube.com/embed/VIDEO_ID"
-    title="TITLE"
-    frameborder="0"
-    allowfullscreen>
-  </iframe>
-</div>
--->
-
 #### A.3 Human in the loop : the GE walking truck, 1968
 
 Ralph Mosher's quadruped at General Electric (also known as the **Cybernetic Anthropomorphous Machine**, CAM) was a four-legged, hydraulically actuated vehicle about 3 m tall and weighing over a tonne. The driver controlled it with four handles and pedals hydraulically coupled to the four legs: the operator's own limbs generated the coordination pattern, and force feedback let him feel the ground through the machine.
@@ -374,21 +358,6 @@ Robert McGhee's group at Ohio State University built a series of **hexapods** dr
 </figure>
 
 Six legs are a deliberate choice here: with six legs a machine can always keep three feet down in a statically stable tripod, so balance is a geometric constraint rather than a dynamics problem. Much of the difficulty of quadruped and biped control disappears, at the cost of weight, actuator count, and speed. You will see the formal version of this argument in Module 3, under static versus dynamic stability.
-
-<!-- VIDEO SLOT:
-Add a video of the OSU hexapod here if you find suitable footage.
-
-<div style="text-align: center;">
-  <iframe
-    width="700"
-    height="394"
-    src="https://www.youtube.com/embed/VIDEO_ID"
-    title="TITLE"
-    frameborder="0"
-    allowfullscreen>
-  </iframe>
-</div>
--->
 
 Also from McGhee's group at Ohio State, the **Adaptive Suspension Vehicle (ASV)** was a 2'700 kg hydraulically actuated hexapod capable of carrying a human operator over rough terrain. Each leg is a **pantograph**: a planar linkage that decouples the vertical and horizontal motion of the foot, so that a simple actuator command maps onto a simple foot displacement. This is mechanical design used to *simplify the control problem*, the same philosophy as Rygg's linkage, but now combined with a computer.
 
@@ -1130,7 +1099,7 @@ The same foot position can correspond to more than one joint configuration.
 
 Before starting this section, students should be familiar with:
 
-- [Forward and Inverse Kinematics]({{ 'docs/chap1_basic_motion_ctrl/kinematics/' | relative_url }})
+- [Forward and Inverse Kinematics]({{ 'docs/chap1_basic_motion_ctrl/kinematics.html' | relative_url }})
 
 You can check 1.1.3.3 and 1.1.3.6.
 
@@ -1970,15 +1939,6 @@ $$
 \in \mathbb{R}^2
 $$
 
-<!-- IMAGE SLOT:
-Insert the two-link leg model showing:
-- q1 and q2
-- l1 and l2
-- m1 and m2
-- gravity g
-- torques tau1 and tau2
--->
-
 > **Angle convention:** in this practical, $q_1$ and $q_2$ are both measured with respect to the downward vertical direction. Therefore, \(q_2\) is an absolute link orientation rather than a relative knee angle.
 
 ### 6. Leg dynamics
@@ -2114,12 +2074,6 @@ Hence:
 
 $$ V(\mathbf{q}) = -(m_1+m_2)gl_1\cos(q_1) - m_2gl_2\cos(q_2) $$
 
-<!-- IMAGE SLOT:
-Insert the two-link model with the vertical positions y1 and y2 highlighted.
--->
-
-
-
 #### 6.4 Kinetic Energy
 
 Kinetic energy depends on both the configuration and the joint velocities.
@@ -2143,10 +2097,6 @@ $$ T=T_1+T_2 $$
 Therefore:
 
 $$ T = \frac{1}{2}(m_1+m_2)l_1^2\dot{q}_1^2 + \frac{1}{2}m_2l_2^2\dot{q}_2^2 + m_2l_1l_2 \cos(q_1-q_2)\dot{q}_1\dot{q}_2 $$
-
-<!-- IMAGE SLOT:
-Insert the two-link model with the velocity vectors of m1 and m2.
--->
 
 Once the kinetic and potential energies are known, define the Lagrangian:
 
@@ -2259,13 +2209,6 @@ m_2l_1l_2\sin(q_1-q_2)\dot{q}_1^2
 +
 m_2gl_2\sin(q_2)
 $$
-
-<!-- IMAGE SLOT:
-Insert a visual decomposition of the dynamics into:
-1. inertia terms;
-2. velocity-dependent terms;
-3. gravity terms.
--->
 
 #### 6.9 Forward and Inverse Dynamics
 
@@ -2433,13 +2376,6 @@ $$
 \quad \longrightarrow \quad
 \text{foot velocity}
 $$
-
-<!-- IMAGE SLOT:
-Insert the two-link leg with:
-- joint velocities qdot_1 and qdot_2;
-- Cartesian foot velocity v;
-- the mapping v = J(q)qdot.
--->
 
 <details class="exercise-accordion" markdown="1">
 
@@ -2698,20 +2634,6 @@ The controller follows three steps:
 1. Measure the current joint configuration $\mathbf{q}$.
 2. Use forward kinematics and the Jacobian to compute $\mathbf{p}$ and $\mathbf{v}$.
 3. Convert the Cartesian correction into joint torques using $\mathbf{J}^{T}$.
-
-<!-- IMAGE SLOT:
-Insert the Cartesian PD control loop:
-
-Desired foot position
-        ↓
-Cartesian position and velocity errors
-        ↓
-Desired Cartesian force
-        ↓ J(q)^T
-Joint torques
-        ↓
-Two-link leg
--->
 
 <details class="exercise-accordion" markdown="1">
 
@@ -3237,18 +3159,30 @@ Inverse kinematics can be computed analytically or numerically.
 For a two-link mechanism, the solution can be derived geometrically using the cosine rule.
 
 Using the coordinate convention $(x,z)$ and relative joint angles $\theta_1, \theta_2 \in \mathbb{R}$:
+
+<figure style="margin: 1.5rem auto; text-align: center;">
+
 <div style="display: flex; justify-content: center; gap: 20px; align-items: center;">
 
-<img 
+<img
   src="{{ '/assets/images/locomotion/Image_slot7.png' | relative_url }}"
-  alt="Quadruped leg"
+  alt="Two-link leg in the x-z plane: link l1 at angle theta1 from the x axis, link l2 at relative angle theta2, the inner angle alpha between the links, and the distance r from the hip to the foot at (x, z)"
   style="width: 40%; height: auto;">
 
-<img 
+<img
   src="{{ '/assets/images/locomotion/Image_slot8.png' | relative_url }}"
-  alt="Quadruped leg"
+  alt="Same leg with the construction used in the derivation: angles beta and gamma at the hip, and the projections l2 cos theta2 and l2 sin theta2 of the second link"
   style="width: 40%; height: auto;">
+
 </div>
+
+  <figcaption style="max-width: 950px; margin: 0.5rem auto;">
+    <strong>Figure 2.7 : Geometry of analytical inverse kinematics.</strong>
+    Left: the angles and lengths of the two-link leg. Right: the construction used to derive $\theta_1$ and $\theta_2$.
+  </figcaption>
+
+</figure>
+
 $$
 \theta_2
 =
@@ -3276,13 +3210,9 @@ $$
 
 The two signs represent two possible configurations, often described as two different knee or elbow orientations.
 
-> **Reference-frame note:** these equations use the angle and axis convention shown in the inverse-kinematics derivation. Signs must be adapted when using a different simulation reference frame.
+> **Reference-frame note:** these equations use the angle and axis convention of Figure 2.7. Signs must be adapted when using a different simulation reference frame.
 
 Analytical inverse kinematics is fast and exact, but the equations are specific to the robot geometry and become difficult for complex mechanisms.
-
-<!-- IMAGE SLOT:
-Insert two different leg configurations reaching the same foot position.
--->
 
 ##### Iterative Inverse Kinematics
 
@@ -3293,13 +3223,13 @@ Insert two different leg configurations reaching the same foot position.
     alt="Iterative inverse-kinematics algorithm using the Jacobian pseudoinverse to update joint angles until the desired foot position is reached">
 
   <figcaption style="max-width: 950px; margin: 0.5rem auto;">
-    <strong>Figure 2.7 : Iterative inverse kinematics using the Jacobian pseudoinverse.</strong>
+    <strong>Figure 2.8 : Iterative inverse kinematics using the Jacobian pseudoinverse.</strong>
   </figcaption>
 
 </figure>
 
 
-For more complex robots, inverse kinematics can be solved numerically. We will go through the algorithm presented in Figure 2.7 in more details below :
+For more complex robots, inverse kinematics can be solved numerically. We will go through the algorithm presented in Figure 2.8 in more details below :
 
 Starting from an initial configuration $\mathbf{q}_0 \in \mathbb{R}^2$, compute the Cartesian error $\Delta\mathbf{p} \in \mathbb{R}^2$:
 
@@ -3352,21 +3282,6 @@ $$
 $$
 
 A larger scalar damping factor $\lambda \in \mathbb{R}_{\geq0}$ improves stability but makes the result less similar to the exact pseudo-inverse.
-
-<!-- IMAGE SLOT:
-Insert the iterative inverse-kinematics loop:
-
-Initial joint configuration
-        ↓
-Forward kinematics
-        ↓
-Foot-position error
-        ↓
-Jacobian pseudo-inverse
-        ↓
-Updated joint configuration
-        ↺
--->
 
 ##### Comparison
 
@@ -3561,7 +3476,7 @@ The method that is most naturally suited to controlling ground-contact force, wi
     style="width: 45%; max-width: 600px; height: auto;">
 
   <figcaption style="max-width: 800px; margin: 0.5rem auto;">
-    <strong>Figure 2.8 : Simulated planar two-link leg.</strong>
+    <strong>Figure 2.9 : Simulated planar two-link leg.</strong>
     
   </figcaption>
 
@@ -3700,7 +3615,7 @@ What is the difference between a single force pulse and a periodic force profile
     'hop-mcq2',
     'a',
     'Correct! As stated in the text, a single force pulse produces one jump, while a periodic force profile produces continuous hopping.',
-    'Incorrect. Reread the paragraph just above Figure 2.8’s companion image on hopping force profiles.'
+    'Incorrect. Reread the paragraph just above Figure 2.9’s companion image on hopping force profiles.'
   )">
   Check answer
 </button>
@@ -4238,7 +4153,7 @@ Readers interested in how many different gaits can be produced on a quadruped ro
 
 **Module 1 — History of legged robots.** Figure 1.12 is reproduced from Gu et al. (2026), *Humanoid Locomotion and Manipulation*, arXiv:2501.02116v2, under a Creative Commons Attribution 4.0 licence. The other figures, 1.1 to 1.11 and 1.13, are taken from Lecture 1 ("History of legged robots, Mechanical structure, Actuation") of the **Legged Robots** course at EPFL by **Pr. Auke Ijspeert**, and are themselves reproduced there from the original sources cited alongside each figure: Muybridge (1887); the General Electric Research and Development Center (~1968); McGhee & Frank (1968); McGhee & Waldron (1984); Bartholet (1987) for the Odetics ODEX; Lim & Takanishi (2007) for the Waseda robots; Raibert (1986) for the MIT/CMU hoppers; McGeer (1990) for passive-dynamic walking; Arikawa & Hirose (1996) for the TITAN series; and Kitano et al. (2013) / Rygg's 1893 US patent 491,927. The videos embedded in Module 1 are sourced from YouTube and linked individually beneath each player (GE Walking Truck, OSU Adaptive Suspension Vehicle, Odetics ODEX, Waseda WABOT, MIT Leg Lab, Steve Collins passive walker, Cornell Ranger, TITAN-XIII).
 
-**Module 2 — Mathematical and numerical models of legged systems.** Figures 2.1–2.8 (the planar two-link leg model, example of an actuated leg, forward/inverse kinematics, Jacobian, and the simulated hopping leg) are adapted from the **Legged Robots** course at EPFL, supervised by **Pr. Auke Ijspeert**. The iterative inverse-kinematics algorithm (Figure 2.7) follows the presentation in that course. The opening video (five gaits of the Icelandic horse, at the start of Module 2) is sourced from YouTube (2017). The ANYmal parkour video in the course overview is sourced from ETH Zürich / Rudin et al., "ANYmal Parkour: Learning Agile Navigation for Quadrupedal Robots," *Science Robotics*, 2023.
+**Module 2 — Mathematical and numerical models of legged systems.** Figures 2.1–2.9 (the planar two-link leg model, example of an actuated leg, forward/inverse kinematics, Jacobian, and the simulated hopping leg) are adapted from the **Legged Robots** course at EPFL, supervised by **Pr. Auke Ijspeert**. The iterative inverse-kinematics algorithm (Figure 2.8) follows the presentation in that course. The opening video (five gaits of the Icelandic horse, at the start of Module 2) is sourced from YouTube (2017). The ANYmal parkour video in the course overview is sourced from ETH Zürich / Rudin et al., "ANYmal Parkour: Learning Agile Navigation for Quadrupedal Robots," *Science Robotics*, 2023.
 
 **Module 3 — Gaits.** The animated GIF (Figure 3.1) was created for this course. Figures 3.4a and 3.4b (tripod-gait and trot-gait stability diagrams) were also created for this course. Figures 3.2 and 3.3 (Hildebrand footfall diagrams and common quadruped gaits, including the phase-diagram notation) are adapted from Lecture 2 ("Gaits, Models, Stability Criteria, and Locomotion Metrics") of the **Legged Robots** course by **Pr. Auke Ijspeert**, following the original classification of Hildebrand (1965). The two videos in the conclusion (dog gaits: Stoch quadruped, ICRA 2019, IISc Bengaluru; and the MIT Cheetah trot-to-gallop transition, MIT Biomimetic Robotics Lab) are sourced from YouTube and linked beneath each player.
 

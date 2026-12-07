@@ -58,7 +58,7 @@ Open `Exercise_LIP.py` and complete the three functions marked `TODO`:
 | 2 | `compute_dcm` | The DCM formula: xi = x + xdot / omega. |
 | 3 | `dcm_footstep_target` | The capture-point rule: return xi as the next footstep position. |
 
-All necessary formulas are given in the docstrings and in the course notes (Section 8.2.1 for the LIP solution, Section 8.3.3 for the DCM).
+All necessary formulas are given in the docstrings and in the course notes (Section 8.2.2.2 for the LIP solution, Section 8.2.3.3 for the DCM).
 
 ## What you should observe
 

@@ -1,5 +1,5 @@
 ---
-title: 8.2 Stability, Models Criteria, and Locomotion Metrics
+title: 8.2 Stability, Models, Criteria, and Locomotion Metrics
 parent: "Chapter 8: Locomotion"
 has_children: false
 nav_order: 2
@@ -17,7 +17,7 @@ nav_exclude: true
 <a name="top"></a>
 <a href="#top" id="back-to-top" title="Back to Top">🔝​</a>
 
-# Stability, Models Criteria, and Locomotion Metrics
+# Stability, Models, Criteria, and Locomotion Metrics
 
 <!-- bundle exec jekyll serve -->
 <style>
@@ -249,7 +249,7 @@ Note carefully what this implies: the pendulum length $l$ is not a constant. It 
     style="width: 42%; max-width: 300px; height: auto;">
 
   <figcaption style="max-width: 700px; margin: 0.5rem auto; font-size: 0.9rem; color: #4b5563;">
-    <strong>Figure 3: Forces in the 2D Linear Inverted Pendulum.</strong> The mass sits at constant height $z = z\_0$, at horizontal position $x$, on a telescopic leg tilted by $\alpha$ from the vertical. The leg pushes along its own axis with force $\mathbf{F}\_p$ (red, up the leg); gravity $\mathbf{F}\_g$ pulls straight down. Their resultant $\mathbf{F}$ (blue) is purely horizontal, of magnitude $F\_x$, because the vertical components must cancel to hold the height constant. Direction of movement is to the right. Adapted from the Legged Robots course (EPFL).
+    <strong>Figure 3: Forces in the 2D Linear Inverted Pendulum.</strong> The mass sits at constant height $z = z_0$, at horizontal position $x$, on a telescopic leg tilted by $\alpha$ from the vertical. The leg pushes along its own axis with force $\mathbf{F}_p$ (red, up the leg); gravity $\mathbf{F}_g$ pulls straight down. Their resultant $\mathbf{F}$ (blue) is purely horizontal, of magnitude $F_x$, because the vertical components must cancel to hold the height constant. Direction of movement is to the right. Adapted from the Legged Robots course (EPFL).
   </figcaption>
 
 </figure>
@@ -334,7 +334,7 @@ $$
     style="width: 42%; max-width: 300px; height: auto;">
 
   <figcaption style="max-width: 700px; margin: 0.5rem auto; font-size: 0.9rem; color: #4b5563;">
-    <strong>Figure 4: The LIP in motion, and its closed-form trajectory.</strong> The point mass $m$ travels horizontally at the constant height $z\_0$, while the telescopic leg pivots about the fixed support point $x\_{base}$ and lengthens as it tilts. Successive snapshots (grey to black) show the mass at increasing $x(t)$; gravity $g$ acts downward throughout. Because $x(t)$ is known analytically, the whole future trajectory can be predicted from the current state and the chosen $x\_{base}$. Adapted from the Legged Robots course (EPFL).
+    <strong>Figure 4: The LIP in motion, and its closed-form trajectory.</strong> The point mass $m$ travels horizontally at the constant height $z_0$, while the telescopic leg pivots about the fixed support point $x_{base}$ and lengthens as it tilts. Successive snapshots (grey to black) show the mass at increasing $x(t)$; gravity $g$ acts downward throughout. Because $x(t)$ is known analytically, the whole future trajectory can be predicted from the current state and the chosen $x_{base}$. Adapted from the Legged Robots course (EPFL).
   </figcaption>
 
 </figure>
@@ -364,7 +364,7 @@ A biped's CoM is held at a constant height $z\_0 = 0.5\text{ m}$, with $g = 9.81
 ##### Question 1 (Numeric): The characteristic frequency
 
 <p>
-$\omega = \sqrt{g/z\_0}$ (rad/s, 2 decimals): <input type="text" id="ex1-omega" size="8">
+$\omega = \sqrt{g/z_0}$ (rad/s, 2 decimals): <input type="text" id="ex1-omega" size="8">
 </p>
 
 ##### Question 2 (Numeric): Position at $t = 0.2\text{ s}$
@@ -458,7 +458,7 @@ Because of this, the SLIP is used both as a descriptive tool in biomechanics, gi
     style="width: 85%; max-width: 640px; height: auto;">
 
   <figcaption style="max-width: 700px; margin: 0.5rem auto; font-size: 0.9rem; color: #4b5563;">
-    <strong>Figure 6: One SLIP stride, and all of its symbols.</strong> During <strong>flight</strong> the mass follows a ballistic arc with the leg held at the fixed angle of attack $\alpha\_0$. At touch-down the <strong>stance</strong> phase begins: the spring compresses to its minimum at mid-stance and re-extends, sweeping the leg through the angle $\Delta\varphi$, before take-off returns the mass to flight. Adapted from Geyer et al. (2004), via the Legged Robots course (EPFL).
+    <strong>Figure 6: One SLIP stride, and all of its symbols.</strong> During <strong>flight</strong> the mass follows a ballistic arc with the leg held at the fixed angle of attack $\alpha_0$. At touch-down the <strong>stance</strong> phase begins: the spring compresses to its minimum at mid-stance and re-extends, sweeping the leg through the angle $\Delta\varphi$, before take-off returns the mass to flight. Adapted from Geyer et al. (2005), via the Legged Robots course (EPFL).
   </figcaption>
 
 </figure>
@@ -496,7 +496,7 @@ Five assumptions define the model, and each has a consequence worth naming:
     style="width: 42%; max-width: 300px; height: auto;">
 
   <figcaption style="max-width: 700px; margin: 0.5rem auto; font-size: 0.9rem; color: #4b5563;">
-    <strong>Figure 7: Forces during the SLIP stance phase.</strong> The mass sits at $(x, y)$, carried on a leg-spring whose rest length is $L\_0$. The compressed spring pushes along the leg axis with force $\mathbf{F}\_s$ (red, up the leg), while gravity $\mathbf{F}\_g$ pulls straight down. Movement is to the right. Note the angle convention: $\alpha\_0$ is measured from the left, and $\varphi$ from the right. Adapted from the Legged Robots course (EPFL).
+    <strong>Figure 7: Forces during the SLIP stance phase.</strong> The mass sits at $(x, y)$, carried on a leg-spring whose rest length is $L_0$. The compressed spring pushes along the leg axis with force $\mathbf{F}_s$ (red, up the leg), while gravity $\mathbf{F}_g$ pulls straight down. Movement is to the right. Note the angle convention: $\alpha_0$ is measured from the left, and $\varphi$ from the right. Adapted from the Legged Robots course (EPFL).
   </figcaption>
 
 </figure>
@@ -569,7 +569,7 @@ This is checked numerically, by the simplest possible method: count how many ste
     style="width: 48%; max-width: 360px; height: auto;">
 
   <figcaption style="max-width: 700px; margin: 0.5rem auto; font-size: 0.9rem; color: #4b5563;">
-    <strong>Figure 8: The self-stabilization region of the SLIP.</strong> Steps survived before falling (darker means more steps) as a function of leg stiffness $k\_{LEG}$ and angle of attack $\alpha\_0$, at $v\_{x,0} = 5$ m/s. Self-stable hopping exists only in a narrow band, and the arrows mark its boundary. Circles are measurements from real human running, which fall inside the band. Adapted from Seyfarth, Geyer, Günther &amp; Blickhan (2002), via the Legged Robots course (EPFL).
+    <strong>Figure 8: The self-stabilization region of the SLIP.</strong> Steps survived before falling (darker means more steps) as a function of leg stiffness $k_{LEG}$ and angle of attack $\alpha_0$, at $v_{x,0} = 5$ m/s. Self-stable hopping exists only in a narrow band, and the arrows mark its boundary. Circles are measurements from real human running, which fall inside the band. Adapted from Seyfarth, Geyer, Günther &amp; Blickhan (2002), via the Legged Robots course (EPFL).
   </figcaption>
 
 </figure>
@@ -644,7 +644,7 @@ At a given instant during descent, the mass is at height $y = 0.85\text{ m}$. Us
 At another instant, the leg is compressed to a radial length $r = 0.92\text{ m}$. Compute the magnitude of the spring force $F\_s = k(L\_0 - r)$.
 
 <p>
-$F\_s$ (N): <input type="text" id="ex2-fs" size="8">
+$F_s$ (N): <input type="text" id="ex2-fs" size="8">
 </p>
 
 <br>
@@ -705,9 +705,6 @@ where $\mathcal{P}$ is the support polygon and $\partial \mathcal{P}$ is its bou
     <strong>Figure 9: Static stability margin.</strong> Filled circles are legs on the ground, open circles are legs in the air; the support polygon (red) is the convex hull of the grounded feet, and the margin (purple) is the shortest distance from the CoM projection (orange) to its boundary.
   </figcaption>
 
-  <p style="max-width: 700px; margin: 0.4rem auto; font-size: 0.85rem; color: #6b7280;">
-    Reference: McGhee, R. B., &amp; Frank, A. A. (1968). On the stability properties of quadruped creeping gaits. <em>Mathematical Biosciences</em>, 3, 331&ndash;351. <a href="https://doi.org/10.1016/0025-5564(68)90090-4">doi.org/10.1016/0025-5564(68)90090-4</a>
-  </p>
 
 </figure>
 
@@ -825,16 +822,16 @@ A robot's foot has four load sensors, at the corners of a $1\text{ m} \times 1\t
     style="width: 50%; max-width: 340px; height: auto;">
 
   <figcaption style="max-width: 550px; margin: 0.4rem auto; font-size: 0.85rem; color: #6b7280;">
-    <strong>Figure 10: Setup for Exercise 4.</strong> The four sensors $F\_1$&ndash;$F\_4$ sit at the corners of the square; arrow length is proportional to each sensor's reading. The CoP is the force-weighted average of the four corner positions, it is not marked here since finding it is the point of the exercise.
+    <strong>Figure 10: Setup for Exercise 4.</strong> The four sensors $F_1$&ndash;$F_4$ sit at the corners of the square; arrow length is proportional to each sensor's reading. The CoP is the force-weighted average of the four corner positions, it is not marked here since finding it is the point of the exercise.
   </figcaption>
 
 </figure>
 
 <p>
-$\text{CoP}\_x$ (m, 2 decimals): <input type="text" id="ex4-copx" size="8">
+$\text{CoP}_x$ (m, 2 decimals): <input type="text" id="ex4-copx" size="8">
 </p>
 <p>
-$\text{CoP}\_y$ (m, 2 decimals): <input type="text" id="ex4-copy" size="8">
+$\text{CoP}_y$ (m, 2 decimals): <input type="text" id="ex4-copy" size="8">
 </p>
 
 <br>
@@ -1042,7 +1039,6 @@ Two variants appear often enough in the literature to be worth recognizing. The 
 
 Finally, a note on terminology: there is real, long-running disagreement in the literature about the precise definition of the ZMP and its relationship to the CoP (Sardain & Bessonnet, 2004, is the standard reference on this). Some authors reserve "ZMP" for the always-inside quantity identical to the CoP; others use it for the computed quantity that may go outside. In this course we use the second convention and call the out-of-polygon case a fictitious ZMP, and in practice the engineering rule, "keep the ZMP inside the support polygon", is the same either way.
 
-*References: Vukobratović, M., & Juričić, D. (1969). Contribution to the Synthesis of Biped Gait. IEEE Transactions on Biomedical Engineering, BME-16(1), 1–6. [doi.org/10.1109/TBME.1969.4502596](https://doi.org/10.1109/TBME.1969.4502596) — Vukobratović, M., & Stepanenko, J. (1972). On the stability of anthropomorphic systems. Mathematical Biosciences, 15(1–2), 1–37. [doi.org/10.1016/0025-5564(72)90061-2](https://doi.org/10.1016/0025-5564(72)90061-2) — Kajita, S., & Espiau, B. (2008). Legged Robots. In Springer Handbook of Robotics, 361–389. — Bellicoso, C. D., Jenelten, F., Fankhauser, P., et al. (2017). Dynamic locomotion and whole-body control for quadrupedal robots. IROS 2017, 3359–3365. [doi.org/10.1109/IROS.2017.8206174](https://doi.org/10.1109/IROS.2017.8206174) — Winkler, A. W., Farshidian, F., Pardo, D., Neunert, M., & Buchli, J. (2017). Fast Trajectory Optimization for Legged Robots Using Vertex-Based ZMP Constraints. IEEE Robotics and Automation Letters, 2(4), 2201–2208. [doi.org/10.1109/LRA.2017.2723931](https://doi.org/10.1109/LRA.2017.2723931)*
 
 <details class="exercise-accordion" markdown="1">
 
@@ -1269,7 +1265,7 @@ then $\dot\xi = 0$: the DCM stops moving. With $\xi$ frozen, the convergent equa
     style="width: 40%; max-width: 290px; height: auto;">
 
   <figcaption style="max-width: 700px; margin: 0.5rem auto; font-size: 0.9rem; color: #4b5563;">
-    <strong>Figure 16: Stepping to the DCM brings the robot to a stop.</strong> The mass travels forward over the current support point $x\_{base}$ (grey/black leg positions). The DCM $\xi$, computed from the current position $x(t)$ and velocity, lies ahead on the ground. Placing the next footstep there (red) makes $\dot\xi = 0$, so the CoM converges to that point and halts. Adapted from the Legged Robots course (EPFL).
+    <strong>Figure 16: Stepping to the DCM brings the robot to a stop.</strong> The mass travels forward over the current support point $x_{base}$ (grey/black leg positions). The DCM $\xi$, computed from the current position $x(t)$ and velocity, lies ahead on the ground. Placing the next footstep there (red) makes $\dot\xi = 0$, so the CoM converges to that point and halts. Adapted from the Legged Robots course (EPFL).
   </figcaption>
 
 </figure>
@@ -1346,7 +1342,7 @@ function checkEx5() {
 <details class="exercise-accordion" markdown="1">
 
 <summary>
-  <span>Programming Exercise 3 : LIP Footstep Planning and DCM Balance Control</span>
+  <span>Programming Exercise 1 : LIP Footstep Planning and DCM Balance Control</span>
 </summary>
 
 <div class="exercise-accordion-content" markdown="1">
@@ -1374,7 +1370,7 @@ Download the complete exercise package, extract the ZIP file, and keep all files
     border-radius: 5px;
     font-weight: bold;
   ">
-  Download Practical 3
+  Download Exercise 1
 </a>
 
 ##### What's in the package
@@ -1552,7 +1548,7 @@ $$
     style="width: 42%; max-width: 320px; height: auto;">
 
   <figcaption style="max-width: 700px; margin: 0.5rem auto; font-size: 0.9rem; color: #4b5563;">
-    <strong>Figure 17: Construction of a Poincaré map.</strong> The surface of section $S$ is placed transverse to the flow. Following the trajectory from one intersection $\mathbf{x}\_k$ to the next defines the map $\mathbf{x}\_{k+1} = P(\mathbf{x}\_k)$. Here successive intersections approach the fixed point $\mathbf{x}^\*$, so the underlying closed orbit is stable. Reproduced from Strogatz, <em>Nonlinear Dynamics and Chaos</em> (1994), via the Legged Robots course (EPFL).
+    <strong>Figure 17: Construction of a Poincaré map.</strong> The surface of section $S$ is placed transverse to the flow. Following the trajectory from one intersection $\mathbf{x}_k$ to the next defines the map $\mathbf{x}_{k+1} = P(\mathbf{x}_k)$. Here successive intersections approach the fixed point $\mathbf{x}^*$, so the underlying closed orbit is stable. Reproduced from Strogatz, <em>Nonlinear Dynamics and Chaos</em> (1994), via the Legged Robots course (EPFL).
   </figcaption>
 
 </figure>
@@ -1634,7 +1630,7 @@ For the SLIP model, the return map $y\_{i+1}(y\_i)$ is a function defined for a 
     style="width: 55%; max-width: 400px; height: auto;">
 
   <figcaption style="max-width: 700px; margin: 0.5rem auto; font-size: 0.9rem; color: #4b5563;">
-    <strong>Figure 19: Return map for the SLIP model.</strong> The red curve is $y\_{i+1}(y\_i)$, obtained by numerical integration; the dashed diagonal is the line $y\_{i+1} = y\_i$. Their intersection is the fixed point. Starting from the initial condition $y\_0$, the staircase construction (blue) reads off successive apex heights $y\_1, y\_2, y\_3, \dots$, which converge to $y\_\infty = y^\*\_{APEX}$. Both stability conditions are satisfied, so the fixed point is a <strong>stable attractor for the apex height</strong>. Adapted from the Legged Robots course (EPFL).
+    <strong>Figure 19: Return map for the SLIP model.</strong> The red curve is $y_{i+1}(y_i)$, obtained by numerical integration; the dashed diagonal is the line $y_{i+1} = y_i$. Their intersection is the fixed point. Starting from the initial condition $y_0$, the staircase construction (blue) reads off successive apex heights $y_1, y_2, y_3, \dots$, which converge to $y_\infty = y^*_{APEX}$. Both stability conditions are satisfied, so the fixed point is a <strong>stable attractor for the apex height</strong>. Adapted from the Legged Robots course (EPFL).
   </figcaption>
 
 </figure>
@@ -1645,7 +1641,6 @@ This is the analytical content behind the shaded region of Figure 8: for each $(
 
 More broadly, return-map analysis is the standard tool for any strictly periodic, impact-driven legged system, including passive-dynamic walkers, and it also underlies the hybrid-zero-dynamics framework for underactuated bipeds. It is not specific to two legs: Schmitt and Holmes (2000), for example, analyse the stability of a model of running insects in the horizontal plane.
 
-*Reference: Schmitt, J., & Holmes, P. (2000). Mechanical models for insect locomotion: dynamics and stability in the horizontal plane I. Theory. Biological Cybernetics, 83(6), 501–515. [doi.org/10.1007/s004220000181](https://doi.org/10.1007/s004220000181)*
 
 ---
 
@@ -2020,12 +2015,38 @@ A Froude number well above 1 is typically associated with walking gaits rather t
 
 ---
 
-## Credits
+## Conclusion
 
-Figures 3–8 and 14–20 on this page are adapted from the **Legged Robots** course at EPFL, Lecture 2 ("Gaits, Models, Stability Criteria, and Locomotion Metrics") by **Pr. Auke Ijspeert**, with several figures within that lecture itself originally sourced from Holmes, Full, Koditschek & Guckenheimer (2006), Geyer et al. (2004), Seyfarth, Geyer, Günther & Blickhan (2002), Kajita & Tani (1991), Kajita et al. (2003), Kajita & Espiau (2008), Pratt, Carff, Drakunov & Goswami (2006), Strogatz (1994), and Seok et al. (2013), as credited individually in each figure caption. Figures 1, 2 and 9–13 (the inverted-pendulum and spring-mass pictures, the static stability margin, the Center of Pressure setup, the biped support polygon, the zero-moment illustration, and the CoM/ZMP animation) were created for this course; Figure 9 follows the definition of McGhee & Frank (1968). We thank Pr. Ijspeert for making this material available.
-
-## Ressources
+A legged robot is too complex to analyse joint by joint, so its balance is studied on template models. The LIP describes walking as an inverted pendulum whose centre of mass moves at a constant height, and the SLIP describes running as a mass bouncing on a spring. Balance then becomes a computable question. The static stability margin applies when the robot moves slowly; the Center of Pressure and the Zero Moment Point apply when it does not; the capture point says where to step to stop; and return maps analyse periodic gaits that never stand still. Finally, the cost of transport and the Froude number compare how well gaits and robots perform. The control methods of 8.3 are built on these models and criteria.
 
 ---
+
+## References
+
+- Alexander, R. McN. (1984). The gaits of bipedal and quadrupedal animals. The International Journal of Robotics Research, 3(2), 49–59. [doi.org/10.1177/027836498400300205](https://doi.org/10.1177/027836498400300205)
+- Bellicoso, C. D., Jenelten, F., Fankhauser, P., Gehring, C., Hwangbo, J., & Hutter, M. (2017). Dynamic locomotion and whole-body control for quadrupedal robots. In IEEE/RSJ International Conference on Intelligent Robots and Systems (pp. 3359–3365). [doi.org/10.1109/IROS.2017.8206174](https://doi.org/10.1109/IROS.2017.8206174)
+- Englsberger, J., Koolen, T., Bertrand, S., Pratt, J., Ott, C., & Albu-Schäffer, A. (2014). Trajectory generation for continuous leg forces during double support and heel-to-toe shift based on divergent component of motion. In IEEE/RSJ International Conference on Intelligent Robots and Systems (pp. 4022–4029). [doi.org/10.1109/IROS.2014.6943128](https://doi.org/10.1109/IROS.2014.6943128)
+- Geyer, H., Seyfarth, A., & Blickhan, R. (2005). Spring-mass running: simple approximate solution and application to gait stability. Journal of Theoretical Biology, 232(3), 315–328. [doi.org/10.1016/j.jtbi.2004.08.015](https://doi.org/10.1016/j.jtbi.2004.08.015)
+- Holmes, P., Full, R. J., Koditschek, D., & Guckenheimer, J. (2006). The dynamics of legged locomotion: Models, analyses, and challenges. SIAM Review, 48(2), 207–304. [doi.org/10.1137/S0036144504445133](https://doi.org/10.1137/S0036144504445133)
+- Kajita, S., & Espiau, B. (2008). Legged robots. In B. Siciliano & O. Khatib (Eds.), Springer Handbook of Robotics (pp. 361–389). Springer. [doi.org/10.1007/978-3-540-30301-5_17](https://doi.org/10.1007/978-3-540-30301-5_17)
+- Kajita, S., Kanehiro, F., Kaneko, K., Fujiwara, K., Harada, K., Yokoi, K., & Hirukawa, H. (2003). Biped walking pattern generation by using preview control of zero-moment point. In IEEE International Conference on Robotics and Automation (pp. 1620–1626). [doi.org/10.1109/ROBOT.2003.1241826](https://doi.org/10.1109/ROBOT.2003.1241826)
+- Kajita, S., & Tani, K. (1991). Study of dynamic biped locomotion on rugged terrain: Derivation and application of the linear inverted pendulum mode. In IEEE International Conference on Robotics and Automation (pp. 1405–1411). [doi.org/10.1109/ROBOT.1991.131811](https://doi.org/10.1109/ROBOT.1991.131811)
+- McGhee, R. B., & Frank, A. A. (1968). On the stability properties of quadruped creeping gaits. Mathematical Biosciences, 3, 331–351. [doi.org/10.1016/0025-5564(68)90090-4](https://doi.org/10.1016/0025-5564(68)90090-4)
+- Popovic, M. B., Goswami, A., & Herr, H. (2005). Ground reference points in legged locomotion: Definitions, biological trajectories and control implications. The International Journal of Robotics Research, 24(12), 1013–1032. [doi.org/10.1177/0278364905058363](https://doi.org/10.1177/0278364905058363)
+- Pratt, J., Carff, J., Drakunov, S., & Goswami, A. (2006). Capture point: A step toward humanoid push recovery. In IEEE-RAS International Conference on Humanoid Robots (pp. 200–207). [doi.org/10.1109/ICHR.2006.321385](https://doi.org/10.1109/ICHR.2006.321385)
+- Schmitt, J., & Holmes, P. (2000). Mechanical models for insect locomotion: Dynamics and stability in the horizontal plane I. Theory. Biological Cybernetics, 83(6), 501–515. [doi.org/10.1007/s004220000181](https://doi.org/10.1007/s004220000181)
+- Seok, S., Wang, A., Chuah, M. Y., Otten, D., Lang, J., & Kim, S. (2013). Design principles for highly efficient quadrupeds and implementation on the MIT Cheetah robot. In IEEE International Conference on Robotics and Automation (pp. 3307–3312). [doi.org/10.1109/ICRA.2013.6631038](https://doi.org/10.1109/ICRA.2013.6631038)
+- Seyfarth, A., Geyer, H., Günther, M., & Blickhan, R. (2002). A movement criterion for running. Journal of Biomechanics, 35(5), 649–655. [doi.org/10.1016/S0021-9290(01)00245-7](https://doi.org/10.1016/S0021-9290(01)00245-7)
+- Strogatz, S. H. (1994). Nonlinear Dynamics and Chaos. Addison-Wesley.
+- Takenaka, T., Matsumoto, T., & Yoshiike, T. (2009). Real time motion generation and control for biped robot, 1st report: Walking gait pattern generation. In IEEE/RSJ International Conference on Intelligent Robots and Systems (pp. 1084–1091). [doi.org/10.1109/IROS.2009.5354662](https://doi.org/10.1109/IROS.2009.5354662)
+- Vukobratović, M., & Juričić, D. (1969). Contribution to the synthesis of biped gait. IEEE Transactions on Biomedical Engineering, BME-16(1), 1–6. [doi.org/10.1109/TBME.1969.4502596](https://doi.org/10.1109/TBME.1969.4502596)
+- Vukobratović, M., & Stepanenko, J. (1972). On the stability of anthropomorphic systems. Mathematical Biosciences, 15(1–2), 1–37. [doi.org/10.1016/0025-5564(72)90061-2](https://doi.org/10.1016/0025-5564(72)90061-2)
+- Winkler, A. W., Farshidian, F., Pardo, D., Neunert, M., & Buchli, J. (2017). Fast trajectory optimization for legged robots using vertex-based ZMP constraints. IEEE Robotics and Automation Letters, 2(4), 2201–2208. [doi.org/10.1109/LRA.2017.2723931](https://doi.org/10.1109/LRA.2017.2723931)
+
+---
+
+## Credits
+
+Figures 3–8 and 14–20 on this page are adapted from the **Legged Robots** course at EPFL, Lecture 2 ("Gaits, Models, Stability Criteria, and Locomotion Metrics") by **Pr. Auke Ijspeert**, with several figures within that lecture itself originally sourced from Holmes, Full, Koditschek & Guckenheimer (2006), Geyer et al. (2005), Seyfarth, Geyer, Günther & Blickhan (2002), Kajita & Tani (1991), Kajita et al. (2003), Kajita & Espiau (2008), Pratt, Carff, Drakunov & Goswami (2006), Strogatz (1994), and Seok et al. (2013), as credited individually in each figure caption. Figures 1, 2 and 9–13 (the inverted-pendulum and spring-mass pictures, the static stability margin, the Center of Pressure setup, the biped support polygon, the zero-moment illustration, and the CoM/ZMP animation) were created for this course; Figure 9 follows the definition of McGhee & Frank (1968). We thank Pr. Ijspeert for making this material available.
 
 [Back to Top](#top)

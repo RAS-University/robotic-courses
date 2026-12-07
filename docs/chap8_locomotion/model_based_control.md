@@ -712,7 +712,7 @@ where $\dot{x}\_d$ is the desired speed and $k\_{\dot{x}}$ a gain. The stance du
 
   <figcaption style="max-width: 850px; margin: 0.5rem auto; font-size: 0.9rem; color: #4b5563;">
     <strong>Figure 3: Simulated hopper with Raibert's speed and height loops.</strong>
-    A point mass of 1 kg on a spring leg of rest length 1 m and stiffness 300 N/m, with $k\_{\dot{x}} = 0.1$ s. The commanded speed drops from 1 to 0.5 m/s at hop 13. The speed converges within a few hops, with a small steady-state error, because the correction is proportional. The height loop keeps the apex at 1.15 m.
+    A point mass of 1 kg on a spring leg of rest length 1 m and stiffness 300 N/m, with $k_{\dot{x}} = 0.1$ s. The commanded speed drops from 1 to 0.5 m/s at hop 13. The speed converges within a few hops, with a small steady-state error, because the correction is proportional. The height loop keeps the apex at 1.15 m.
   </figcaption>
 
 </figure>
@@ -819,7 +819,7 @@ a state feedback, with $\mathbf{x}\_k = (x\_k, \dot{x}\_k, \ddot{x}\_k)$, plus a
 
   <figcaption style="max-width: 850px; margin: 0.5rem auto; font-size: 0.9rem; color: #4b5563;">
     <strong>Figure 5: Simulated ZMP preview control of a biped.</strong>
-    Steps of 0.3 m every 0.8 s, with the feet 0.2 m apart, a LIP height $z\_0 = 0.8$ m, $Q = 1$, $R = 10^{-6}$ and a time step of 5 ms. The centre of mass starts moving about a second before the first step, and sways less than the feet, staying inside the support at all times.
+    Steps of 0.3 m every 0.8 s, with the feet 0.2 m apart, a LIP height $z_0 = 0.8$ m, $Q = 1$, $R = 10^{-6}$ and a time step of 5 ms. The centre of mass starts moving about a second before the first step, and sways less than the feet, staying inside the support at all times.
   </figcaption>
 
 </figure>
@@ -1418,7 +1418,7 @@ The desired force $\mathbf{F}$ acts on the body, and the body receives it throug
 
   <figcaption style="max-width: 850px; margin: 0.5rem auto; font-size: 0.9rem; color: #4b5563;">
     <strong>Figure 9: Mapping a virtual force to joint torques.</strong>
-    The virtual force $\mathbf{F}$ acts on the body, at the top of the leg. The torques $\tau\_h$, $\tau\_k$ and $\tau\_a$ at the hip, knee and ankle are those that the motors must produce.
+    The virtual force $\mathbf{F}$ acts on the body, at the top of the leg. The torques $\tau_h$, $\tau_k$ and $\tau_a$ at the hip, knee and ankle are those that the motors must produce.
   </figcaption>
 
 </figure>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" role="img" aria-labelledby="title description">
+  <title id="title">Hebbian sensory connections and anti-Hebbian lateral connections</title>
+  <desc id="description">Four sensory inputs send excitatory feedforward connections to two output neurons. The two output neurons also connect to each other through adaptive inhibitory lateral connections. These are two different sets of learned weights.</desc>
+  <rect width="800" height="350" rx="12" fill="#fff"/>
+  <g font-family="Arial, sans-serif" fill="#27262b" text-anchor="middle">
+    <text x="116" y="36" font-size="20" font-weight="bold">Sensory inputs</text>
+    <text x="390" y="36" font-size="18" fill="#0369a1">Hebbian feedforward learning</text>
+    <text x="659" y="36" font-size="20" font-weight="bold">Feature units</text>
+    <path d="M 141 83 L 595 110 M 141 83 L 595 235 M 141 143 L 595 110 M 141 143 L 595 235 M 141 203 L 595 110 M 141 203 L 595 235 M 141 263 L 595 110 M 141 263 L 595 235" fill="none" stroke="#0369a1" stroke-width="2" opacity="0.75"/>
+    <path d="M 592 105 L 601 110 L 592 115 Z M 592 230 L 601 235 L 592 240 Z" fill="#0369a1"/>
+    <polygon points="644,134 646,131 674,154 682,172 674,191 646,214 643,211 671,188 678,172 671,157" fill="#9333ea"/>
+    <polygon points="614,211 612,214 584,191 576,172 584,154 612,131 615,134 587,157 580,172 587,188" fill="#9333ea"/>
+    <g fill="#e0f2fe" stroke="#0369a1" stroke-width="2">
+      <circle cx="116" cy="83" r="24"/><circle cx="116" cy="143" r="24"/><circle cx="116" cy="203" r="24"/><circle cx="116" cy="263" r="24"/>
+      <circle cx="629" cy="110" r="28"/><circle cx="629" cy="235" r="28"/>
+    </g>
+    <polygon points="638,204 652,218 649,221 635,207" fill="#9333ea"/>
+    <polygon points="607,126 621,140 618,143 604,129" fill="#9333ea"/>
+    <g font-size="19"><text x="116" y="90">x1</text><text x="116" y="150">x2</text><text x="116" y="210">x3</text><text x="116" y="270">x4</text><text x="629" y="117">y1</text><text x="629" y="242">y2</text></g>
+    <text x="426" y="316" font-size="18" fill="#7e22ce">Anti-Hebbian learning adjusts inhibition between outputs</text>
+  </g>
+</svg>

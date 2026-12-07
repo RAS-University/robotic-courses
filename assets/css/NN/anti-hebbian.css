@@ -1,0 +1,52 @@
+.nn-lesson .nn-ah-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.nn-lesson .nn-ah-comparison > img { grid-column: 1 / -1; width: 100%; }
+.nn-lesson .nn-ah-card { background: white; border: 1px solid #d8dce5; border-radius: 6px; padding: 1rem; min-width: 0; }
+.nn-lesson .nn-ah-card h5, .nn-lesson .nn-ah-card h6 { margin: 0 0 1rem; font-size: 1rem; color: #27262b; }
+.nn-lesson .nn-ah-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+.nn-lesson .nn-ah-filters figure { margin: 0; }
+.nn-lesson .nn-ah-filters figcaption { text-align: center; margin-top: 0.3rem; }
+.nn-lesson .nn-ah-pixels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; width: 100%; max-width: 100px; aspect-ratio: 1; margin: auto; border: 1px solid #94a3b8; background: #e2e8f0; }
+.nn-lesson .nn-ah-pixels span { aspect-ratio: 1; }
+.nn-lesson .nn-ah-activity { font-size: 0.85rem; }
+.nn-lesson .nn-ah-training { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 1rem 0; }
+.nn-lesson .nn-ah-training p { margin: 0; }
+.nn-lesson .nn-ah-training progress { display: block; width: 100%; max-width: 20rem; margin-top: 0.5rem; accent-color: #7c3aed; }
+.nn-lesson .nn-ah-training [data-ah-input] { width: 70px; flex-shrink: 0; }
+.nn-lesson [data-ah-status] { min-height: 3em; }
+.nn-lesson [data-ah-controls][hidden] { display: none; }
+.nn-lesson [data-ah-controls] button:disabled { opacity: 0.55; cursor: default; }
+.nn-lesson .nn-ah-response-label { font-size: 0.85rem; margin: 1rem 0 0.5rem; }
+.nn-lesson .nn-ah-activations { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem; }
+.nn-lesson .nn-ah-unit { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; padding: 0.5rem 0.2rem; border: 1px solid #cbd5e1; border-radius: 5px; background: #f8fafc; text-align: center; font-size: 0.8rem; }
+.nn-lesson .nn-ah-unit strong { font-size: 1.5rem; line-height: 1.3; }
+.nn-lesson .nn-ah-unit small { font-size: 0.7rem; line-height: 1.35; }
+.nn-lesson .nn-ah-unit[data-active="true"] { color: white; background: #6b21a8; border-color: #6b21a8; }
+.nn-lesson .nn-ah-testing, .nn-lesson .nn-ah-lateral { border-top: 1px solid #d8dce5; margin-top: 1.5rem; padding-top: 0.5rem; }
+.nn-lesson .nn-ah-testing h5, .nn-lesson .nn-ah-lateral h5 { font-size: 1rem; }
+.nn-lesson .nn-ah-test-layout { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.nn-lesson .nn-ah-test-layout figure { margin: 0; flex: 0 0 120px; }
+.nn-lesson .nn-ah-test-layout figcaption { text-align: center; }
+.nn-lesson .nn-ah-test-layout fieldset { min-width: 0; flex: 1 1 180px; border: 1px solid #cbd5e1; border-radius: 5px; padding: 0.75rem; }
+.nn-lesson .nn-ah-test-layout legend { font-weight: 600; font-size: 0.9rem; }
+.nn-lesson .nn-ah-test-layout label { display: block; padding: 0.25rem 0; cursor: pointer; }
+.nn-lesson .nn-ah-test-layout input { margin-right: 0.35rem; }
+.nn-lesson .nn-ah-test-layout fieldset:disabled { opacity: 0.6; }
+.nn-lesson .nn-ah-test-layout fieldset:disabled label { cursor: default; }
+.nn-lesson .nn-ah-testing [role="status"] { min-height: 3em; }
+.nn-lesson .nn-ah-matrix { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; font-size: clamp(0.65rem, 2.5vw, 0.8rem); font-variant-numeric: tabular-nums; }
+.nn-lesson .nn-ah-matrix caption { text-align: left; margin-bottom: 0.5rem; font-size: 0.85rem; }
+.nn-lesson .nn-ah-matrix th, .nn-lesson .nn-ah-matrix td { text-align: center; padding: 0.6rem 0.15rem; border: 1px solid #cbd5e1; min-width: 0; }
+.nn-lesson .nn-ah-matrix th { background: #f8fafc; color: #27262b; white-space: normal; }
+.nn-lesson .nn-ah-matrix td { white-space: nowrap; }
+.nn-lesson .nn-ah-no-self { color: #475569; background: #f1f5f9; }
+.nn-lesson .nn-ah-weight-legend { display: flex; align-items: center; gap: 0.6rem; margin: 0.7rem 0; font-size: 0.75rem; }
+.nn-lesson .nn-ah-weight-scale { flex: 1; height: 12px; background: linear-gradient(to right, #6b21a8, #fff); border: 1px solid #cbd5e1; }
+.nn-lesson [data-ah-testing][hidden], .nn-lesson [data-ah-lateral][hidden], .nn-lesson [data-ah-test-comparison][hidden] { display: none; }
+@media (max-width: 600px) {
+  .nn-lesson .nn-ah-comparison { grid-template-columns: 1fr; }
+}

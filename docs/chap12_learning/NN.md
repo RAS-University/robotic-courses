@@ -65,6 +65,8 @@ nav_exclude: true
 .nn-lesson .nn-quiz input { margin-right: 0.5rem; }
 </style>
 
+<link rel="stylesheet" href="{{ '/assets/css/NN/anti-hebbian.css' | relative_url }}">
+<script defer src="{{ '/assets/js/NN/anti-hebbian.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/NN/lesson-interactions.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/NN/youtube-trimmer.js' | relative_url }}"></script>
 
@@ -711,17 +713,165 @@ Therefore, we can think of retrieval as allowing the network state to **settle i
 <details><summary>Answer and explanation</summary><p>No; normalization or a stabilizing rule may be needed. Oja’s rule adds a stabilizing term to the co-activity update.</p></details>
 </form>
 
-### Anti-Hebbian Learning
+Anti-Hebbian Learning
+Why is Hebbian learning alone not enough?
+In the previous section, we saw how Hebbian learning can help a neuron discover meaningful patterns in its inputs. In particular, using Oja's rule, a single neuron can learn the first principal component of a dataset.
 
-Hebbian plasticity reinforces co-activity. An anti-Hebbian rule uses the opposite sign:
+But what happens if we use several neurons instead of just one? Will each neuron automatically learn a different feature of the data?
 
-$$\Delta w_{ij}=-\eta x_i x_j.$$
+Imagine a robot using a camera to understand the shape of an object before grasping it. Ideally, some neurons would respond to horizontal edges, others to vertical edges, and others to different visual features. Together, these neurons could provide the robot with a richer representation of the object.
 
-Used in suitable lateral connections, anti-Hebbian plasticity can help reduce redundant responses and encourage different units to represent different features. It is a **plasticity rule**, whereas lateral inhibition describes a network interaction; the terms are related but not interchangeable.
+However, if all the neurons learn independently from the same inputs, they may all discover the same dominant pattern. Just as several independently trained Oja neurons may converge to the first principal component, several visual feature detectors may end up responding to the same feature. We would then have multiple neurons providing largely the same information.
 
-Decorrelation and stability depend on the architecture, weight signs, constraints, and update dynamics. The negative sign by itself does not guarantee bounded weights or independent output features. Combining Hebbian feedforward learning with appropriately designed lateral competition can support feature specialization.
+This raises an interesting question:
+How can we encourage different neurons to learn different features without explicitly telling them what each neuron should learn?
 
-<form class="nn-callout nn-practice nn-quiz" data-nn-quiz data-answer="0" data-explanation="For positive co-activity, the simple Hebbian update is positive and the anti-Hebbian update is negative." data-hint="Compare the signs of the two update equations.">
+One possible solution is to introduce competition between neurons. Instead of allowing every neuron to respond strongly to the same pattern, we allow neurons to influence each other's activity. When two neurons repeatedly respond to the same input, we would like them to become less likely to respond together in the future.
+
+This is the idea behind using anti-Hebbian learning to reduce redundancy in a neural representation.
+How does the rule work?
+Recall the fundamental idea behind Hebbian learning: when two neurons are active together, the connection between them is strengthened. Anti-Hebbian learning reverses the sign of this update.
+
+Suppose two output neurons, $i$ and $j$, receive information from the same sensory inputs. In addition to their input connections, the neurons have connections to each other, known as lateral connections. We can use these connections to discourage redundant responses.
+
+Mathematically, a simple anti-Hebbian learning rule for a signed lateral weight from neuron $j$ to neuron $i$ is:
+\[
+\Delta w_{ij}=-\eta y_i y_j,\qquad i\ne j,
+\]
+where:
+- $y_i$ and $y_j$ are the activity levels of the two output neurons,
+- $w_{ij}$ is the signed lateral weight from neuron $j$ to neuron $i$,
+- $\eta>0$ is the learning rate, which controls how quickly the connection changes.
+What does the negative sign actually do? Suppose both neurons respond strongly to the same input, so that both activities are positive. Their weight update is negative. For an inhibitory connection, this makes the weight more negative and strengthens its inhibitory effect.
+
+The next time a similar input is presented, the activity of one neuron can suppress the response of the other. Over repeated presentations, this interaction can encourage the neurons to develop different feature preferences rather than responding identically to every input.
+
+We can therefore combine two complementary learning mechanisms in the same network:
+<figure>
+<img src="{{ '/assets/images/NN/anti-hebbian-network.svg' | relative_url }}" alt="Sensory inputs connect to two feature units through Hebbian feedforward connections. Adaptive inhibitory lateral connections join the two output units." width="800" loading="lazy">
+<figcaption>Two sets of connections serve different roles: feedforward learning detects input patterns; lateral learning discourages redundant responses between outputs.</figcaption>
+</figure>
+As illustrated in the figure, Hebbian-type feedforward learning helps neurons discover patterns in the sensory inputs, while anti-Hebbian lateral learning can help prevent different neurons from repeatedly discovering and responding to the same patterns. No target feature needs to be assigned to an individual neuron.
+
+So far, we have considered how the connection changes in response to a single input. However, learning occurs over many input patterns. To understand the long-term effect of anti-Hebbian learning, we can examine the average weight update across these patterns.
+\[
+\Delta w_{ij}=-\eta\langle y_i y_j\rangle.
+\]
+For centered outputs, $\langle y_i y_j\rangle$ is their covariance. This provides a connection between anti-Hebbian learning and decorrelation: reducing redundant linear relationships between output activities.
+
+It is important to distinguish the two concepts. Lateral inhibition describes how one neuron suppresses another's activity, whereas anti-Hebbian learning describes how a connection adapts over time. A fixed inhibitory connection is not itself a learning rule.
+<div class="nn-callout nn-note" markdown="1">
+Reducing redundancy is not the only goal.
+
+If inhibition becomes too strong, the neurons may simply stop responding. Although this would eliminate co-activity, the network would no longer provide a useful representation of its inputs. A successful feature-learning network must balance competition with mechanisms that keep neurons active and weights bounded. We will see an example of this balance in the following experiment.
+</div>Try it: learning features from camera patches
+<div class="nn-callout nn-example" markdown="1">Can four units discover four different line features?
+
+Let us return to our robot's camera. To keep the problem simple, suppose that the camera observes small synthetic $4\times4$ image patches containing horizontal and vertical bars. There are four possible bar features: two horizontal and two vertical. Each bar appears independently with probability $0.2$, so several bars can be present in the same image.
+
+Our goal is to see whether four neurons can discover these four features without being told which feature each neuron should detect.
+
+We will compare two networks that receive exactly the same images and start with identical weights:
+- Network 1: Hebbian-type feedforward learning, without lateral learning.
+- Network 2: The same feedforward learning, with anti-Hebbian lateral learning.
+Both networks regulate the activity of their neurons. The difference is that the second network also learns inhibitory connections between its output units.
+
+Before starting the experiment, try to predict what will happen. Will the four neurons learn distinct features in both networks, or will some of them learn redundant representations?
+<div data-nn-anti-hebbian>
+  <div class="nn-ah-comparison" data-ah-comparison>
+    <img src="{{ '/assets/images/NN/anti-hebbian-training.svg' | relative_url }}" alt="Computed outcome after 4000 patches: Hebbian-only units learn similar filters, with mean absolute output correlation 1.0000. With anti-Hebbian lateral learning, four distinct bar filters emerge and correlation is approximately 0.0040." width="800" loading="lazy">
+  </div>
+  <div data-ah-controls hidden>
+    <div class="nn-ah-training">
+      <div data-ah-input></div>
+      <p>Latest patch<br><span data-ah-count>0 / 4,000 patches</span><progress value="0" max="4000" aria-label="Training patches presented"></progress></p>
+    </div>
+    <button type="button" data-ah-step>Train 100 patches</button>
+    <button type="button" data-ah-run>Animate training</button>
+    <button type="button" data-ah-reset>Reset experiment</button>
+  </div>
+  <p role="status" aria-live="polite" data-ah-status>Example outcome after training on 4,000 patches.</p>
+  <section class="nn-ah-testing" data-ah-testing hidden>
+    <h5>Test the trained networks</h5>
+    <p>Select which bars appear in the input image. A response of 1 means the unit is active; 0 means it is inactive. Testing uses the learned weights without changing them.</p>
+    <div class="nn-ah-test-layout">
+      <figure><div data-ah-test-input></div><figcaption>Selected input patch</figcaption></figure>
+      <fieldset disabled>
+        <legend>Bars in the input image</legend>
+        <label><input type="checkbox" data-ah-bar="0" checked> Horizontal bar 1</label>
+        <label><input type="checkbox" data-ah-bar="1" checked> Horizontal bar 2</label>
+        <label><input type="checkbox" data-ah-bar="2" checked> Vertical bar 1</label>
+        <label><input type="checkbox" data-ah-bar="3" checked> Vertical bar 2</label>
+      </fieldset>
+    </div>
+    <div class="nn-ah-comparison" data-ah-test-comparison hidden></div>
+    <p role="status" aria-live="polite" aria-atomic="true" data-ah-test-feedback></p>
+    <p class="nn-ah-activity">Feature names under the combined network's units are inferred by presenting each bar alone after training. They are learned preferences, not training labels. Try all four bars together: a low average correlation can coexist with a missed feature on a rare input.</p>
+  </section>
+  <section class="nn-ah-lateral" data-ah-lateral hidden>
+    <h5>Learned lateral weight matrix</h5>
+    <p>Watch these weights as training progresses. All start at zero. Negative values represent inhibitory connections; more negative values mean stronger inhibition. The Hebbian-only network's lateral weights remain zero.</p>
+    <div data-ah-matrix></div>
+    <div class="nn-ah-weight-legend" aria-label="Fixed inhibition color scale from minus 2.5 or below to zero">
+      <span>Stronger inhibition<br>−2.5 or below</span><span class="nn-ah-weight-scale" aria-hidden="true"></span><span>No inhibition<br>0</span>
+    </div>
+    <p class="nn-ah-activity">The same color scale is used throughout training. Colors saturate at −2.5; the numbers retain the computed values. Diagonal zeros indicate no self-connections. Weights can also become less negative when co-activity falls below the model's target.</p>
+  </section>
+  <noscript>The image shows the computed final result. Enable JavaScript to train the networks step by step.</noscript>
+</div>
+What should you observe?
+
+Each square visualizes the input weights learned by one neuron. Darker pixels represent larger weights. As training progresses, these weight patterns reveal the visual features that the neurons tend to respond to.
+
+Compare the two networks before and after training. In this experiment, the neurons in the first network develop similar filters, whereas those in the second network gradually specialize in different bar features. Although both networks contain four neurons, the second provides a more diverse representation of the same inputs.
+
+How can we measure this difference? The demonstration displays the mean absolute correlation between different outputs. A value close to one indicates strongly linearly related responses, while a value close to zero indicates little linear correlation. The activity percentages also help us verify that the lower correlation is not simply the result of neurons becoming inactive. Evaluation uses all 16 possible bar combinations, weighted by their probabilities.
+
+This is a small feature-learning model inspired by Földiák's Forming sparse representations by local anti-Hebbian learning (1990). It illustrates a principle relevant to robot perception; identifying objects or selecting grasps would require further processing.
+<details class="nn-details" markdown="1">
+<summary>How the demonstration learns</summary>
+The browser computes every update. Both networks use a bounded, Hebbian-type feedforward rule $\Delta q_{ij}=0.02y_i(x_j-q_{ij})$ and adapt each unit's threshold toward an average activity $p=0.2$.
+
+For the lateral-learning network, the update is $\Delta w_{ij}=-0.05(y_i y_j-p^2)$ for $i\ne j$. Subtracting the target co-activity $p^2$ lets inhibition relax when two units fire together less often than the target. Lateral weights are constrained to be nonpositive, with no self-connections. Thus, this model includes activity regulation and a target co-activity in addition to the simple rule introduced above.
+
+For each patch, continuous sigmoid activities undergo 80 relaxation steps before being thresholded to binary outputs. Both networks use the same fixed random seed and see 4,000 patches. These settings define this teaching experiment; they do not establish convergence for arbitrary data or networks.
+</details></div>Robotics connection: hearing a speaker among other sounds
+<div class="nn-callout nn-example" markdown="1">So far, we have used visual inputs to illustrate how a network can learn less redundant representations. However, a similar challenge appears when a robot processes auditory information.
+
+Imagine a robot in a crowded room. Two people are speaking at the same time, and the robot needs to understand what one of them is saying. Each microphone receives a mixture of their voices, rather than a separate recording of each speaker.
+
+If the robot simply processes each microphone signal independently, it is still processing mixtures of the original sounds. Instead, we would like to recover separate signals corresponding to the underlying sound sources, without having access to the original isolated recordings.
+
+This problem is known as blind source separation.
+<figure>
+<img src="{{ '/assets/images/NN/blind-source-separation-robot-audition.png' | relative_url }}" alt="Diagram showing two sound sources, two microphone mixtures, and two estimated recovered signals, illustrating blind source separation." width="900" loading="lazy">
+<figcaption><strong>Figure 6.</strong> Illustration of blind source separation in robot audition. Two microphones record mixtures of multiple speakers, and a separation stage estimates the underlying sources for downstream speech processing and robot response.</figcaption>
+</figure><div class="nn-flow" role="group" aria-label="Robot hearing pipeline">
+<span><strong>1. Microphones:</strong> record overlapping sounds.</span>
+<span><strong>2. Source separation:</strong> estimate separate sound signals.</span>
+<span><strong>3. Speech processing:</strong> recognize words in a selected signal.</span>
+<span><strong>4. Robot response:</strong> use the recognized request.</span>
+</div>
+How does this connect to anti-Hebbian learning? Just as we wanted our visual feature detectors to avoid redundant responses, here we would like different outputs to capture distinct underlying sound sources.
+
+But how can we separate these mixed signals without knowing the original sound sources?
+
+One approach is **Independent Component Analysis (ICA)**, an unsupervised learning technique that attempts to recover underlying sources by exploiting their statistical independence.
+
+This is where anti-Hebbian learning becomes particularly interesting. While the simple anti-Hebbian rule helps reduce correlations between neuron outputs, nonlinear extensions can go a step further by addressing more complex statistical dependencies. Under appropriate conditions, these learning rules can help different neurons recover different underlying sound sources.
+
+
+</div><div class="nn-callout nn-practice" markdown="1">
+Exercise: update an inhibitory connection
+
+Using the simple rule $\Delta w_{ij}=-\eta y_i y_j$, let $w_{ij}=-0.2$, $\eta=0.1$, $y_i=0.8$, and $y_j=0.5$. Find the weight change and the new weight. Does the inhibition become stronger or weaker? What happens if either activity is zero?
+<details class="nn-details" markdown="1">
+<summary>Worked solution</summary>
+\(\Delta w_{ij}=-0.1(0.8)(0.5)=-0.04,\)
+\(w_{ij}^{\mathrm{new}}=-0.2-0.04=-0.24.\)
+
+The signed weight becomes more negative, so inhibition becomes stronger. If either activity is zero, this simple rule makes no update. The demonstration's target-co-activity rule is different: it can relax inhibition when joint activity is below its target.
+</details></div><form class="nn-callout nn-practice nn-quiz" data-nn-quiz data-answer="0" data-explanation="For positive co-activity, the simple Hebbian update is positive and the anti-Hebbian update is negative." data-hint="Compare the signs of the two update equations.">
 <fieldset><legend>Quiz 3: How do Hebbian and anti-Hebbian updates differ for two positive activities?</legend>
 <label><input type="radio" name="nn-quiz-3" value="0"> They have opposite signs</label>
 <label><input type="radio" name="nn-quiz-3" value="1"> They require different target labels</label>
@@ -731,7 +881,18 @@ Decorrelation and stability depend on the architecture, weight signs, constraint
 <p role="status" aria-live="polite"></p>
 <noscript>Interactive feedback needs JavaScript. Use the explanation below to check your reasoning.</noscript>
 <details><summary>Answer and explanation</summary><p>They have opposite signs. For positive co-activity, the simple Hebbian update is positive and the anti-Hebbian update is negative.</p></details>
+</form><form class="nn-callout nn-practice nn-quiz" data-nn-quiz data-answer="1" data-explanation="Zero correlation means zero covariance when both variances are nonzero, but nonlinear dependence may remain. Independent variables with finite variances are uncorrelated; the converse does not hold in general." data-hint="Two signals can have a nonlinear relationship even when their correlation is zero.">
+<fieldset><legend>Check your understanding: does zero output correlation guarantee independent sound sources?</legend>
+<label><input type="radio" name="nn-quiz-anti-independence" value="0"> Yes; zero correlation always means independent sources</label>
+<label><input type="radio" name="nn-quiz-anti-independence" value="1"> No; nonlinear dependencies may remain</label>
+<label><input type="radio" name="nn-quiz-anti-independence" value="2"> Yes; provided the network has inhibitory connections</label>
+</fieldset>
+<button type="submit">Check answer</button> <button type="reset">Reset</button>
+<p role="status" aria-live="polite"></p>
+<noscript>Interactive feedback needs JavaScript. Use the explanation below to check your reasoning.</noscript>
+<details><summary>Answer and explanation</summary><p>No. For example, if a variable u is uniformly distributed between −1 and 1, then u and u² have zero covariance, but u² is completely determined by u. Decorrelation is weaker than independence.</p></details>
 </form>
+Together, Hebbian and anti-Hebbian learning illustrate two complementary ideas in unsupervised learning: reinforcing meaningful associations and reducing redundancy between learned features. Both allow a network to discover structure in its inputs without being provided with target outputs. But what if we already know what the robot should do for a given input? In the next section, we will see how supervised learning uses this additional information to train a neural network.
 
 ## Supervised Learning
 ### The Learning Cycle
@@ -1759,8 +1920,31 @@ This example illustrates why recurrent neural networks—and particularly GRUs�
 <details><summary>Answer and explanation</summary><p>The candidate state dominates. Here h = (1 − z) × previous state + z × candidate. Some references use the opposite gate convention.</p></details>
 </form>
 
-### Deep Learning Applications
+## Deep Learning Applications in Robotics
 
+So far, we have seen how neural networks can learn relationships between inputs and outputs, discover useful patterns in data, remember previous observations, and predict future events. We have also explored how these capabilities allow robots to generate movements, anticipate human actions, and predict forces during manipulation.
+
+However, if we look carefully at many of the examples introduced throughout this lesson, we notice an interesting assumption.
+
+In our first supervised learning example, the robot already knew the position of the object it wanted to reach. In the human–robot handover example, the LSTM received the 3D positions of the human's palm and elbow. Similarly, in our human motion prediction example, the GRU received a sequence of human skeletons rather than the original camera images.
+
+In each of these examples, the neural network was provided with information that had already been extracted from the robot's sensory measurements.
+
+But how does the robot obtain this information in the first place?
+
+A camera does not directly tell a robot where an object is located, whether it can be grasped, or what a nearby person intends to do. Instead, it provides an image containing thousands or even millions of pixel values. Similarly, tactile sensors provide pressure measurements, microphones record acoustic signals, and proprioceptive sensors measure the robot's internal state.
+
+Somehow, the robot must transform these complex measurements into meaningful information that allows it to understand its surroundings and decide how to act.
+
+This raises a fundamental question:
+
+> **Instead of manually designing the features that a robot needs, can we train a neural network to discover useful representations directly from sensory data?**
+
+This is one of the central ideas behind **deep learning**.
+
+By combining multiple layers of learned transformations, deep neural networks can construct increasingly sophisticated representations of their inputs. These representations can then be used to recognize objects, estimate their positions, predict future events, and even generate appropriate robot actions.
+
+In the following sections, we will explore how this idea has transformed modern robotics, from early applications of deep learning in robot perception and control to more recent systems capable of combining vision, language, and physical actions within a single learning framework.
 
 ## Credits
 

@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" role="img" aria-labelledby="title desc"><title id="title">Computed bar-feature learning after 4000 patches</title><desc id="desc">Four similar filters with Hebbian-only learning; four distinct horizontal and vertical bar filters with anti-Hebbian lateral learning. Mean absolute output correlations are 1.0000 and approximately 0.0040 respectively.</desc><rect width="800" height="370" rx="8" fill="white"/><g font-family="Arial, sans-serif" fill="#27262b">
+<text x="200" y="30" text-anchor="middle" font-size="17" font-weight="bold">Hebbian feedforward learning</text>
+<rect x="48" y="50" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="70" y="50" width="21" height="21" fill="rgb(160,145,205)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="92" y="50" width="21" height="21" fill="rgb(160,146,205)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="114" y="50" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="48" y="72" width="21" height="21" fill="rgb(159,144,204)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="70" y="72" width="21" height="21" fill="rgb(97,72,172)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="92" y="72" width="21" height="21" fill="rgb(106,83,176)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="114" y="72" width="21" height="21" fill="rgb(159,144,204)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="48" y="94" width="21" height="21" fill="rgb(163,148,206)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="70" y="94" width="21" height="21" fill="rgb(107,84,177)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="92" y="94" width="21" height="21" fill="rgb(94,69,170)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="114" y="94" width="21" height="21" fill="rgb(163,148,206)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="48" y="116" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="70" y="116" width="21" height="21" fill="rgb(160,145,205)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="92" y="116" width="21" height="21" fill="rgb(160,146,205)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="114" y="116" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="92" y="158" text-anchor="middle" font-size="14">Unit 1</text>
+<rect x="213" y="50" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="235" y="50" width="21" height="21" fill="rgb(160,145,205)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="257" y="50" width="21" height="21" fill="rgb(160,146,205)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="279" y="50" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="213" y="72" width="21" height="21" fill="rgb(159,144,204)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="235" y="72" width="21" height="21" fill="rgb(97,72,172)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="257" y="72" width="21" height="21" fill="rgb(106,83,176)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="279" y="72" width="21" height="21" fill="rgb(159,144,204)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="213" y="94" width="21" height="21" fill="rgb(163,148,206)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="235" y="94" width="21" height="21" fill="rgb(107,84,177)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="257" y="94" width="21" height="21" fill="rgb(94,69,170)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="279" y="94" width="21" height="21" fill="rgb(163,148,206)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="213" y="116" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="235" y="116" width="21" height="21" fill="rgb(160,145,205)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="257" y="116" width="21" height="21" fill="rgb(160,146,205)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="279" y="116" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="257" y="158" text-anchor="middle" font-size="14">Unit 2</text>
+<rect x="48" y="175" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="70" y="175" width="21" height="21" fill="rgb(160,145,205)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="92" y="175" width="21" height="21" fill="rgb(160,146,205)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="114" y="175" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="48" y="197" width="21" height="21" fill="rgb(159,144,204)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="70" y="197" width="21" height="21" fill="rgb(97,72,172)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="92" y="197" width="21" height="21" fill="rgb(106,83,176)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="114" y="197" width="21" height="21" fill="rgb(159,144,204)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="48" y="219" width="21" height="21" fill="rgb(163,148,206)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="70" y="219" width="21" height="21" fill="rgb(107,84,177)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="92" y="219" width="21" height="21" fill="rgb(94,69,170)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="114" y="219" width="21" height="21" fill="rgb(163,148,206)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="48" y="241" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="70" y="241" width="21" height="21" fill="rgb(160,145,205)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="92" y="241" width="21" height="21" fill="rgb(160,146,205)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="114" y="241" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="92" y="283" text-anchor="middle" font-size="14">Unit 3</text>
+<rect x="213" y="175" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="235" y="175" width="21" height="21" fill="rgb(160,145,205)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="257" y="175" width="21" height="21" fill="rgb(160,146,205)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="279" y="175" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="213" y="197" width="21" height="21" fill="rgb(159,144,204)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="235" y="197" width="21" height="21" fill="rgb(97,72,171)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="257" y="197" width="21" height="21" fill="rgb(106,83,176)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="279" y="197" width="21" height="21" fill="rgb(159,144,204)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="213" y="219" width="21" height="21" fill="rgb(163,148,206)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="235" y="219" width="21" height="21" fill="rgb(107,84,177)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="257" y="219" width="21" height="21" fill="rgb(94,69,170)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="279" y="219" width="21" height="21" fill="rgb(163,148,206)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="213" y="241" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="235" y="241" width="21" height="21" fill="rgb(160,145,205)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="257" y="241" width="21" height="21" fill="rgb(160,146,205)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="279" y="241" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="257" y="283" text-anchor="middle" font-size="14">Unit 4</text>
+<text x="200" y="315" text-anchor="middle" font-size="15">Mean absolute output correlation:</text><text x="200" y="343" text-anchor="middle" font-size="22" font-weight="bold">1.0000</text>
+<text x="600" y="30" text-anchor="middle" font-size="17" font-weight="bold">Hebbian + anti-Hebbian learning</text>
+<rect x="448" y="50" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="470" y="50" width="21" height="21" fill="rgb(82,55,164)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="492" y="50" width="21" height="21" fill="rgb(212,205,232)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="514" y="50" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="448" y="72" width="21" height="21" fill="rgb(211,204,232)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="470" y="72" width="21" height="21" fill="rgb(75,47,160)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="492" y="72" width="21" height="21" fill="rgb(174,162,212)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="514" y="72" width="21" height="21" fill="rgb(211,204,232)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="448" y="94" width="21" height="21" fill="rgb(207,200,230)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="470" y="94" width="21" height="21" fill="rgb(75,47,160)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="492" y="94" width="21" height="21" fill="rgb(171,158,211)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="514" y="94" width="21" height="21" fill="rgb(207,200,230)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="448" y="116" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="470" y="116" width="21" height="21" fill="rgb(82,55,164)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="492" y="116" width="21" height="21" fill="rgb(212,205,232)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="514" y="116" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="492" y="158" text-anchor="middle" font-size="14">Unit 1</text>
+<rect x="613" y="50" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="635" y="50" width="21" height="21" fill="rgb(214,207,233)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="657" y="50" width="21" height="21" fill="rgb(75,47,160)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="679" y="50" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="613" y="72" width="21" height="21" fill="rgb(214,208,233)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="635" y="72" width="21" height="21" fill="rgb(180,168,215)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="657" y="72" width="21" height="21" fill="rgb(75,47,160)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="679" y="72" width="21" height="21" fill="rgb(214,208,233)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="613" y="94" width="21" height="21" fill="rgb(231,227,242)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="635" y="94" width="21" height="21" fill="rgb(197,188,224)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="657" y="94" width="21" height="21" fill="rgb(75,47,160)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="679" y="94" width="21" height="21" fill="rgb(231,227,242)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="613" y="116" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="635" y="116" width="21" height="21" fill="rgb(214,207,233)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="657" y="116" width="21" height="21" fill="rgb(75,47,160)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="679" y="116" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="657" y="158" text-anchor="middle" font-size="14">Unit 2</text>
+<rect x="448" y="175" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="470" y="175" width="21" height="21" fill="rgb(222,216,237)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="492" y="175" width="21" height="21" fill="rgb(213,207,233)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="514" y="175" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="448" y="197" width="21" height="21" fill="rgb(75,47,160)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="470" y="197" width="21" height="21" fill="rgb(75,47,160)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="492" y="197" width="21" height="21" fill="rgb(75,47,160)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="514" y="197" width="21" height="21" fill="rgb(75,47,160)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="448" y="219" width="21" height="21" fill="rgb(217,212,235)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="470" y="219" width="21" height="21" fill="rgb(191,181,221)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="492" y="219" width="21" height="21" fill="rgb(178,166,214)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="514" y="219" width="21" height="21" fill="rgb(217,212,235)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="448" y="241" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="470" y="241" width="21" height="21" fill="rgb(222,216,237)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="492" y="241" width="21" height="21" fill="rgb(213,207,233)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="514" y="241" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="492" y="283" text-anchor="middle" font-size="14">Unit 3</text>
+<rect x="613" y="175" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="635" y="175" width="21" height="21" fill="rgb(216,210,234)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="657" y="175" width="21" height="21" fill="rgb(228,224,241)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="679" y="175" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="613" y="197" width="21" height="21" fill="rgb(214,207,233)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="635" y="197" width="21" height="21" fill="rgb(184,173,218)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="657" y="197" width="21" height="21" fill="rgb(192,183,222)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="679" y="197" width="21" height="21" fill="rgb(214,207,233)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="613" y="219" width="21" height="21" fill="rgb(75,47,160)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="635" y="219" width="21" height="21" fill="rgb(75,47,160)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="657" y="219" width="21" height="21" fill="rgb(75,47,160)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="679" y="219" width="21" height="21" fill="rgb(75,47,160)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="613" y="241" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="635" y="241" width="21" height="21" fill="rgb(216,210,234)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="657" y="241" width="21" height="21" fill="rgb(228,224,241)" stroke="#cbd5e1" stroke-width="0.5"/>
+<rect x="679" y="241" width="21" height="21" fill="rgb(255,255,255)" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="657" y="283" text-anchor="middle" font-size="14">Unit 4</text>
+<text x="600" y="315" text-anchor="middle" font-size="15">Mean absolute output correlation:</text><text x="600" y="343" text-anchor="middle" font-size="22" font-weight="bold">0.0040</text>
+</g></svg>

@@ -7,6 +7,9 @@ has_children: false
 math: mathjax
 chapter: 3
 section: 3
+publish: false
+nav_exclude: true
+release: "Fall 2026"
 ---
 <!-- Link external JavaScript file -->
 <script src="../questions.js"></script>

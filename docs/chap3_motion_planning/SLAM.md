@@ -9,6 +9,7 @@ chapter: 3
 section: 4
 publish: false
 nav_exclude: true
+release: "Fall 2026"
 ---
 
 <!-- Link external JavaScript file -->
@@ -39,7 +40,7 @@ To get the most out of this Simultaneous Localization and Mapping (SLAM) module,
 ### General Concepts
 
 
-# **This page is currently under construction and will be published in summer 2026.**
+# **This page is currently under construction and will be published in fall 2026.**
 
 
 

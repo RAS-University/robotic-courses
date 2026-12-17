@@ -314,7 +314,12 @@ Now that we have seen in what situations robots need tactile feedback, we can di
 
 <div class="goal-window">
   <div class="goal-title">Summary</div>
-  <strong>Tactile sensing</strong> measures stress or <strong>pressure distributions over a surface</strong> rather than at a single point. It relies on an array of sensing elements, forming what can be thought of as an <strong>electronic skin</strong>. Because multiple contact points are available, tactile sensing can detect slippage and precise contact location.
+  <!--
+  <strong>Tactile sensing</strong> measures stress or <strong>pressure distributions over a surface</strong> rather than at a single point. It relies on an array of sensing elements, forming what can be thought of as an <strong>electronic skin</strong>. Because multiple contact points are available, tactile sensing can detect slippage and precise contact location. 
+  REVIEW: Tactile sensing can also rely on individual sensing elements.
+  Arrays enable spatially distributed measurements but are not a
+  necessary condition for tactile sensing or slip detection. -->
+  <strong>Tactile sensing</strong> <span style="color: magenta;">can measure local contact quantities or</span> <strong>pressure distributions over a surface</strong>. It <span style="color: magenta;">often</span> relies on an array of sensing elements, forming what can be thought of as an <strong>electronic skin</strong>. <span style="color: magenta;">Depending on the sensing technology,</span> tactile sensing can detect slippage and precise contact location.
 </div>
 
 This page is separated into the following sections:
@@ -396,7 +401,8 @@ The measurement procedure follows these key steps:
 
 The roles of the active and passive layers are then swapped. In practice, the controller switches at a **high frequency** between x- and y-measurements, providing a response time (often 10 ms or faster) that is imperceptible to a human user.
 
-Both measurement states are illustrated in the figure below. Panel (a) shows the first state, where the green layer is active and the grey layer is in a Hi-Z state. The applied **voltage gradient**, indicated as $V_x$, decreases uniformly along the length of the active layer. 
+Both measurement states are illustrated in the figure below. Panel (a) shows the first state, where the green layer is active and the grey layer is in a Hi-Z state. <!-- The applied **voltage gradient**, indicated as $V_x$, decreases uniformly along the length of the active layer. REVIEW: The voltage decreases linearly along the uniform resistive layer, resulting in a constant voltage gradient. -->
+<span style="color: magenta;">The <strong>voltage</strong> decreases linearly from $V_x$ to zero along the length of the active layer.</span> 
 
 Similarly, panel (b) illustrates the second state where the roles are swapped.
 
@@ -460,17 +466,25 @@ Where $V_{x,\text{out}}$ and $V_{y,\text{out}}$ are the measured voltages used t
       For the opposite measurement state, $R_L$ is defined similarly by swapping the respective layer resistances (replace $R_{yi}$ by $R_{xi}$).
     </p>
 
+    <!--
     <p>
       Under these non-ideal conditions, the actual output voltage expressions are:
     </p>
-
     <p>
       \[ V_{x,\text{out}} = \frac{R_{x2} R_L}{R_{x1} R_L + R_{x2} R_L + R_{x1} R_{x2}} V_x \]
       \[ V_{y,\text{out}} = \frac{R_{y2} R_L}{R_{y1} R_L + R_{y2} R_L + R_{y1} R_{y2}} V_y \]
     </p>
+    REVIEW: The original equations give the voltage at the contact node. The measured terminal voltage must additionally account for the voltage drop across the touch resistance and the passive layer resistance. -->
+    <p>
+      Under these non-ideal conditions, the actual output voltage expressions are:
+    </p>
+    <p>
+      \[ V_{x,\text{out}} = \frac{R_{x2} {\color{magenta}R_{Hi\text{-}Z}}}{R_{x1} R_L + R_{x2} R_L + R_{x1} R_{x2}} V_x \]
+      \[ V_{y,\text{out}} = \frac{R_{y2} {\color{magenta}R_{Hi\text{-}Z}}}{R_{y1} R_L + R_{y2} R_L + R_{y1} R_{y2}} V_y \]
+    </p>
 
     <p>
-      When the impedance at the measuring terminal ($R_{Hi\text{-}Z}$) is very high, $R_L$ becomes much larger than the layer resistances ($R_{x1}, R_{x2}$). In this mathematical limit, the $R_{x1}R_{x2}$ term in the denominator becomes negligible, the $R_L$ terms cancel out, which reduces the formula back to the simplified formula used in the main text.
+      When the impedance at the measuring terminal ($R_{Hi\text{-}Z}$) is very high, $R_L$ becomes much larger than the layer resistances ($R_{x1}, R_{x2}$). In this mathematical limit, the $R_{x1}R_{x2}$ term in the denominator becomes negligible, <span style="color: magenta;">the ratio $R_{Hi\text{-}Z}/R_L$ approaches unity</span>, which reduces the formula back to the simplified formula used in the main text.
     </p>
 
   </div>
@@ -482,15 +496,33 @@ Where $V_{x,\text{out}}$ and $V_{y,\text{out}}$ are the measured voltages used t
   Exercise 1: Contact localization with a single-strip resistive sensor
 </div>
 
+<!--
 A single-strip resistive sensor of total length $L = 100\ \text{mm}$ is energised with a voltage $V_x = 5\ \text{V}$.  
 
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
+A single-strip resistive sensor of total length $L = 100{\color{magenta}\,\text{mm}}$ is energised with a voltage $V_x = 5{\color{magenta}\,\text{V}}$.  
+
 <div style="margin-left: 1.2em;">
+<!--
   <p>
     <strong>1)</strong> The measured output voltage is \(V_{x,\text{out}} = 2.3\ \text{V}\).<br>
     Compute the x-coordinate of the touch point (distance from the left boundary).
   </p>
   <p>
     <strong>2)</strong> The contact point is located at \(x = 70\ \text{mm}\) from the left boundary.<br>
+    Compute the expected output voltage \(V_{x,\text{out}}\).
+  </p>
+  <p>
+
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
+  <p>
+    <strong>1)</strong> The measured output voltage is \(V_{x,\text{out}} = 2.3{\color{magenta}\,\text{V}}\).<br>
+    Compute the x-coordinate of the touch point (distance from the left boundary).
+  </p>
+  <p>
+    <strong>2)</strong> The contact point is located at \(x = 70{\color{magenta}\,\text{mm}}\) from the left boundary.<br>
     Compute the expected output voltage \(V_{x,\text{out}}\).
   </p>
   <p>
@@ -551,8 +583,15 @@ A single-strip resistive sensor of total length $L = 100\ \text{mm}$ is energise
   </p>
 
   <p>
+<!--
     <strong>Answer:</strong>
     the contact is located at \(x = 54\ \text{mm}\) from the left boundary.
+  </p>
+
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
+    <strong>Answer:</strong>
+    the contact is located at \(x = 54{\color{magenta}\,\text{mm}}\) from the left boundary.
   </p>
 
   <hr>
@@ -573,6 +612,7 @@ A single-strip resistive sensor of total length $L = 100\ \text{mm}$ is energise
     Inserting numerical values (\(L = 100\,\text{mm}\), \(x = 70\,\text{mm}\), \(V_x = 5\,\text{V}\)):
   </p>
   <p>
+<!--
     \[
     V_{x,\text{out}} = \frac{100 - 70}{100}\cdot 5
     = 0.3 \cdot 5
@@ -583,6 +623,20 @@ A single-strip resistive sensor of total length $L = 100\ \text{mm}$ is energise
   <p>
     <strong>Answer:</strong>
     the expected output voltage is \(V_{x,\text{out}} = 1.5\ \text{V}\).
+  </p>
+
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
+    \[
+    V_{x,\text{out}} = \frac{100 - 70}{100}\cdot 5
+    = 0.3 \cdot 5
+    = \boxed{1.5{\color{magenta}\,\text{V}}}
+    \]
+  </p>
+
+  <p>
+    <strong>Answer:</strong>
+    the expected output voltage is \(V_{x,\text{out}} = 1.5{\color{magenta}\,\text{V}}\).
   </p>
 
   <hr>
@@ -622,6 +676,7 @@ A single-strip resistive sensor of total length $L = 100\ \text{mm}$ is energise
     With \(V_x = 5\,\text{V}\):
   </p>
   <p>
+<!--
     \[
     V_{x,\text{out}} = \frac{1}{2}\cdot 5
     = \boxed{2.5\ \text{V}}
@@ -631,6 +686,19 @@ A single-strip resistive sensor of total length $L = 100\ \text{mm}$ is energise
   <p>
     <strong>Answer:</strong>
     if the contact occurs at the center, the output voltage is \(V_{x,\text{out}} = 2.5\ \text{V}\).
+  </p>
+
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
+    \[
+    V_{x,\text{out}} = \frac{1}{2}\cdot 5
+    = \boxed{2.5{\color{magenta}\,\text{V}}}
+    \]
+  </p>
+
+  <p>
+    <strong>Answer:</strong>
+    if the contact occurs at the center, the output voltage is \(V_{x,\text{out}} = 2.5{\color{magenta}\,\text{V}}\).
   </p>
 
   </div>
@@ -646,10 +714,18 @@ As with the single-strip version, the **multi-strip resistive sensor** consists 
 
 This configuration allows for the detection of **multiple simultaneous contacts**, as each strip provides its own independent measurement. While the output voltage of a given strip still depends on the contact position, the **narrow geometry** of the strips means the measurement is also affected by the **contact width**.
 
-For a **single strip** within the array, the measured **output voltage** is given by:
-
+<!-- For a **single strip** within the array, the measured **output voltage** is given by:
 $$
 V_{\text{out}} = \frac{l_x + \frac{w}{2}}{L - \frac{w}{2}} \, V_{\text{ref}}
+$$
+REVIEW: The original equation gives the opposite voltage variation
+to that shown in Figure 5 when w = 0. The corrected expression
+accounts for the parallel resistance of the two strips over the
+contact width and the voltage supply orientation.-->
+For a **single strip** within the array, <span style="color: magenta;">assuming identical uniform resistive layers, negligible contact resistance and a high-impedance measurement terminal,</span> the measured **output voltage** is given by:
+
+$$
+V_{\text{out}} = \frac{\color{magenta}{L-l_x}}{L - \frac{w}{2}} \, V_{\text{ref}}
 $$
 
 where:  
@@ -680,11 +756,18 @@ Furthermore, the **wiring complexity** increases with the number of strips. Whil
   Exercise 2: Contact position and width estimation on a multi-strip resistive sensor
 </div>
 
+<!--
 A single strip of length $L = 60\ \text{mm}$ is energised with a reference voltage
 $V_{\text{ref}} = 5\ \text{V}$.
 
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
+A single strip of length $L = 60{\color{magenta}\,\text{mm}}$ is energised with a reference voltage
+$V_{\text{ref}} = 5{\color{magenta}\,\text{V}}$.
+
 <div style="margin-left: 1.2em;">
 
+<!--
   <p>
     <strong>1)</strong>
     The measured output voltage is \(V_{\text{out}} = 2.5\ \text{V}\).
@@ -697,6 +780,23 @@ $V_{\text{ref}} = 5\ \text{V}$.
     A fingertip presses on the strip at a position whose centre is located at
     \(l_x = 25\ \text{mm}\) from the left boundary.
     The measured output voltage is \(V_{\text{out}} = 3.75\ \text{V}\).
+    Compute the contact width \(w\).
+  </p>
+
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
+  <p>
+    <strong>1)</strong>
+    The measured output voltage is \(V_{\text{out}} = 2.5{\color{magenta}\,\text{V}}\).
+    Assuming a point contact (\(w = 0\)), compute the contact position \(l_x\)
+    from the left boundary.
+  </p>
+
+  <p>
+    <strong>2)</strong>
+    A fingertip presses on the strip at a position whose centre is located at
+    \(l_x = 25{\color{magenta}\,\text{mm}}\) from the left boundary.
+    The measured output voltage is \(V_{\text{out}} = 3.75{\color{magenta}\,\text{V}}\).
     Compute the contact width \(w\).
   </p>
 
@@ -716,6 +816,7 @@ $V_{\text{ref}} = 5\ \text{V}$.
     For a point contact, the contact width is \(w = 0\). The output voltage
     expression simplifies to:
   </p>
+<!--
   <p>
     \[
     V_{\text{out}} = \frac{l_x}{L}\, V_{\text{ref}}
@@ -743,9 +844,46 @@ $V_{\text{ref}} = 5\ \text{V}$.
     \]
   </p>
 
+REVIEW: For a point contact, voltage falls as the position measured from the supply end increases. The midpoint result is unchanged.
+-->
+  <p>
+    \[
+    V_{\text{out}} = {\color{magenta}\frac{L-l_x}{L}}\, V_{\text{ref}}
+    \]
+  </p>
+
+  <p>
+    Solving for \(l_x\):
+  </p>
+  <p>
+    \[
+    l_x = {\color{magenta}L\left(1-\frac{V_{\text{out}}}{V_{\text{ref}}}\right)}
+    \]
+  </p>
+
+  <p>
+    Inserting numerical values (\(L = 0.06\,\text{m}\),
+    \(V_{\text{out}} = 2.5\,\text{V}\),
+    \(V_{\text{ref}} = 5\,\text{V}\)):
+  </p>
+  <p>
+    \[
+    l_x = {\color{magenta}0.06\left(1-\frac{2.5}{5}\right)}
+    = \boxed{0.03\,\text{m}}
+    \]
+  </p>
+
+<!--
   <p>
     <strong>Answer:</strong>
     the contact is located at \(l_x = 30\ \text{mm}\) from the left boundary.
+  </p>
+
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
+  <p>
+    <strong>Answer:</strong>
+    the contact is located at \(l_x = 30{\color{magenta}\,\text{mm}}\) from the left boundary.
   </p>
 
   <hr>
@@ -753,6 +891,7 @@ $V_{\text{ref}} = 5\ \text{V}$.
   <!-- ===================== PART 2 ===================== -->
   <p><strong>2) Determine the contact width \(w\)</strong></p>
 
+<!--
   <p>
     Using the given formula:
   </p>
@@ -788,6 +927,43 @@ $V_{\text{ref}} = 5\ \text{V}$.
     the contact width is \(w \approx 22.9\ \text{mm}\).
   </p>
 
+REVIEW: Use the same strip model as Figure 5 with the contact centre measured from the left. The corrected width reproduces the measured voltage.
+-->
+  <p>
+    Using the given formula:
+  </p>
+  <p>
+    \[
+    V_{\text{out}} = {\color{magenta}\frac{L-l_x}{L-w/2}} \, V_{\text{ref}}
+    \]
+  </p>
+
+  <p>
+    Solving for \(w\):
+  </p>
+  <p>
+    \[
+    {\color{magenta}w=2\left(L-(L-l_x)\frac{V_{\text{ref}}}{V_{\text{out}}}\right)}
+    \]
+  </p>
+
+  <p>
+    Inserting numerical values (\(L = 0.06\,\text{m}\),
+    \(V_{\text{out}} = 3.75\,\text{V}\),
+    \(V_{\text{ref}} = 5\,\text{V}\), \(l_x = 0.025\,\text{m}\)):
+  </p>
+  <p>
+    \[
+    {\color{magenta}w=2\left(0.06-(0.06-0.025)\frac{5}{3.75}\right)
+    \approx \boxed{0.0267\,\text{m}}}
+    \]
+  </p>
+
+  <p>
+    <strong>Answer:</strong>
+    the contact width is <span style="color: magenta;">\(w \approx 26.7{\color{magenta}\,\text{mm}}\)</span>.
+  </p>
+
   </div>
 </details>
 
@@ -800,7 +976,11 @@ Next, we move on to **piezoresistive** tactile sensors: how resistive technology
 
 As mentioned, sensors of this type are designed to measure how much force or pressure is applied on the surface. These sensors rely on **piezoresistive materials**, whose electrical resistance changes when they are mechanically deformed. When an external force compresses the sensitive material, its resistance varies and by measuring this resistance change, the applied pressure can be estimated.
 
-Note that the resistance change is **not** the quantity **measured directly**. Instead, the electronics measure the resulting voltage drop at the boundaries of the piezoresistive layer. This is usually done using a voltage-divider configuration.
+<!-- Note that the resistance change is **not** the quantity **measured directly**. Instead, the electronics measure the resulting voltage drop at the boundaries of the piezoresistive layer. This is usually done using a voltage-divider configuration.
+REVIEW: Depending on the voltage-divider configuration, the output
+voltage can be measured across either the sensor or the fixed resistor.
+-->
+Note that the resistance change is <span style="color: magenta;">typically</span> **not** the quantity **measured directly**. Instead, the electronics measure <span style="color: magenta;">a voltage that depends on the resistance of the piezoresistive layer.</span> This is usually done using a voltage-divider configuration.
 
 Materials used as piezoresistive layers are conductive **rubber**, conductive **polymers**, conductive **gels**, and others.
 
@@ -1116,7 +1296,10 @@ When a conducting object (such as a finger) touches or approaches the dielectric
 
 *2) Mutual capacitance type*  
 
-In the mutual-capacitance mode, the two electrodes are arranged orthogonally (X- and Y-direction electrodes). Each electrode has its own intrinsic capacitance $C_{electrode}$, and together they form a coupling capacitor with capacitance $C_{mutual}$, as shown in panel (a) of the next figure.
+<!--In the mutual-capacitance mode, the two electrodes are arranged orthogonally (X- and Y-direction electrodes).
+REVIEW: Orthogonal electrodes are one possible implementation
+of mutual capacitance sensing.-->
+<span style="color: magenta;">In the mutual-capacitance array shown here,</span> the two electrodes are arranged orthogonally (X- and Y-direction electrodes). Each electrode has its own intrinsic capacitance $C_{electrode}$, and together they form a coupling capacitor with capacitance $C_{mutual}$, as shown in panel (a) of the next figure.
 
 <figure style="text-align: center;">
   <img src="{{ site.baseurl }}{{ '/assets/images/tactile_perception/mutual-capacitance-type.png' }}"
@@ -1129,7 +1312,11 @@ In the mutual-capacitance mode, the two electrodes are arranged orthogonally (X-
   </figcaption>
 </figure>
 
-When a conducting object presses on or approaches the sensor, it distorts the electric field and reduces the coupling between the crossing electrodes. As a result, the measured capacitance **decreases**.
+<!--When a conducting object presses on or approaches the sensor, it distorts the electric field and reduces the coupling between the crossing electrodes. As a result, the measured capacitance **decreases**.
+REVIEW: The direction of the capacitance change depends on the
+sensing mechanism. Electric field screening and mechanical compression
+can produce opposite effects.-->
+<span style="color: magenta;">In this configuration,</span> when a conducting object presses on or approaches the sensor, it distorts the electric field and <span style="color: magenta;">can reduce</span> the coupling between the crossing electrodes. As a result, the measured capacitance **decreases**. <span style="color: magenta;">In contrast, in pressure-sensitive capacitive arrays, mechanical compression can <strong>increase</strong> the capacitance by reducing the distance between electrodes.</span>
 
 The mutual capacitance type is usually used in tactile arrays, with multiple X and Y electrode lines. At each X–Y crossing a distinct sensing capacitor is formed. This configuration is suitable for high-resolution tactile skins capable of detecting **multiple simultaneous contacts**, making mutual capacitance attractive for larger tactile surfaces.
 
@@ -1168,7 +1355,11 @@ An illustrative implementation of a capacitive tactile array is the system devel
 
 </figure>
 
-In this example, the mutual capacitance $C_{mutual}$ of a single sensing node is read in $100\,\mu\text{s}$, which results in the entire grid being scanned 20 times per second. Such fast scanning is needed for generating a high-resolution tactile image in real time, like for mobile touch screens.
+<!--In this example, the mutual capacitance $C_{mutual}$ of a single sensing node is read in $100\,\mu\text{s}$, which results in the entire grid being scanned 20 times per second. Such fast scanning is needed for generating a high-resolution tactile image in real time, like for mobile touch screens.
+REVIEW: Lee et al. perform two readings per cell to compensate for
+circuit offsets. This explains the reported acquisition rate of
+approximately 20 frames per second instead of 39.-->
+In this example, the mutual capacitance $C_{mutual}$ of a single sensing node is read in $100\,\mu\text{s}$. <span style="color: magenta;">Each sensing node is read twice to compensate for circuit offsets. Therefore, scanning the entire $16 \times 16$ array takes approximately $2 \times 256 \times 100\,\mu\text{s} = 51.2\,\text{ms}$, corresponding to approximately <strong>20 frames per second</strong>.</span> Such fast scanning is needed for generating a high-resolution tactile image in real time, like for mobile touch screens.
 
 <details class="quiz-details" markdown="1">
   <summary class="quiz-btn"><span class="quiz-label">Quiz 2</span></summary>
@@ -1406,7 +1597,11 @@ A primary example of such a material is **Polyvinylidene Fluoride (PVDF)**, a hu
 
 </figure>
 
-A characteristic of these sensors is that they are primarily suited for **dynamic sensing**, they detect changes in force ($\frac{dF}{dt}$). If a constant load is maintained, the generated electrical charge decays to zero. This means piezoelectric sensors are excellent at detecting **vibrations** or the exact moment of initial contact, but they cannot sense a steady weight over a long period.
+<!--A characteristic of these sensors is that they are primarily suited for **dynamic sensing**, they detect changes in force ($\frac{dF}{dt}$). If a constant load is maintained, the generated electrical charge decays to zero. This means piezoelectric sensors are excellent at detecting **vibrations** or the exact moment of initial contact, but they cannot sense a steady weight over a long period.
+REVIEW: The generated charge is proportional to force in the simplified
+model, whereas the current is proportional to its time derivative.
+Electrical leakage limits static force measurements.-->
+A characteristic of these sensors is that they are primarily suited for **dynamic sensing**. <span style="color: magenta;">The generated charge is proportional to the applied force, whereas the corresponding current is proportional to its rate of change ($\frac{dF}{dt}$). If a constant load is maintained, electrical leakage in the sensor and measurement circuit causes the measured voltage to decay over time.</span> This means piezoelectric sensors are excellent at detecting **vibrations** or the exact moment of initial contact, but they cannot sense a steady weight over a long period.
 
 <h4 class="section-title">Integration into a sensor:</h4>
 
@@ -1459,8 +1654,16 @@ In our simplified formula, we treat $d$ as a single value and $F$ as a uniaxial 
       </figcaption>
     </figure>
 
+    
+    <!--
     <p>
       The relationship between the <strong>generated charge</strong> and the <strong>applied mechanical stress</strong> $\boldsymbol{\sigma} = (\sigma_{11}, \sigma_{22}, \sigma_{33}, \sigma_{23}, \sigma_{31}, \sigma_{12})^T$ is defined by the piezoelectric coefficient matrix $d$ ($3 \times 6$). This matrix maps the six stress components to the three electrical axes ($x_1, x_2, x_3$).
+    </p> REVIEW: The product of the piezoelectric coefficient [C/N] and
+    mechanical stress [N/m²] gives electric displacement [C/m²].
+    The total charge is obtained by integration over the electrode area.
+    -->
+    <p>
+      The relationship between the <span style="color: magenta;"><strong>piezoelectric contribution to the electric displacement</strong> $\mathbf{D}_p$ [$\mathrm{C/m^2}$]</span> and the <strong>applied mechanical stress</strong> $\boldsymbol{\sigma} = (\sigma_{11}, \sigma_{22}, \sigma_{33}, \sigma_{23}, \sigma_{31}, \sigma_{12})^T$ is defined by the piezoelectric coefficient matrix $d$ ($3 \times 6$). This matrix maps the six stress components to the <span style="color: magenta;">three components of the electric displacement induced by mechanical stress</span> along the axes ($x_1, x_2, x_3$).
     </p>
 
     <p>
@@ -1479,33 +1682,66 @@ In our simplified formula, we treat $d$ as a single value and $F$ as a uniaxial 
       The piezoelectric relationship becomes:
     </p>
 
+    <!--
     \[
-    \mathbf{Q} = d \cdot \boldsymbol{\sigma} = \begin{pmatrix} 
-    0 & 0 & 0 & 0 & d_{15} & 0 \\ 
-    0 & 0 & 0 & d_{24} & 0 & 0 \\ 
-    d_{31} & d_{32} & d_{33} & 0 & 0 & 0 
+    \mathbf{Q} = d \cdot \boldsymbol{\sigma} = \begin{pmatrix}
+    0 & 0 & 0 & 0 & d_{15} & 0 \\
+    0 & 0 & 0 & d_{24} & 0 & 0 \\
+    d_{31} & d_{32} & d_{33} & 0 & 0 & 0
     \end{pmatrix}
-    \begin{pmatrix} 
-    \sigma_{11} \\ \sigma_{22} \\ \sigma_{33} \\ \sigma_{23} \\ \sigma_{31} \\ \sigma_{12} 
+    \begin{pmatrix}
+    \sigma_{11} \\ \sigma_{22} \\ \sigma_{33} \\ \sigma_{23} \\ \sigma_{31} \\ \sigma_{12}
     \end{pmatrix}
     =
-    \begin{pmatrix} 
-    d_{15} \sigma_{31} \\ 
-    d_{24} \sigma_{23} \\ 
-    d_{31} \sigma_{11} + d_{32} \sigma_{22} + d_{33} \sigma_{33} 
+    \begin{pmatrix}
+    d_{15} \sigma_{31} \\
+    d_{24} \sigma_{23} \\
+    d_{31} \sigma_{11} + d_{32} \sigma_{22} + d_{33} \sigma_{33}
+    \end{pmatrix}
+    \]
+    REVIEW: Updated the notation consistently with the dimensional
+    correction above. The matrix multiplication is unchanged.
+    -->
+    \[
+    {\color{magenta}\mathbf{D}_p} = d \cdot \boldsymbol{\sigma} = \begin{pmatrix}
+    0 & 0 & 0 & 0 & d_{15} & 0 \\
+    0 & 0 & 0 & d_{24} & 0 & 0 \\
+    d_{31} & d_{32} & d_{33} & 0 & 0 & 0
+    \end{pmatrix}
+    \begin{pmatrix}
+    \sigma_{11} \\ \sigma_{22} \\ \sigma_{33} \\ \sigma_{23} \\ \sigma_{31} \\ \sigma_{12}
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+    d_{15} \sigma_{31} \\
+    d_{24} \sigma_{23} \\
+    d_{31} \sigma_{11} + d_{32} \sigma_{22} + d_{33} \sigma_{33}
     \end{pmatrix}
     \]
 
+    <!--
     <p>
       By evaluating the resulting matrix we can determine which specific stresses generate charge across each direction:
     </p>
-
     <ul>
       <li><strong>Charge along axis $x_1$ ($Q_1 = d_{15} \sigma_{31}$):</strong> Generated by shear stress $\sigma_{31}$</li>
-
       <li><strong>Charge along axis $x_2$ ($Q_2 = d_{24} \sigma_{23}$):</strong> Generated by shear stress $\sigma_{23}$</li>
-
       <li><strong>Charge along axis $x_3$ ($Q_3 = d_{31} \sigma_{11} + d_{32} \sigma_{22} + d_{33} \sigma_{33}$):</strong> Generated by all three normal stresses</li>
+    </ul>
+    REVIEW: Updated the three components consistently with the
+    electric displacement notation introduced above.
+    -->
+
+    <p>
+      By evaluating the resulting matrix we can determine which specific stresses <span style="color: magenta;">contribute to each component of the electric displacement:</span>
+    </p>
+
+    <ul>
+      <li><strong><span style="color: magenta;">Component along axis $x_1$ ($D_{p,1} = d_{15} \sigma_{31}$):</span></strong> Generated by shear stress $\sigma_{31}$</li>
+
+      <li><strong><span style="color: magenta;">Component along axis $x_2$ ($D_{p,2} = d_{24} \sigma_{23}$):</span></strong> Generated by shear stress $\sigma_{23}$</li>
+
+      <li><strong><span style="color: magenta;">Component along axis $x_3$ ($D_{p,3} = d_{31} \sigma_{11} + d_{32} \sigma_{22} + d_{33} \sigma_{33}$):</span></strong> Generated by all three normal stresses</li>
     </ul>
 
     <p>
@@ -1745,7 +1981,8 @@ The most straightforward form of optical sensing relies on measuring the intensi
 -  **Detector:** A photodiode or phototransistor that senses the light coming from the LED.
 -  **Deformable cover:** A mechanically flexible layer (like silicone) that includes an internal structure to obstruct the light path.
 
-When an external force is applied, it mechanically deforms the elastic membrane cover. This causes the internal **piston to move downward**, **obstructing** the light path between the emitter and the detector. Depending on the **magnitude** of the applied force, the path is obstructed more or less, creating a measurable variation in light intensity. This variation is converted into a change in output voltage, making the **voltage proportional to the applied force** ($ V_{out} \propto F$), similar behavior as in the resistive tactile sensors seen earlier.
+When an external force is applied, it mechanically deforms the elastic membrane cover. This causes the internal **piston to move downward**, **obstructing** the light path between the emitter and the detector. Depending on the **magnitude** of the applied force, the path is obstructed more or less, creating a measurable variation in light intensity. <!--This variation is converted into a change in output voltage, making the **voltage proportional to the applied force** ($ V_{out} \propto F$), similar behavior as in the resistive tactile sensors seen earlier. REVIEW: The relationship between output voltage and applied force is not necessarily linear and generally requires calibration.-->
+This variation is converted into a change in output voltage, <span style="color: magenta;">which can be used to <strong>estimate the applied force after calibration</strong>.</span>
 
 The working principle is illustrated in the figure below.
 
@@ -2078,7 +2315,11 @@ A quick reminder about Hall sensors can be found in the drop-down below.
       The Hall sensor varies its output voltage in response to a magnetic field. It works based on the <strong>Hall effect</strong>: when a current-carrying conductor is placed in a magnetic field, the field exerts a transverse force on the charge carriers. This force pushes the electrons to one side of the conductor, creating a measurable voltage across it. This voltage is called the <strong>Hall voltage</strong>
     </p>
     <p>
-      The Hall voltage is <strong>perpendicular</strong> to the direction of the electrical current, aswell as the direction of the magnetic field ($B$). By measuring this voltage, the sensor can determine the strength of the magnetic flux density.
+      <!--  The Hall voltage is <strong>perpendicular</strong> to the direction of the electrical current, aswell as the direction of the magnetic field ($B$). By measuring this voltage, the sensor can determine the strength of the magnetic flux density.
+      REVIEW: A single Hall element measures the magnetic flux density
+      component perpendicular to its sensing plane. The Hall voltage is
+      a potential difference measured across the transverse terminals. -->
+      <span style="color: magenta;">The Hall voltage is measured across the sensing element, <strong>perpendicular to the direction of the electrical current</strong>. For a constant bias current, this voltage is proportional to the component of the magnetic flux density ($B$) <strong>perpendicular to the sensing plane</strong>.</span>
     </p>
 
     <p>
@@ -2184,21 +2425,42 @@ An example of magnetism-based tactile sensors can be found below.
 </p>
 
 <p>
+<!--
   Consider a calibrated sensor where the elastomer has a stiffness of \(K_E = 2.5\\ \text{N/mm}\) and the magnetic assembly has a sensitivity factor of \(S_B = 15\\ \text{mT/mm}\).
+
+REVIEW: Use a space before the unit. A double backslash starts a new equation row.
+-->
+  Consider a calibrated sensor where the elastomer has a stiffness of \(K_E = 2.5{\color{magenta}\,\text{N/mm}}\) and the magnetic assembly has a sensitivity factor of \(S_B = 15{\color{magenta}\,\text{mT/mm}}\).
 </p>
 
 <div style="margin-left: 1.2em;">
   <p>
+<!--
     <strong>1)</strong> During contact, the sensor records a magnetic flux density change of \(\Delta B = 36\\ \text{mT}\).<br>
+
+REVIEW: Use a space before the unit. A double backslash starts a new equation row.
+-->
+    <strong>1)</strong> During contact, the sensor records a magnetic flux density change of \(\Delta B = 36{\color{magenta}\,\text{mT}}\).<br>
     Compute the displacement variation \(\Delta D\) of the magnet and the corresponding normal force variation \(\Delta F\).
   </p>
   <p>
+<!--
     <strong>2)</strong> A normal contact force variation of \(\Delta F = 8\\ \text{N}\) is applied.<br>
+
+REVIEW: Use a space before the unit. A double backslash starts a new equation row.
+-->
+    <strong>2)</strong> A normal contact force variation of \(\Delta F = 8{\color{magenta}\,\text{N}}\) is applied.<br>
     Compute the expected variation in magnetic flux density \(\Delta B\).
   </p>
   <p>
+<!--
     <strong>3)</strong> The elastomer is replaced by a stiffer material with double the stiffness (\(K_E' = 2 K_E = 5\\ \text{N/mm}\)).<br>
     What will be the measured magnetic flux density change \(\Delta B'\) when the same \(\Delta F = 8\\ \text{N}\) force variation is applied?
+
+REVIEW: Use a space before the unit. A double backslash starts a new equation row.
+-->
+    <strong>3)</strong> The elastomer is replaced by a stiffer material with double the stiffness (\(K_E' = 2 K_E = 5{\color{magenta}\,\text{N/mm}}\)).<br>
+    What will be the measured magnetic flux density change \(\Delta B'\) when the same \(\Delta F = 8{\color{magenta}\,\text{N}}\) force variation is applied?
   </p>
 </div>
 
@@ -2212,20 +2474,39 @@ An example of magnetism-based tactile sensors can be found below.
   <p><strong>1) Compute displacement variation and contact force variation</strong></p>
 
   <p>
+<!--
     \[
     \Delta D = \frac{1}{S_B} \cdot \Delta B = \frac{36}{15} = \boxed{2.4\\ \text{mm}}
+    \]
+
+REVIEW: Use a space before the unit. A double backslash starts a new equation row.
+-->
+    \[
+    \Delta D = \frac{1}{S_B} \cdot \Delta B = \frac{36}{15} = \boxed{2.4{\color{magenta}\,\text{mm}}}
     \]
   </p>
 
   <p>
+<!--
     \[
     \Delta F = K_E \cdot \Delta D = 2.5 \times 2.4 = \boxed{6\\ \text{N}}
+    \]
+
+REVIEW: Use a space before the unit. A double backslash starts a new equation row.
+-->
+    \[
+    \Delta F = K_E \cdot \Delta D = 2.5 \times 2.4 = \boxed{6{\color{magenta}\,\text{N}}}
     \]
   </p>
 
   <p>
     <strong>Answer:</strong>
+<!--
     The magnet displacement variation is \(\Delta D = 2.4\\ \text{mm}\), corresponding to an applied contact force variation of \(\Delta F = 6\\ \text{N}\).
+
+REVIEW: Use a space before the unit. A double backslash starts a new equation row.
+-->
+    The magnet displacement variation is \(\Delta D = 2.4{\color{magenta}\,\text{mm}}\), corresponding to an applied contact force variation of \(\Delta F = 6{\color{magenta}\,\text{N}}\).
   </p>
 
   <hr>
@@ -2245,14 +2526,26 @@ An example of magnetism-based tactile sensors can be found below.
     Substituting the given values:
   </p>
   <p>
+<!--
     \[
     \Delta B = \frac{15}{2.5} \times 8 = \boxed{48\\ \text{mT}}
+    \]
+
+REVIEW: Use a space before the unit. A double backslash starts a new equation row.
+-->
+    \[
+    \Delta B = \frac{15}{2.5} \times 8 = \boxed{48{\color{magenta}\,\text{mT}}}
     \]
   </p>
 
   <p>
     <strong>Answer:</strong>
+<!--
     The expected magnetic flux density variation is \(\Delta B = 48\\ \text{mT}\).
+
+REVIEW: Use a space before the unit. A double backslash starts a new equation row.
+-->
+    The expected magnetic flux density variation is \(\Delta B = 48{\color{magenta}\,\text{mT}}\).
   </p>
 
   <hr>
@@ -2263,14 +2556,26 @@ An example of magnetism-based tactile sensors can be found below.
     Using the combined formula with the new stiffness \(K_E'\):
   </p>
   <p>
+<!--
     \[
     \Delta B' = \frac{S_B}{K_E'} \cdot \Delta F = \frac{15}{5} \times 8 = \boxed{24\\ \text{mT}}
+    \]
+
+REVIEW: Use a space before the unit. A double backslash starts a new equation row.
+-->
+    \[
+    \Delta B' = \frac{S_B}{K_E'} \cdot \Delta F = \frac{15}{5} \times 8 = \boxed{24{\color{magenta}\,\text{mT}}}
     \]
   </p>
 
   <p>
     <strong>Answer:</strong>
+<!--
     The measured magnetic flux density change is \(\Delta B' = 24\\ \text{mT}\). Doubling the stiffness halves the sensor's variation in magnetic flux density for a given applied force.
+
+REVIEW: Use a space before the unit. A double backslash starts a new equation row.
+-->
+    The measured magnetic flux density change is \(\Delta B' = 24{\color{magenta}\,\text{mT}}\). Doubling the stiffness halves the sensor's variation in magnetic flux density for a given applied force.
   </p>
 
   </div>
@@ -2282,13 +2587,19 @@ An example of magnetism-based tactile sensors can be found below.
 
 Each tactile sensing technology comes with **trade-offs**, which must be considered for a given robotic application. The table below summarizes the **operating principles**, **measured signals**, **advantages** ($+$) and **limitations** ($-$) of the sensing technologies we have tackled on this page. Illustrations are also shown below.
 
+
+<!-- Original entries:
+REVIEW: Updated the comparison table consistently with Sections B
+and D. Mechanically deformable capacitive sensors can detect insulating
+objects. Optical sensor responses may be nonlinear, and their electronic readout can still be affected by electromagnetic interference.-->
+
 | Technology | Operating Principle | Measured Signal | $+$ | $-$ |
 | :--- | :--- | :--- | :--- | :--- |
 | **Resistive** | Mechanical contact between two resistive sheets separated by spacers | $V_{x,\text{out}}$, $V_{y,\text{out}}$ | • Direct coordinate calculation of touch location<br>• Multi-strip variant enables simultaneous multi-touch detection and contact width estimation | • High wiring complexity and longer scanning times for multi-strip arrays |
 | **Piezoresistive** | Mechanical deformation of the piezoresistive layer changes its electrical resistance | $\Delta R$ | • Low cost<br>• Simple readout electronics | • Hysteresis |
-| **Capacitive** | Mechanical compression of the dielectric layer changes the sensor's capacitance | $\Delta C$ | • Can measure static touch and pressure<br>• Arrays enable multi-touch detection | • Susceptible to parasitic capacitance and environmental disturbances (e.g. water on surface)<br>• Mutual capacitance requires conductive objects |
+| **Capacitive** | Mechanical compression of the dielectric layer <span style="color: magenta;">or perturbation of the electric field</span> changes the sensor's capacitance | $\Delta C$ | • Can measure static touch and pressure<br>• Arrays enable multi-touch detection | • Susceptible to parasitic capacitance and environmental disturbances (e.g. water on surface)<br>• <span style="color: magenta;">Some touchscreen configurations require conductive objects</span> |
 | **Piezoelectric** | Mechanical compression of the piezoelectric material accumulates charge on the material's surface | $V \approx \frac{d}{C} F$<br> (self-generated voltage) | • Active sensor (generates charge directly, requires no external current)<br>• Ideal for dynamic sensing: high-frequency vibrations or force onset | • Not suited for static loads |
-| **Optical** | Mechanical deformation of a piston or rubber feelers changes light transmission along an optical path | •$V_{\text{out}} \propto F$ <br>• Scattered light spot brightness | • Immune to electromagnetic interference <br>• Sensitivity and force range can be modified by tuning membrane stiffness | • Can be bulky due to waveguides, light sources, or cameras<br>• Soft membranes can saturate at high loads, while stiffer membranes reduce sensitivity to light touches |
+| **Optical** | Mechanical deformation of a piston or rubber feelers changes light transmission along an optical path | • <span style="color: magenta;">$V_{\text{out}} = f(F)$</span> <br>• Scattered light spot brightness | • <span style="color: magenta;">Optical sensing path insensitive to electromagnetic interference</span> <br>• Sensitivity and force range can be modified by tuning membrane stiffness | • Can be bulky due to waveguides, light sources, or cameras<br>• Soft membranes can saturate at high loads, while stiffer membranes reduce sensitivity to light touches |
 | **Magnetism-Based** | Applied force displaces permanent magnet relative to underlying Hall sensor | $\Delta B$ | • Full force vector measurement ($F_x, F_y, F_z$) using 3D Hall chips <br>• Sensitivity and force range can be modified by changing elastomer stiffness | • Susceptible to external magnetic disturbances |
 
 <figure style="text-align: center;">
@@ -2611,7 +2922,8 @@ There is **rarely only one** possible tactile sensing technology for a given app
 
 ### Advanced Tactile Sensing
 
-Most tactile sensor technologies are rigid and limited to specific industrial tasks. However, there are applications where flexibility is needed, such as **soft robotics**, **human-machine interfaces** and **wearable electronics**.
+<!-- Most tactile sensor technologies are rigid and limited to specific industrial tasks.REVIEW: Rigidity depends on the mechanical implementation and materials of the sensor. Several tactile sensing technologies can also be implemented using flexible substrates.-->
+<span style="color: magenta;">Some conventional tactile sensors are integrated into rigid structures, which limits their ability to conform to curved or deformable surfaces.</span> However, there are applications where flexibility is needed, such as **soft robotics**, **human-machine interfaces** and **wearable electronics**.
 
 In these fields, sensors must act more like biological skin: protecting internal components while providing feedback during contact with humans or fragile objects. It is important to note that these advanced sensors do not necessarily rely on new physical principles. Their transduction (capacitive, resistive, etc.) remains the same as previously discussed. But instead, the advancement lies more in **materials science**, which allows these sensing elements to be integrated into flexible or stretchable substrates.
 
@@ -3035,21 +3347,46 @@ Let's see what this number means for a robot, with the following exercises.
   Exercise 4: Compare the tactile skin with human skin
 </div>
 
+<!--
 Consider the iCub tactile skin described above: triangular modules with sides of $30\ \text{mm}$ and a height of $26\ \text{mm}$, $12$ sensors per module and a power consumption of $5\ \text{W/m}^2$.
 
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
+Consider the iCub tactile skin described above: triangular modules with sides of $30{\color{magenta}\,\text{mm}}$ and a height of $26{\color{magenta}\,\text{mm}}$, $12$ sensors per module and a power consumption of $5{\color{magenta}\,\text{W/m}}^2$.
+
+<!--
 Moreover, consider that human skin has around $45\,000$ mechanoreceptors over about $1.5\ \text{m}^2$.
+
+REVIEW: Use a published estimate for tactile afferent fibres. This is a different quantity from the number of receptor endings.
+-->
+<span style="color: magenta;">For comparison, Corniani and Saal estimate that approximately $230\,000$ tactile afferent nerve fibres supply the skin of a young adult. Assume a total skin area of $1.5\,\text{m}^2$ for this exercise. <a style="color: magenta;" href="https://doi.org/10.1152/jn.00313.2020">Corniani and Saal (2020)</a>.</span>
 
 *Note*: Assume that the modules cover the surface without gaps.
 
 <div style="margin-left: 1.2em;">
   <p>
+<!--
     <strong>1)</strong> Compute the sensor density (in $\text{sensors/cm}^2$) and the power consumed by one sensor.
+
+REVIEW: The power density includes shared electronics.
+-->
+    <strong>1)</strong> Compute the sensor density (in $\text{sensors/cm}^2$) and <span style="color: magenta;">the average power per sensor, including its share of the readout electronics</span>.
   </p>
+<!--
   <p>
     <strong>2)</strong> How many sensors are needed to cover $1.5\ \text{m}^2$ at this density?
   </p>
   <p>
     <strong>3)</strong> Compute the power needed by this skin over the $1.5\ \text{m}^2$. Assume a portable device has a battery of $20\ \text{Wh}$, how long does it last if it only powers the skin?
+  </p>
+
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
+  <p>
+    <strong>2)</strong> How many sensors are needed to cover $1.5{\color{magenta}\,\text{m}}^2$ at this density?
+  </p>
+  <p>
+    <strong>3)</strong> Compute the power needed by this skin over the $1.5{\color{magenta}\,\text{m}}^2$. Assume a portable device has a battery of $20{\color{magenta}\,\text{Wh}}$, how long does it last if it only powers the skin?
   </p>
   <p>
     <em>Hint:</em> A device that draws a constant power $P$ (in W) empties a battery after a time $t = E / P$ (in h), with $E$ the battery capacity.
@@ -3066,6 +3403,7 @@ Moreover, consider that human skin has around $45\,000$ mechanoreceptors over ab
   <p>
     The surface of the module is a triangle.
   </p>
+<!--
   <p>
     With $30\ \text{mm} = 3\ \text{cm}$ and $26\ \text{mm} = 2.6\ \text{cm}$, we have:
   </p>
@@ -3074,14 +3412,33 @@ Moreover, consider that human skin has around $45\,000$ mechanoreceptors over ab
     A_{module} = \frac{1}{2} \cdot 3 \cdot 2.6 = \boxed{3.9\ \text{cm}^2}
     \]
   </p>
+
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
+  <p>
+    With $30{\color{magenta}\,\text{mm}} = 3{\color{magenta}\,\text{cm}}$ and $26{\color{magenta}\,\text{mm}} = 2.6{\color{magenta}\,\text{cm}}$, we have:
+  </p>
+  <p>
+    \[
+    A_{module} = \frac{1}{2} \cdot 3 \cdot 2.6 = \boxed{3.9{\color{magenta}\,\text{cm}}^2}
+    \]
+  </p>
   <p>
     The sensor density is
   </p>
   <p>
+<!--
     \[
     \rho_{sensor} = \frac{12}{3.9\ \text{cm}^2} \approx \boxed{3.08\\ \text{sensors/cm}^2}
     \]
+
+REVIEW: Use a space before the unit. A double backslash starts a new equation row.
+-->
+    \[
+    \rho_{sensor} = \frac{12}{3.9{\color{magenta}\,\text{cm}}^2} \approx \boxed{3.08{\color{magenta}\,\text{sensors/cm}}^2}
+    \]
   </p>
+<!--
   <p>
     The power density is $5\ \text{W/m}^2 = 0.5\ \text{mW/cm}^2$.
   </p>
@@ -3095,21 +3452,54 @@ Moreover, consider that human skin has around $45\,000$ mechanoreceptors over ab
     \[
     p_{sensor} = \frac{P_{module}}{12} = 0.1625\ \text{mW} \approx \boxed{0.163\ \text{mW}}
     \]
+
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
+  <p>
+    The power density is $5{\color{magenta}\,\text{W/m}}^2 = 0.5{\color{magenta}\,\text{mW/cm}}^2$.
+  </p>
+  <p>
+    Therefore:
+  </p>
+  <p>
+    \[
+    P_{module} = 0.5{\color{magenta}\,\text{mW/cm}}^2 \times 3.9{\color{magenta}\,\text{cm}}^2 = 1.95{\color{magenta}\,\text{mW}}
+    \]
+    \[
+    p_{sensor} = \frac{P_{module}}{12} = 0.1625{\color{magenta}\,\text{mW}} \approx \boxed{0.163{\color{magenta}\,\text{mW}}}
+    \]
   </p>
   <hr>
   <!-- ===================== PART 2 ===================== -->
   <p><strong>2)</strong></p>
   <p>
+<!--
     The area is $1.5\ \text{m}^2 = 15\,000\ \text{cm}^2$. Using the density of $3.08\\ \text{sensors/cm}^2$, we have:
+
+REVIEW: Use a space before the unit. A double backslash starts a new equation row.
+-->
+    The area is $1.5{\color{magenta}\,\text{m}}^2 = 15\,000{\color{magenta}\,\text{cm}}^2$. Using the density of $3.08{\color{magenta}\,\text{sensors/cm}}^2$, we have:
   </p>
   <p>
+<!--
     \[
     N = 15\,000 \times 3.08 \approx \boxed{46\,200\\ \text{sensors}}
+    \]
+
+REVIEW: Use a space before the unit. A double backslash starts a new equation row.
+-->
+    \[
+    N = 15\,000 \times 3.08 \approx \boxed{46\,200{\color{magenta}\,\text{sensors}}}
     \]
   </p>
   <p>
     <strong>Note:</strong>
+<!--
     this is almost exactly the $45\,000$ mechanoreceptors of human skin. The iCub skin has about the same density of sensing points as the average human skin.
+
+REVIEW: A whole-body average does not describe regional innervation or establish equivalent tactile acuity.
+-->
+    <span style="color: magenta;">The estimated average is $230\,000/15\,000 \approx 15.3$ tactile afferent fibres per cm², compared with $3.08$ electronic sensors per cm². Innervation density varies across body regions, and one fibre can receive input from several receptor endings. These counts alone do not determine spatial resolution.</span>
   </p>
   <hr>
   <!-- ===================== PART 3 ===================== -->
@@ -3118,6 +3508,7 @@ Moreover, consider that human skin has around $45\,000$ mechanoreceptors over ab
     Needed power:
   </p>
   <p>
+<!--
     \[
     P = 5\ \text{W/m}^2 \times 1.5\ \text{m}^2 = \boxed{7.5\ \text{W}}
     \]
@@ -3129,10 +3520,29 @@ Moreover, consider that human skin has around $45\,000$ mechanoreceptors over ab
     \[
     t = \frac{E}{P} = \frac{20\ \text{Wh}}{7.5\ \text{W}} = 2.67\ \text{h} = \boxed{2\ \text{h}\ 40\ \text{min}}
     \]
+
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
+    \[
+    P = 5{\color{magenta}\,\text{W/m}}^2 \times 1.5{\color{magenta}\,\text{m}}^2 = \boxed{7.5{\color{magenta}\,\text{W}}}
+    \]
+  </p>
+  <p>
+    Time until emptied battery:
+  </p>
+  <p>
+    \[
+    t = \frac{E}{P} = \frac{20{\color{magenta}\,\text{Wh}}}{7.5{\color{magenta}\,\text{W}}} = 2.67{\color{magenta}\,\text{h}} = \boxed{2{\color{magenta}\,\text{h}}\,40{\color{magenta}\,\text{min}}}
+    \]
   </p>
   <p>
     <strong>Note:</strong>
+<!--
     The tactile skin of a robot the size of a human needs about $7.5\ \text{W}$, even though each sensor consumes only $0.163\ \text{mW}$. On a small battery, the tactile skin alone would empty it in less than three hours, before considering motors.
+
+REVIEW: The per-sensor number is a system average.
+-->
+    The tactile skin of a robot the size of a human needs about $7.5{\color{magenta}\,\text{W}}$, even though <span style="color: magenta;">the average power per sensor is only</span> $0.163{\color{magenta}\,\text{mW}}$. On a small battery, the tactile skin alone would empty it in less than three hours, before considering motors.
   </p>
   </div>
 </details>
@@ -3143,14 +3553,24 @@ Moreover, consider that human skin has around $45\,000$ mechanoreceptors over ab
   Exercise 5: Reducing the power
 </div>
 
+<!--
 Still consider the iCub tactile skin ($5\ \text{W/m}^2$). A humanoid robot has two arms, each modeled as a **cylinder** of diameter $d = 8\ \text{cm}$ and length $L = 30\ \text{cm}$. Only the two arms are covered with this skin.
+
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
+Still consider the iCub tactile skin ($5{\color{magenta}\,\text{W/m}}^2$). A humanoid robot has two arms, each modeled as a **cylinder** of diameter $d = 8{\color{magenta}\,\text{cm}}$ and length $L = 30{\color{magenta}\,\text{cm}}$. Only the two arms are covered with this skin.
 
 <div style="margin-left: 1.2em;">
   <p>
     <strong>1)</strong> Compute the skin area of one arm (lateral surface of the cylinder), the number of sensors (use the sensor density of Exercise 4) and the power needed.
   </p>
   <p>
+<!--
     <strong>2)</strong> The robot lifts a box with both arms. Only $10\%$ of the sensors are in contact with the box. To save energy, the sensors that are not in contact switch to an idle mode. Assume that they consume $75\%$ less power than an active sensor. Compute the power needed by the skin of the two arms and the battery life with a $20\ \text{Wh}$ battery, (a) with all sensors active and (b) with the idle mode.
+
+REVIEW: The energy saving is an idealised estimate. Shared electronics may still consume power in idle mode.
+-->
+    <strong>2)</strong> The robot lifts a box with both arms. Only $10\%$ of the sensors are in contact with the box. To save energy, the sensors that are not in contact switch to an idle mode. <span style="color: magenta;">Assume the allocated power per idle sensor, including its share of the electronics, is $75\%$ lower than the corresponding power per active sensor.</span> Compute the power needed by the skin of the two arms and the battery life with a $20{\color{magenta}\,\text{Wh}}$ battery <span style="color: magenta;">powering only the skin,</span> (a) with all sensors active and (b) with the idle mode.
   </p>
 </div>
 
@@ -3164,20 +3584,48 @@ Still consider the iCub tactile skin ($5\ \text{W/m}^2$). A humanoid robot has t
   <p>
     The lateral surface of a cylinder is:
   </p>
+<!--
   <p>
     \[
     A = \pi \, d \, L = \pi \cdot 8 \cdot 30 = \boxed{754\ \text{cm}^2} = 0.0754\ \text{m}^2
     \]
   </p>
+
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
   <p>
-    From Exercise 4 we know that the iCub sensor density is $12 / 3.9 = 3.08\\ \text{sensors/cm}^2$.
+    \[
+    A = \pi \, d \, L = \pi \cdot 8 \cdot 30 = \boxed{754{\color{magenta}\,\text{cm}}^2} = 0.0754{\color{magenta}\,\text{m}}^2
+    \]
   </p>
   <p>
+<!--
+    From Exercise 4 we know that the iCub sensor density is $12 / 3.9 = 3.08\\ \text{sensors/cm}^2$.
+
+REVIEW: Use a space before the unit. A double backslash starts a new equation row.
+-->
+    From Exercise 4 we know that the iCub sensor density is $12 / 3.9 {\color{magenta}\approx} 3.08{\color{magenta}\,\text{sensors/cm}}^2$.
+  </p>
+  <p>
+<!--
     \[
     N = 754 \times 3.08 \approx \boxed{2\,320\\ \text{sensors}}
     \]
+
+REVIEW: Use a space before the unit. A double backslash starts a new equation row.
+-->
+    \[
+    N = 754 \times 3.08 \approx \boxed{2\,320{\color{magenta}\,\text{sensors}}}
+    \]
+<!--
     \[
     P = 5\ \text{W/m}^2 \times 0.0754\ \text{m}^2 = \boxed{0.377\ \text{W}}
+    \]
+
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
+    \[
+    P = 5{\color{magenta}\,\text{W/m}}^2 \times 0.0754{\color{magenta}\,\text{m}}^2 = \boxed{0.377{\color{magenta}\,\text{W}}}
     \]
   </p>
   <hr>
@@ -3186,6 +3634,7 @@ Still consider the iCub tactile skin ($5\ \text{W/m}^2$). A humanoid robot has t
   <p>
     If all sensors are active, the two arms together consume:
   </p>
+<!--
   <p>
     \[
     P_{all} = 2 \times 0.377\ \text{W} = 0.754\ \text{W}
@@ -3199,11 +3648,28 @@ Still consider the iCub tactile skin ($5\ \text{W/m}^2$). A humanoid robot has t
     P_a = \boxed{0.754\ \text{W}}, \qquad
     t_a = \frac{20\ \text{Wh}}{0.754\ \text{W}} = \boxed{26.5\ \text{h}}
     \]
+
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
+  <p>
+    \[
+    P_{all} = 2 \times 0.377{\color{magenta}\,\text{W}} = 0.754{\color{magenta}\,\text{W}}
+    \]
+  </p>
+  <p>
+    (a) All sensors active:
+  </p>
+  <p>
+    \[
+    P_a = \boxed{0.754{\color{magenta}\,\text{W}}}, \qquad
+    t_a = \frac{20{\color{magenta}\,\text{Wh}}}{0.754{\color{magenta}\,\text{W}}} = \boxed{26.5{\color{magenta}\,\text{h}}}
+    \]
   </p>
   <p>
     (b) With the idle mode, $10\%$ of the sensors are active and consume:
   </p>
   <p>
+<!--
     \[
     P_{active} = 0.10 \times 0.754\ \text{W} = 0.0754\ \text{W}
     \]
@@ -3224,10 +3690,40 @@ Still consider the iCub tactile skin ($5\ \text{W/m}^2$). A humanoid robot has t
     P_b = P_{active} + P_{idle} = \boxed{0.245\ \text{W}}, \qquad
     t_b = \frac{20\ \text{Wh}}{0.245\ \text{W}} = \boxed{81.6\ \text{h}}
     \]
+
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
+    \[
+    P_{active} = 0.10 \times 0.754{\color{magenta}\,\text{W}} = 0.0754{\color{magenta}\,\text{W}}
+    \]
   </p>
   <p>
+    The other $90\%$ of the sensors are in idle mode, where they each consume $25\%$ of the power of an active sensor:
+  </p>
+  <p>
+    \[
+    P_{idle} = 0.90 \times 0.25 \times 0.754{\color{magenta}\,\text{W}} = 0.170{\color{magenta}\,\text{W}}
+    \]
+  </p>
+  <p>
+    Therefore:
+  </p>
+  <p>
+    \[
+    P_b = P_{active} + P_{idle} = \boxed{0.245{\color{magenta}\,\text{W}}}, \qquad
+    t_b = \frac{20{\color{magenta}\,\text{Wh}}}{0.245{\color{magenta}\,\text{W}}} = \boxed{81.6{\color{magenta}\,\text{h}}}
+    \]
+  </p>
+  <p>
+<!--
     <strong>Answer:</strong>
     The idle mode divides the power by about $3$ ($0.754\ \text{W} \to 0.245\ \text{W}$) and extends the battery life from about one day ($26.5\ \text{h}$) to about three and a half days ($81.6\ \text{h}$).
+  </p>
+
+REVIEW: Use explicit thin spaces so the units stay on the same line as the values.
+-->
+    <strong>Answer:</strong>
+    The idle mode divides the power by about $3$ ($0.754{\color{magenta}\,\text{W}} \to 0.245{\color{magenta}\,\text{W}}$) and extends the battery life from about one day ($26.5{\color{magenta}\,\text{h}}$) to about three and a half days ($81.6{\color{magenta}\,\text{h}}$).
   </p>
   </div>
 </details>

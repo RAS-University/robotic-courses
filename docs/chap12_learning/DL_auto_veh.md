@@ -1,55 +1,44 @@
 ---
-title: 12.9 Deep Learning for Autonomous Vehicules
-parent: "Chapter 12: Robot Learning"
-has_children: false
-nav_order: 2
-layout: numbered
-math: mathjax
-chapter: 12
+title: 11.9 Deep Learning for Autonomous Vehicles
+parent: "Chapter 11: Robot Learning"
+has_children: true
+nav_order: 9
+layout: default
+chapter: 11
 section: 9
 publish: true
 nav_exclude: false
 ---
 
-<!-- Link external JavaScript file -->
-<script src="../questions.js"></script>
+<link rel="stylesheet" href="{{ '/assets/css/DLAV/dlav-lesson.css' | relative_url }}">
 
-<a name="top"></a>
-<a href="#top" id="back-to-top" title="Back to Top">🔝​</a>
+<style>
+  /* The lecture list below replaces the theme's automatic list of child pages. */
+  hr + h2.text-delta,
+  hr + h2.text-delta + ul { display: none; }
+  .unfinished { color: #b39ddb; }
+  .unfinished::after { content: " (in preparation)"; font-size: 0.9em; }
+</style>
 
+<div class="dlav-lesson" markdown="1">
 
-# Deep Learning for Autonomous Vehicules
+# 11.9 Deep Learning for Autonomous Vehicles
+{: .no_toc }
 
-<!-- bundle exec jekyll serve -->
+A self-driving car has to see its surroundings and understand them, in different kinds of traffic and weather conditions. Furthermore, it needs to anticipate what other road users will do and decide how to move many times per second. Today, most of these abilities are learned from data. This section is a course on the deep learning methods behind them, taught through the lens of autonomous driving. Models are introduced together with the driving problem they are applied on, along with their limitations on the road.
 
-- Table of Contents
-{:toc}
+## Lectures
 
-## Prerequisites
-
-To get the most out of this Deep Learning for Autonomous Vehicules module, it’s helpful to have:
-
----
-
-## General Motivation
-
-
-## Course Content
-
-### General Concepts
-
-
-# **This page is currently under construction and will be published in summer 2026.**
-
-
+{% assign lectures = site.pages | where: "parent", page.title | sort: "nav_order" %}
+{% for lecture in lectures %}
+- {% if lecture.publish == false %}<span class="unfinished">{{ lecture.title }}</span>{% else %}[{{ lecture.title }}]({{ lecture.url | relative_url }}){% endif %}{% if lecture.description %}  
+  {{ lecture.description }}{% endif %}
+{% endfor %}
 
 ## Credits
 
-## Ressources
+This section is based on the lecture material of the EPFL master's course *Deep Learning for Autonomous Vehicles* (Prof. Alexandre Alahi, VITA laboratory, EPFL).
 
+<!-- TODO (author): add your name and affiliation, as in the other lessons: "This course page was created by ..., funded by IEEE RAS." -->
 
-
-
----
-
-[Back to Top](#start)
+</div>
